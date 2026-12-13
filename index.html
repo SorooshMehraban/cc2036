@@ -1411,8 +1411,8 @@ async function Fire(cfg,code){
  return {mode:'online',user:()=>auth.currentUser,async google(){await U.signInWithPopup(auth,new U.GoogleAuthProvider());return auth.currentUser},
   on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},onConn(f){D.onValue(D.ref(db,'.info/connected'),s=>f(!!s.val()))},
   async set(p,v){await D.set(D.ref(db,root+'/'+p),v)}};}
-const isOwnerUser=u=>!!(u&&!u.isAnonymous);
-function adminCheck(){if(!P.get('admin')||!S.meta)return false;if(B.mode==='local')return !!(S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);const u=B.user();return isOwnerUser(u)&&S.meta.owner===u.uid}
+const OWNER_EMAIL='mehrbansoroosh@gmail.com';const isOwnerUser=u=>!!(u&&!u.isAnonymous&&u.emailVerified&&u.email===OWNER_EMAIL);
+function adminCheck(){if(!P.get('admin')||!S.meta)return false;if(B.mode==='local')return !!(S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);return isOwnerUser(B.user())}
 function showErr(e){$('#app').insertAdjacentHTML('afterbegin',`<div class="warn">Connection problem: ${esc(e&&e.message||e)}.</div>`)}
 
 /* ---------- state ---------- */
@@ -1436,7 +1436,7 @@ async function landing(){
   const code=rid(6);
   try{const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);let meta={stage:'lobby',created:Date.now()};
    if(b.mode==='local'){const tok=rid(16);ls.set('cc36-admin-'+code,tok);meta.adminToken=tok}
-   else{let u=b.user();if(!isOwnerUser(u)){$('#nbm').textContent='Sign in with the facilitator Google account…';u=await b.google()}meta.owner=u.uid}
+   else{let u=b.user();if(!isOwnerUser(u)){$('#nbm').textContent='Sign in with the facilitator Google account…';u=await b.google()}if(!isOwnerUser(u))throw new Error('permission denied');meta.owner=u.uid}
    await b.set('meta',meta);location.search='?s='+code+'&admin=1'}
   catch(e){btn.disabled=false;$('#nbm').textContent=/permission|denied/i.test(e.message||'')?'Only the facilitator account can start a session.':'Could not create the session: '+(e.message||e)}};
 }
@@ -1450,7 +1450,7 @@ async function boot(){
  PID=B.mode==='online'?B.user().uid:ss.get('cc36-pid-'+CODE);
  B.on(st=>{S=st||{};IS_ADMIN=adminCheck();if(P.get('admin')&&!IS_ADMIN&&B.mode==='online'&&S.meta)return adminGate();render()});
 }
-function adminGate(){stageBar(S.meta.stage||'lobby');const u=B.user();$('#app').innerHTML=`<div class="card admin"><h2>Facilitator sign-in</h2><p class="mute">${isOwnerUser(u)?'This Google account is not the facilitator of this session.':'Sign in with the facilitator Google account to run this session.'}</p><button class="pri" id="gs">Sign in with Google</button> <a href="?s=${esc(CODE)}">Join as participant instead</a></div>`;
+function adminGate(){stageBar(S.meta.stage||'lobby');const u=B.user();$('#app').innerHTML=`<div class="card admin"><h2>Facilitator sign-in</h2><p class="mute">${u&&!u.isAnonymous?'This Google account is not the facilitator account.':'Sign in with the facilitator Google account to run this session.'}</p><button class="pri" id="gs">Sign in with Google</button> <a href="?s=${esc(CODE)}">Join as participant instead</a></div>`;
  $('#gs').onclick=async()=>{try{await B.google();PID=B.user().uid;IS_ADMIN=adminCheck();lastKey='';IS_ADMIN?render():adminGate()}catch(e){showErr(e)}}
 }
 
