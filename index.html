@@ -1479,20 +1479,20 @@ const roleOf=(q,vr)=>vr.ns===q?'ns':vr.bh===q?'bh':'in';
 /* ---------- visuals ---------- */
 const COL={D1:'#2563eb',D6:'#0f9f6e',ctx:'#a16207'};
 function bar(v,max,col){return `<div class="bar"><i style="width:${v==null?0:Math.round(v/max*100)}%;background:${col}"></i></div>`}
-function chart(rows,opts={}){const {ours=false,sel=[],top=6}=opts;const W=600,H=460,x=v=>64+(v-1)*120,y=v=>400-(v-1)*88;let g='';
+function chart(rows,opts={}){const {ours=false,sel=[],top=6,only=false}=opts;const W=600,H=460,x=v=>64+(v-1)*120,y=v=>400-(v-1)*88;let g='';
  for(let i=1;i<=5;i++){g+=`<line x1="${x(i)}" y1="44" x2="${x(i)}" y2="400" stroke="#e7eaee"/><line x1="64" y1="${y(i)}" x2="544" y2="${y(i)}" stroke="#e7eaee"/><text x="${x(i)}" y="422" text-anchor="middle" font-size="13" fill="#5d6470">${i}</text><text x="50" y="${y(i)+4}" text-anchor="end" font-size="13" fill="#5d6470">${i}</text>`}
  g+=`<rect x="${x(3.5)}" y="44" width="${x(5)-x(3.5)+12}" height="${y(3.5)-44}" rx="10" fill="#fff1ea"/><text x="556" y="60" text-anchor="end" font-size="12" fill="#ff4f00" font-weight="600">critical uncertainties</text>`;
  g+=`<text x="304" y="452" text-anchor="middle" font-size="13.5" font-weight="600">Impact by 2036 →</text><text x="16" y="222" transform="rotate(-90 16 222)" text-anchor="middle" font-size="13.5" font-weight="600">Uncertainty →</text>`;
  const topIds=rows.filter(r=>r.mi!=null).slice(0,top).map(r=>r.t.id);
  const jit=s=>((s.charCodeAt(0)*7+s.charCodeAt(1)*13)%13-6);
- rows.forEach(r=>{if(r.mi==null)return;const isTop=topIds.includes(r.t.id),on=sel.includes(r.t.id);
+ rows.forEach(r=>{if(r.mi==null)return;const isTop=topIds.includes(r.t.id),on=sel.includes(r.t.id);if(only&&!isTop&&!on)return;
   const cx=x(r.mi)+jit(r.t.id)*.7,cy=y(r.mu)+jit(r.t.id[1]+r.t.id[0])*.7;
   const tt=`${r.t.id} · ${r.t.t}\nGroup: impact ${f1(r.mi)}, uncertainty ${f1(r.mu)} (n=${r.n})\nOurs: impact ${r.t.i}, uncertainty ${r.t.u}`;
   if(ours&&isTop){g+=`<line x1="${cx}" y1="${cy}" x2="${x(r.t.i)}" y2="${y(r.t.u)}" stroke="${COL[r.t.cl]}" stroke-dasharray="3 3" opacity=".6"/><circle cx="${x(r.t.i)}" cy="${y(r.t.u)}" r="9" fill="#fff" stroke="${COL[r.t.cl]}" stroke-width="2" ${tipAttr(tt)}/>`}
   if(isTop||on)g+=`<g ${tipAttr(tt)} style="cursor:help"><circle cx="${cx}" cy="${cy}" r="${on?17:15}" fill="${COL[r.t.cl]}" stroke="${on?'#ff4f00':'#fff'}" stroke-width="${on?3.5:2}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${r.t.id}</text></g>`;
   else g+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${COL[r.t.cl]}" opacity=".35" ${tipAttr(tt)} style="cursor:help"/>`});
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg>
- <div class="small mute">Big circles = top ${top} by impact × uncertainty; small dots = the other trends. ${ours?'White circles = our own scores (dashed line = gap). ':''}Hover or tap a circle for its name and scores.</div>`}
+ <div class="small mute">${only?'Filled = group, white = ours, dashed line = gap. Hover for details.':`Big circles = top ${top} by impact × uncertainty; small dots = the other trends. ${ours?'White circles = our own scores (dashed line = gap). ':''}Hover or tap a circle for its name and scores.`}</div>`}
 function scene(q,Q,role,name,score){const pal={ns:['#0b3d33','#19a37a','#ffd27a'],bh:['#0d0b17','#3a2b5e','#8b5cf6'],in:['#14284b','#2f6db3','#ffb38a']}[role];
  const up=score==null?0:(score-13)/12;const pts=[];for(let i=0;i<=10;i++){pts.push(`${40+i*52},${210-i*up*9+Math.sin(i*1.7+q.charCodeAt(0))*12}`)}
  return `<svg class="scene" viewBox="0 0 600 300" role="img" aria-label="${esc(name)}"><defs><linearGradient id="sky${q}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>
@@ -1508,7 +1508,7 @@ const STYLE={ns:'hopeful warm morning light, soft greens and gold',bh:'dark omin
 const BASE_STYLE='cinematic editorial illustration, Amsterdam in 2036, canal houses and a modern trading floor, people at work, highly detailed, no text, no letters, no logos';
 const imgUrl=(p,role,seed)=>'https://image.pollinations.ai/prompt/'+encodeURIComponent(p+', '+BASE_STYLE+', '+STYLE[role])+'?width=1024&height=576&nologo=true&model=flux&seed='+seed+'&referrer=cc2036';
 const sleep=t=>new Promise(r=>setTimeout(r,t));
-const STORY_SYS="You are a foresight storyteller for a co-creation workshop about traders and analysts in Dutch capital markets in 2036. Write a short, vivid, plausible scenario story. Storytelling rules: one named protagonist who is a trader or analyst in Amsterdam; one concrete moment in their working day; sensory detail; a tension or dilemma that comes from the scenario drivers; a turning point; a closing image that sums up this future. Show, don't tell. Every element must follow from the two drivers and the participants' notes; do not contradict them. Do not invent statistics, real companies or real people. British English, present tense, 180-230 words, 3 short paragraphs. Return ONLY JSON: {\"title\":\"...\",\"story\":\"...\",\"image_prompt\":\"one English sentence describing a cinematic editorial illustration of the key scene of the story, no text, no logos, no real people\",\"narration\":\"the same story retold as a film voice-over for a calm, deep documentary narrator: third person, present tense, 110-135 words, short sentences, no headings, ends on the closing image\",\"scenes\":[\"one English sentence: cinematic illustration of the opening moment, no text, no logos, no real people\",\"one English sentence: cinematic illustration of the closing image, no text, no logos, no real people\"]}";
+const STORY_SYS="You are a foresight storyteller for a co-creation workshop about traders and analysts in Dutch capital markets in 2036. Write a short, vivid, plausible scenario story. Storytelling rules: one named protagonist who is a trader or analyst in Amsterdam; one concrete moment in their working day; sensory detail; a tension or dilemma that comes from the scenario drivers; a turning point; a closing image that sums up this future. Show, don't tell. Every element must follow from the two drivers and the participants' notes; do not contradict them. Do not invent statistics, real companies or real people. British English, present tense, 180-230 words, 3 short paragraphs. Return ONLY JSON: {\"title\":\"...\",\"story\":\"...\",\"image_prompt\":\"one English sentence describing a cinematic editorial illustration of the key scene of the story, no text, no logos, no real people\",\"film\":[{\"line\":\"one or two short narration sentences\",\"scene\":\"city|desk|ai|money|market|change|dilemma\",\"key\":\"max 4 words shown on screen\"}]}. The film array is the same story retold as a one-minute voice-over for a warm, calm, deep documentary narrator: 6 to 8 beats, 100-120 words in total, third person, present tense, short sentences, ending on the closing image. Pick for each beat the scene that fits: city (Amsterdam skyline, opening or closing), desk (the protagonist at the trading desk), ai (AI models at work), money (where Dutch savings flow), market (prices and liquidity), change (how the work differs from 2026; add \"then\" and \"now\", max 6 words each), dilemma (the protagonist's choice; add \"a\" and \"b\", the two options, max 4 words each). Use each of desk, ai and dilemma at least once.";
 const CAST={A:'Sanne, a senior equity trader',B:'Yusuf, a junior quantitative analyst',C:'Lotte, a rates and bond trader',D:'Mehmet, a sell-side research analyst'};
 const LOOK={A:'a Dutch woman in her late forties, senior equity trader, smart business clothes',B:'a man in his late twenties, junior quantitative analyst, smart casual clothes',C:'a woman in her late thirties, bond trader, business clothes',D:'a man in his forties with a short beard, research analyst, shirt and blazer'};
 function storyInput(q,Q,vr){const role=roleOf(q,vr);const r=vr.q[q];const a=axes();const notes=notesOf(q).map(v=>v.note).filter(Boolean).map(n=>n.slice(0,300)).slice(0,10);
@@ -1520,7 +1520,7 @@ Axis 2 (${a.Y.t}): this future has "${Q.y[0]}" — ${Q.y[1]}
 Participants' notes about this future: ${notes.length?notes.map(n=>'"'+n+'"').join(' '):'(none)'}
 ${r.score!=null?`Group score ${r.score.toFixed(1)}/25; strongest on ${CRIT[per[0][1]]}, weakest on ${CRIT[per[per.length-1][1]]}.`:''}`}
 function parseStory(txt,q,Q,vr){let t=String(txt||'').replace(/```json|```/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');
- try{const j=JSON.parse(t.slice(a,b+1));if(j.story)return {title:String(j.title||qLabel(q,vr)).slice(0,120),story:String(j.story).slice(0,3000),prompt:String(j.image_prompt||'').slice(0,400)||(Q.x[0]+' and '+Q.y[0]+' on a trading floor'),narration:String(j.narration||'').slice(0,1500),scenes:(Array.isArray(j.scenes)?j.scenes:[]).map(x=>String(x).slice(0,400)).filter(Boolean).slice(0,2)}}catch(e){}
+ try{const j=JSON.parse(t.slice(a,b+1));if(j.story)return {title:String(j.title||qLabel(q,vr)).slice(0,120),story:String(j.story).slice(0,3000),prompt:String(j.image_prompt||'').slice(0,400)||(Q.x[0]+' and '+Q.y[0]+' on a trading floor'),film:(Array.isArray(j.film)?j.film:[]).filter(x=>x&&x.line).slice(0,10).map(x=>({line:String(x.line).slice(0,300),scene:String(x.scene||''),key:String(x.key||'').slice(0,32),then:String(x.then||'').slice(0,60),now:String(x.now||'').slice(0,60),a:String(x.a||'').slice(0,30),b:String(x.b||'').slice(0,30)}))}}catch(e){}
  return {title:qLabel(q,vr),story:t.slice(0,3000),prompt:Q.x[0]+' and '+Q.y[0]+' on an Amsterdam trading floor'}}
 async function aiStory(q,Q,vr){let last='';
  for(let i=0;i<6;i++){if(i)await sleep(/40[29]/.test(last)?20000*i:6000*i);
@@ -1545,89 +1545,206 @@ async function genStories(onlyQ){if(genRunning)return;const Q=quads(),vr=voteRes
   await sleep(15000)}
  for(const q of order){if(onlyQ&&q!==onlyQ)continue;const st=storyOf(q);if(!st||st.status!=='ok'||!st.prompt||(S.img&&S.img[q])||sceneTried.has(q+st.seed))continue;sceneTried.add(q+st.seed);
   try{const img=await aiImage(st.prompt+'. Main character: '+LOOK[q]+', adult professional',st.role||roleOf(q,vr),st.seed||1);await B.set('img/'+q,img)}catch(e){}await sleep(15000)}
- for(const q of order){if(onlyQ&&q!==onlyQ)continue;const st=storyOf(q);if(!st||st.status!=='ok'||!st.scenes)continue;
-  for(let i=0;i<st.scenes.length;i++){const k=q+'_'+(i+1);if((S.img&&S.img[k])||sceneTried.has(k+st.seed))continue;sceneTried.add(k+st.seed);
-   try{const img=await aiImage(st.scenes[i]+'. Main character: '+LOOK[q]+', adult professional',st.role||roleOf(q,vr),(st.seed||1)+i+1);await B.set('img/'+k,img)}catch(e){}
-   await sleep(15000)}}
  genRunning=false}
 const sceneTried=new Set();
 function storyOf(q){return S.meta&&S.meta.stories&&S.meta.stories[q]}
-/* ---------- 1-minute film: AI pictures + narrator voice + generated instrumental music ---------- */
-const FILM_VOICES=[/Guy.*Natural/i,/Davis.*Natural/i,/Christopher.*Natural/i,/Roger.*Natural/i,/Andrew.*Natural/i,/Brian.*Natural/i,/Eric.*Natural/i,/Thomas.*Natural/i,/Ryan.*Natural/i,/Google UK English Male/i,/Daniel/i,/Microsoft Mark/i,/Microsoft David/i,/Alex/i,/Fred/i];
-async function filmVoice(){const ss=window.speechSynthesis;if(!ss)return null;let v=ss.getVoices();
- if(!v.length)await new Promise(r=>{const t=setTimeout(r,1500);ss.onvoiceschanged=()=>{clearTimeout(t);r()}});v=ss.getVoices();
- const saved=ls.get('cc36-voice');const sv=saved&&v.find(x=>x.name===saved);if(sv)return sv;
- for(const re of FILM_VOICES){const f=v.find(x=>re.test(x.name)&&/^en/i.test(x.lang));if(f)return f}
- return v.find(x=>/^en/i.test(x.lang)&&/male|man|guy|david|mark|daniel/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}
-function filmScript(st){let t=(st.narration&&st.narration.split(/\s+/).length>60)?st.narration:'';
- if(!t){const ss=(st.story||'').replace(/\n+/g,' ').match(/[^.!?]+[.!?]+["'’”]?/g)||[];let w=0;const out=[];for(const x of ss){out.push(x.trim());w+=x.split(/\s+/).length;if(w>=125)break}t=out.join(' ')}
+/* ---------- 1-minute motion-graphics film: vector animation + AI narrator (Kokoro, free, in-browser) + generated music ---------- */
+const FW=1280,FH=720,SCN=['city','desk','ai','money','market','change','dilemma'];
+const VOICE={id:'am_michael',speed:.9,rate:.94};
+const PAL={ns:{b1:'#06283d',b2:'#0e5e6f',ac:'#3ddc97',wa:'#ffd166',hi:'#e8fff6',dim:'#7fa9a0'},in:{b1:'#10163a',b2:'#2b3a7a',ac:'#7fb0ff',wa:'#f4a261',hi:'#eef3ff',dim:'#8d97c4'},bh:{b1:'#0d0410',b2:'#3a0c26',ac:'#ff4d6d',wa:'#b388ff',hi:'#ffe8ee',dim:'#9a7287'}};
+const LOOKS={A:{skin:'#e8b894',hair:'#7a5c45',long:true,suit:'#2d3a5a',beard:false},B:{skin:'#c98e62',hair:'#1d1a18',long:false,suit:'#3b4252',beard:false},C:{skin:'#f0c9a5',hair:'#b5651d',long:true,suit:'#4a3b5a',beard:false},D:{skin:'#a86f4b',hair:'#2a2420',long:false,suit:'#263247',beard:true}};
+const E={io:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,out:t=>1-Math.pow(1-t,3),back:t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pr=(t,a,b)=>cl((t-a)/(b-a));
+function rng(s){s=(s%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function tx(g,s,x,y,font,col,al='center',a=1){if(!s)return;g.save();g.globalAlpha*=a;g.font=font;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y);g.restore()}
+function wrap(g,s,maxW){const w=String(s||'').split(/\s+/),out=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(g.measureText(t).width>maxW&&cur){out.push(cur);cur=x}else cur=t}if(cur)out.push(cur);return out}
+function bgGrad(g,P,t){const gr=g.createLinearGradient(0,0,0,FH);gr.addColorStop(0,P.b1);gr.addColorStop(1,P.b2);g.fillStyle=gr;g.fillRect(0,0,FW,FH);
+ const r=rng(7);g.save();for(let i=0;i<46;i++){const x=(r()*FW+t*(8+r()*14))%FW,y=(r()*FH+Math.sin(t*.6+i)*6);g.globalAlpha=.08+.12*r();g.fillStyle=P.hi;g.beginPath();g.arc(x,y,1+2*r(),0,7);g.fill()}g.restore()}
+function keyText(g,P,s,lt){if(!s)return;const a=E.out(pr(lt,.15,.8));g.save();g.font='800 46px system-ui,sans-serif';const w=g.measureText(s).width;
+ g.globalAlpha=a;g.fillStyle='rgba(0,0,0,.35)';rr(g,FW/2-w/2-26,48,w+52,72,36);g.fill();g.fillStyle=P.ac;g.fillRect(FW/2-w/2,112,w*E.io(pr(lt,.4,1.2)),4);
+ tx(g,s,FW/2,85+(1-a)*18,'800 46px system-ui,sans-serif','#fff');g.restore()}
+/* ---- characters ---- */
+function personBack(g,x,y,s,L,t,typing=1){g.save();g.translate(x,y);g.scale(s,s);
+ g.fillStyle='#161a26';rr(g,-78,18,156,170,30);g.fill();
+ g.fillStyle=L.skin;for(const sd of[-1,1]){const k=Math.sin(t*9+(sd>0?1.7:0))*6*typing;g.save();g.translate(sd*70,70);g.rotate(sd*-.9);rr(g,-11,-60+k,22,80,11);g.fill();g.restore()}
+ g.fillStyle=L.suit;g.beginPath();g.moveTo(-88,150);g.quadraticCurveTo(-90,24,0,14);g.quadraticCurveTo(90,24,88,150);g.closePath();g.fill();
+ g.fillStyle=L.skin;rr(g,-15,-18,30,36,8);g.fill();const hb=Math.sin(t*1.1)*4;
+ g.beginPath();g.ellipse(hb,-58,40,46,0,0,7);g.fill();g.fillStyle=L.hair;
+ if(L.long){g.beginPath();g.ellipse(hb,-62,44,48,0,0,7);g.fill();rr(g,hb-44,-62,88,78,30);g.fill()}else{g.beginPath();g.ellipse(hb,-64,41,40,0,0,7);g.fill()}
+ g.restore()}
+function personFront(g,x,y,s,L,t,worried=0){g.save();g.translate(x,y);g.scale(s,s);
+ g.fillStyle=L.suit;g.beginPath();g.moveTo(-120,190);g.quadraticCurveTo(-118,60,0,48);g.quadraticCurveTo(118,60,120,190);g.closePath();g.fill();
+ g.fillStyle='#e9edf5';g.beginPath();g.moveTo(-26,52);g.lineTo(0,100);g.lineTo(26,52);g.closePath();g.fill();
+ g.fillStyle=L.skin;rr(g,-17,10,34,44,10);g.fill();
+ if(L.long){g.fillStyle=L.hair;rr(g,-66,-84,132,170,52);g.fill()}
+ g.fillStyle=L.skin;g.beginPath();g.ellipse(0,-30,48,58,0,0,7);g.fill();
+ g.fillStyle=L.hair;g.beginPath();g.ellipse(0,-66,52,30,0,Math.PI,Math.PI*2);g.fill();g.beginPath();g.ellipse(L.long?-14:0,-74,L.long?56:50,L.long?28:22,L.long?-.35:-.15,0,7);g.fill();if(L.long){g.fillStyle='#ffd166';for(const sd of[-1,1]){g.beginPath();g.arc(sd*49,-14,5,0,7);g.fill()}}
+ const look=Math.sin(t*.9)*6,bl=(t%3.6)<.12?.15:1;g.fillStyle='#1b1b22';
+ for(const sd of[-1,1]){g.beginPath();g.ellipse(sd*18+look,-30,5,6*bl,0,0,7);g.fill();g.save();g.strokeStyle=L.hair;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(sd*10+look,-44-(worried?sd*-3:0));g.lineTo(sd*28+look,-46+(worried?sd*-3:0)*-1);g.stroke();g.restore()}
+ g.strokeStyle='#7a3f35';g.lineWidth=3.5;g.lineCap='round';g.beginPath();if(worried){g.moveTo(-12,2);g.quadraticCurveTo(0,-4,12,2)}else{g.moveTo(-12,-2);g.quadraticCurveTo(0,6,12,-2)}g.stroke();
+ if(L.beard){g.fillStyle=L.hair;g.globalAlpha=.85;g.beginPath();g.ellipse(0,0,40,30,0,0,Math.PI);g.fill();g.globalAlpha=1;g.strokeStyle=L.skin;g.lineWidth=3;g.beginPath();g.moveTo(-10,4);g.quadraticCurveTo(0,8,10,4);g.stroke()}
+ g.restore()}
+function miniPerson(g,x,y,s,L,t,col){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=col||L.suit;rr(g,-26,-10,52,70,18);g.fill();g.fillStyle=L.skin;g.beginPath();g.arc(0,-34,20,0,7);g.fill();g.fillStyle=L.hair;g.beginPath();g.arc(0,-40,20,Math.PI,0);g.fill();if(L.long){rr(g,-21,-42,10,34,5);g.fill();rr(g,11,-42,10,34,5);g.fill()}g.restore()}
+/* ---- scenery ---- */
+function skyline(g,P,t,y0,alpha=1,lit=1){const r=rng(11);g.save();g.globalAlpha=alpha;let x=-40-((t*10)%160);
+ while(x<FW+80){const w=70+r()*50,h=150+r()*130,ty=r();const c=r()<.5?'#1c2238':'#232a44';g.fillStyle=c;g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0-h);
+  if(ty<.33){const st=w/5;for(let i=0;i<5;i++){const yy=y0-h-(i<3?i:4-i)*16;g.lineTo(x+i*st,yy);g.lineTo(x+(i+1)*st,yy)}}else if(ty<.66){g.quadraticCurveTo(x+w/2,y0-h-70,x+w,y0-h)}else{g.lineTo(x+w/2,y0-h-46);g.lineTo(x+w,y0-h)}
+  g.lineTo(x+w,y0);g.closePath();g.fill();
+  for(let wy=y0-h+24;wy<y0-20;wy+=34)for(let wx=x+12;wx<x+w-18;wx+=22){const on=Math.sin(wx*3.1+wy*1.7+Math.floor(t*.7+wx))>.15;g.fillStyle=on&&lit?P.wa:'#2d3554';g.globalAlpha=alpha*(on?.85:.6);g.fillRect(wx,wy,11,16)}g.globalAlpha=alpha;x+=w+4}
+ g.restore()}
+function water(g,P,t,y0){g.fillStyle='#0a1020';g.fillRect(0,y0,FW,FH-y0);g.save();g.strokeStyle=P.wa;for(let i=0;i<26;i++){const y=y0+12+i*9,o=Math.sin(t*1.3+i)*30;g.globalAlpha=.12+.1*Math.sin(t+i);g.lineWidth=2;g.beginPath();g.moveTo(200+o+i*13%400,y);g.lineTo(380+o+i*13%400,y);g.moveTo(760-o+i*7%300,y);g.lineTo(900-o+i*7%300,y);g.stroke()}g.restore()}
+/* ---- scenes: (g,P,lt,d,o) ---- */
+const SC={
+ city(g,P,lt,d,o){bgGrad(g,P,lt);const rise=E.out(pr(lt,0,Math.min(6,d)));
+  if(o.role==='bh'){g.fillStyle='#ff4d6d';g.globalAlpha=.85;g.beginPath();g.arc(980,250-rise*60,58,0,7);g.fill();g.globalAlpha=1}else{const gr=g.createRadialGradient(960,430-rise*150,10,960,430-rise*150,220);gr.addColorStop(0,o.role==='ns'?'#fff3c4':'#ffd6a5');gr.addColorStop(.25,o.role==='ns'?P.wa:'#f4a261');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(600,100,720,620)}
+  skyline(g,P,lt,520,1);water(g,P,lt,520);
+  for(let i=0;i<4;i++){const x=(lt*70+i*340)%(FW+200)-100,y=180+i*40+Math.sin(lt*2+i)*8;g.fillStyle='#cfd8ff';g.globalAlpha=.8;g.fillRect(x-14,y,28,4);g.fillStyle=o.role==='bh'?'#ff4d6d':P.ac;g.globalAlpha=(lt*3+i)%1<.5?1:.2;g.beginPath();g.arc(x,y+8,3,0,7);g.fill();g.globalAlpha=1}
+  keyText(g,P,o.key,lt)},
+ desk(g,P,lt,d,o){const gr=g.createLinearGradient(0,0,0,FH);gr.addColorStop(0,'#141a2e');gr.addColorStop(1,'#0b0f1c');g.fillStyle=gr;g.fillRect(0,0,FW,FH);
+  g.save();g.globalAlpha=.5;rr(g,90,40,1100,300,14);g.clip();g.fillStyle=P.b2;g.fillRect(90,40,1100,300);skyline(g,P,lt*.4,340,.9,1);g.restore();
+  const mons=[[150,300,330,210],[505,270,400,250],[930,300,330,210]];
+  mons.forEach(([x,y,w,h],i)=>{g.fillStyle='#05070d';rr(g,x-8,y-8,w+16,h+16,10);g.fill();g.fillStyle='#0c1426';rr(g,x,y,w,h,6);g.fill();g.fillStyle='#05070d';g.fillRect(x+w/2-10,y+h+8,20,40);
+   g.save();rr(g,x,y,w,h,6);g.clip();
+   if(i===0){g.strokeStyle=P.ac;g.lineWidth=3;g.beginPath();for(let k=0;k<=40;k++){const px=x+k*w/40,v=Math.sin((k+lt*6)*.45)*22+Math.sin((k+lt*6)*.13)*30+(o.role==='bh'?(k>28?(k-28)*6*Math.min(1,lt/3):0):-k*.8);k?g.lineTo(px,y+h/2+v):g.moveTo(px,y+h/2+v)}g.stroke();tx(g,'PRICE',x+14,y+18,'700 13px system-ui',P.dim,'left')}
+   if(i===1){tx(g,'AI ASSIST',x+16,y+20,'800 14px system-ui',P.ac,'left');for(let r=0;r<4;r++){const a=pr(lt,.3+r*.5,.6+r*.5);g.globalAlpha=a;g.fillStyle=r===1?'rgba(255,255,255,.12)':'rgba(255,255,255,.05)';rr(g,x+14,y+40+r*46,w-28,36,8);g.fill();g.fillStyle=r%2?'#ff6b6b':P.ac;g.fillRect(x+24,y+52+r*46,10,12);g.fillStyle='#c8d0e6';g.fillRect(x+44,y+54+r*46,(w-150)*(.4+.5*((r*37)%10)/10),8);g.globalAlpha=1}
+    if(o.key2){g.fillStyle=P.ac;g.globalAlpha=.9;rr(g,x+w-190,y+8,176,24,12);g.fill();tx(g,o.key2,x+w-102,y+20,'800 12px system-ui','#06121a');g.globalAlpha=1}}
+   if(i===2){tx(g,'ORDER BOOK',x+14,y+18,'700 13px system-ui',P.dim,'left');for(let r=0;r<8;r++){const v=.3+.6*Math.abs(Math.sin(lt*1.7+r*1.3));g.fillStyle=r<4?'rgba(61,220,151,.75)':'rgba(255,99,120,.75)';g.fillRect(x+w/2-(r<4?v*(w/2-20):0),y+40+r*20,v*(w/2-20),14)}}
+   g.restore()});
+  g.fillStyle='#1d2335';g.fillRect(0,560,FW,160);g.fillStyle='#2a3149';g.fillRect(0,556,FW,10);
+  const tk='  EUR/USD ▲  ·  IDX 10Y ▼  ·  LIQUIDITY ●  ·  VOL ▲  ·  SPREAD ▼  ·  ';g.save();g.font='700 16px system-ui';g.fillStyle=P.wa;g.globalAlpha=.85;const tw=g.measureText(tk).width;for(let k=0;k<3;k++)g.fillText(tk,505-((lt*60)%tw)+k*tw,548);g.restore();
+  personBack(g,640,668,1.1,o.look,lt,1);keyText(g,P,o.key,lt)},
+ ai(g,P,lt,d,o){bgGrad(g,P,lt);const cx=FW/2,cy=380,r=rng(3),N=16,nodes=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2+lt*.08,R=i%2?300:210;nodes.push([cx+Math.cos(a)*R*1.35,cy+Math.sin(a)*R*.8])}
+  g.lineWidth=1.5;nodes.forEach(([x,y],i)=>{g.strokeStyle=P.ac;g.globalAlpha=.25;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();const p=((lt*.6+i*.137)%1),gate=o.human&&p>.55&&((lt+i*.3)%3)<1.6;const pp=gate?.55:p;g.globalAlpha=1;g.fillStyle=gate?'#ffd166':P.ac;g.beginPath();g.arc(cx+(x-cx)*pp,cy+(y-cy)*pp,5,0,7);g.fill();
+   g.fillStyle='#0b1020';g.beginPath();g.arc(x,y,16,0,7);g.fill();tx(g,i%3?'▲':'▼',x,y+1,'700 15px system-ui',i%3?P.ac:'#ff6b78')});g.globalAlpha=1;
+  for(let k=0;k<3;k++){g.strokeStyle=P.ac;g.lineWidth=6-k*1.5;g.globalAlpha=.8-k*.2;g.beginPath();g.arc(cx,cy,70+k*26,lt*(1.2-k*.5)+k,lt*(1.2-k*.5)+k+Math.PI*1.3);g.stroke()}
+  const pulse=1+Math.sin(lt*3)*.06;g.globalAlpha=1;g.fillStyle=P.b1;g.beginPath();g.arc(cx,cy,58*pulse,0,7);g.fill();g.strokeStyle=P.ac;g.lineWidth=3;g.stroke();tx(g,'AI',cx,cy+2,'900 40px system-ui',P.ac);
+  if(o.human){const hx=1150,hy=250;g.strokeStyle='#ffd166';g.lineWidth=4;g.setLineDash([10,8]);g.beginPath();g.ellipse(cx,cy,300*1.35*.6,300*.8*.6,0,0,7);g.stroke();g.setLineDash([]);miniPerson(g,hx,hy,1.6,o.look,lt);tx(g,'human check',hx,hy+80,'700 18px system-ui','#ffd166')}
+  keyText(g,P,o.key,lt)},
+ money(g,P,lt,d,o){bgGrad(g,P,lt);const hubs={nl:[FW/2,450],eu:[300,250],us:[980,250]};
+  const share=o.flow==='eu'?.8:o.flow==='us'?.2:.5;const r=rng(5);
+  for(let i=0;i<60;i++){const toEU=r()<share,[sx,sy]=hubs.nl,[ex,ey]=toEU?hubs.eu:hubs.us,p=(lt*.35+r())%1,mx=(sx+ex)/2+(toEU?-80:80),my=Math.min(sy,ey)-60,
+   x=(1-p)*(1-p)*sx+2*(1-p)*p*mx+p*p*ex,y=(1-p)*(1-p)*sy+2*(1-p)*p*my+p*p*ey;g.globalAlpha=Math.sin(p*Math.PI);g.fillStyle='#ffd166';g.beginPath();g.arc(x,y,9,0,7);g.fill();tx(g,'€',x,y+1,'800 11px system-ui','#7a5200')}g.globalAlpha=1;
+  const hub=(x,y,R,label,col,draw)=>{g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle=col;g.lineWidth=4;g.stroke();draw();tx(g,label,x,y+R+28,'800 20px system-ui','#fff')};
+  hub(...hubs.eu,90,'EUROPE','#4d7dff',()=>{for(let i=0;i<12;i++){const a=i/12*Math.PI*2+lt*.2;tx(g,'★',hubs.eu[0]+Math.cos(a)*52,hubs.eu[1]+Math.sin(a)*52,'700 18px system-ui','#ffd166')}});
+  hub(...hubs.us,90,'US & PRIVATE','#ff8a5b',()=>tx(g,'$',hubs.us[0],hubs.us[1]+4,'900 70px system-ui','#ff8a5b'));
+  hub(...hubs.nl,74,'DUTCH SAVINGS','#ff9f1c',()=>tx(g,'NL',hubs.nl[0],hubs.nl[1]+3,'900 42px system-ui','#ff9f1c'));
+  const bw=300,eu=share;g.fillStyle='#4d7dff';rr(g,FW/2-bw/2,120,bw*eu*E.out(pr(lt,.3,2)),16,8);g.fill();g.fillStyle='rgba(255,255,255,.15)';rr(g,FW/2-bw/2,120,bw,16,8);g.fill();
+  keyText(g,P,o.key,lt)},
+ market(g,P,lt,d,o){bgGrad(g,P,lt);const x0=120,x1=1160,y0=170,y1=560,N=42,shown=Math.floor(N*E.io(pr(lt,0,Math.max(2,d*.8))));const r=rng(9);let v=380;
+  g.strokeStyle='rgba(255,255,255,.08)';for(let i=0;i<6;i++){g.beginPath();g.moveTo(x0,y0+i*78);g.lineTo(x1,y0+i*78);g.stroke()}
+  for(let i=0;i<shown;i++){const vol=o.role==='bh'?(i>26?34:16):o.role==='ns'?16:20;let dv=(r()-.5)*vol*2+(o.role==='ns'?-2.2:o.role==='bh'?(i>26?12:-1.5):-.4);const o1=v,c1=cl(v+dv,y0+10,y1-10);const x=x0+i*(x1-x0)/N;
+   g.strokeStyle=c1<o1?P.ac:'#ff6b78';g.fillStyle=g.strokeStyle;g.lineWidth=2;g.beginPath();g.moveTo(x+9,Math.min(o1,c1)-8);g.lineTo(x+9,Math.max(o1,c1)+8);g.stroke();g.fillRect(x+3,Math.min(o1,c1),14,Math.max(8,Math.abs(c1-o1)));v=c1}
+  if(o.role==='bh'&&shown>28){g.save();for(let k=0;k<40;k++){const ax=(k*97+lt*160)%FW,ay=200+(k*53)%320;g.globalAlpha=.6;tx(g,'➜',ax,ay,'700 22px system-ui','#ff6b78')}g.restore();g.fillStyle='rgba(255,40,80,'+(.12+.1*Math.sin(lt*8))+')';g.fillRect(0,0,FW,FH)}
+  if(o.human&&shown>20){const hx=x0+22*(x1-x0)/N;g.strokeStyle='#ffd166';g.lineWidth=3;g.setLineDash([8,8]);g.beginPath();g.moveTo(hx,y0);g.lineTo(hx,y1);g.stroke();g.setLineDash([]);tx(g,'⏸ human review',hx,y0-18,'700 18px system-ui','#ffd166')}
+  keyText(g,P,o.key,lt)},
+ change(g,P,lt,d,o){const sp=FW/2+(1-E.out(pr(lt,0,1.2)))*FW/2;
+  g.fillStyle='#2b2622';g.fillRect(0,0,FW,FH);const r=rng(4);for(let i=0;i<9;i++){g.fillStyle='#e9dfcf';g.globalAlpha=.7;g.save();g.translate(150+r()*360,360+r()*160);g.rotate((r()-.5)*.5);g.fillRect(-40,-28,80,56);g.restore()}g.globalAlpha=1;
+  g.fillStyle='#3a332d';g.fillRect(80,520,520,16);miniPerson(g,340,450,2,o.look,lt,'#5a5048');g.fillStyle='#1b1b1b';rr(g,390,330,20,44,6);g.fill();
+  tx(g,'2026',320,170,'900 80px system-ui','#cbbfae');tx(g,o.then||'People do the work by hand',320,250,'600 24px system-ui','#e9dfcf');
+  g.save();g.beginPath();g.rect(sp,0,FW-sp,FH);g.clip();bgGrad(g,P,lt);miniPerson(g,960,450,2,o.look,lt);
+  g.strokeStyle=P.ac;g.lineWidth=2;g.fillStyle='rgba(61,220,255,.08)';rr(g,1020,300,200,140,12);g.fill();g.stroke();for(let k=0;k<4;k++){g.fillStyle=P.ac;g.globalAlpha=.5+.5*Math.sin(lt*3+k);g.fillRect(1040,320+k*28,60+((k*53+lt*40)%110),10)}g.globalAlpha=1;
+  tx(g,'2036',960,170,'900 80px system-ui','#fff');tx(g,o.now||'AI does the routine work',960,250,'600 24px system-ui',P.hi);g.restore();
+  g.fillStyle=P.ac;g.fillRect(sp-3,0,6,FH)},
+ dilemma(g,P,lt,d,o){bgGrad(g,P,lt);personFront(g,330,430,2,o.look,lt,1);
+  const opts=[o.a||'Trust the model',o.b||'Pause and check'];const hov=Math.floor(lt/1.4)%2;
+  opts.forEach((s,i)=>{const a=E.back(pr(lt,.3+i*.35,1+i*.35));const x=760+(1-a)*200,y=270+i*150;g.globalAlpha=cl(a);g.fillStyle=i===hov?P.ac:'rgba(255,255,255,.1)';rr(g,x,y,420,110,20);g.fill();g.strokeStyle=P.ac;g.lineWidth=3;g.stroke();
+   tx(g,(i?'B':'A'),x+50,y+55,'900 40px system-ui',i===hov?'#06121a':P.ac);tx(g,s,x+235,y+55,'800 28px system-ui',i===hov?'#06121a':'#fff')});g.globalAlpha=1;
+  const cx=1180,cy=150,f=(lt%d)/d;g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=10;g.beginPath();g.arc(cx,cy,40,0,7);g.stroke();g.strokeStyle='#ffd166';g.beginPath();g.arc(cx,cy,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-f));g.stroke();tx(g,'⏱',cx,cy+2,'700 30px system-ui','#fff');
+  keyText(g,P,o.key,lt)},
+ title(g,P,lt,d,o){bgGrad(g,P,lt);skyline(g,P,lt,720,.35,0);const words=String(o.title||'').split(' ');
+  tx(g,o.label,FW/2,250,'800 24px system-ui',P.ac,'center',E.out(pr(lt,0,.6)));g.save();g.font='900 72px system-ui,sans-serif';const tw=g.measureText(o.title).width;let x=FW/2-tw/2;
+  words.forEach((w,i)=>{const a=E.back(pr(lt,.3+i*.18,.9+i*.18));const ww=g.measureText(w+' ').width;g.globalAlpha=cl(a);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(w,x,350+(1-a)*40);x+=ww});g.restore();
+  g.fillStyle=P.ac;g.fillRect(FW/2-tw/2,404,tw*E.io(pr(lt,.8,2)),5);tx(g,'Amsterdam · 2036 · '+o.name,FW/2,450,'500 26px system-ui','#c9d1e6','center',pr(lt,1.2,2))},
+ axes(g,P,lt,d,o){bgGrad(g,P,lt);const m=E.io(pr(lt,1.2,2.6));const lx=360+m*170,rx=920-m*170;
+  [[lx,o.xe,o.xn],[rx,o.ye,o.yn]].forEach(([x,e,n],i)=>{const a=E.back(pr(lt,i*.3,.8+i*.3));g.globalAlpha=cl(a);g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.arc(x,320,110*a,0,7);g.fill();g.strokeStyle=P.ac;g.lineWidth=4;g.stroke();tx(g,e,x,322,'90px system-ui','#fff');
+   g.globalAlpha=cl(a)*(1-m*.6);g.font='700 24px system-ui';wrap(g,n,300).slice(0,2).forEach((l,k)=>tx(g,l,x,470+k*30,'700 24px system-ui','#fff'))});g.globalAlpha=1;
+  tx(g,'+',FW/2,322,'900 60px system-ui',P.ac,'center',pr(lt,.6,1)*(1-m));tx(g,o.name,FW/2,540,'900 54px system-ui','#fff','center',pr(lt,2.4,3.2));tx(g,o.label,FW/2,600,'800 20px system-ui',P.ac,'center',pr(lt,2.6,3.4))},
+ end(g,P,lt,d,o){bgGrad(g,P,lt);skyline(g,P,lt,720,.5,o.role!=='bh');tx(g,o.name,FW/2,300,'900 60px system-ui','#fff','center',pr(lt,0,.8));
+  tx(g,"Story, animation, narrator voice and music generated by AI from the group's input.",FW/2,380,'500 22px system-ui','#c9d1e6','center',pr(lt,.6,1.4));tx(g,'A possible future to discuss, not a forecast.',FW/2,418,'500 22px system-ui','#c9d1e6','center',pr(lt,.8,1.6))}};
+function guessScene(l,i,n){const s=' '+l.toLowerCase()+' ';if(i===0)return 'city';if(i===n-1)return 'city';
+ if(/2026|used to|no longer|years ago|anymore|ten years|a decade/.test(s))return 'change';
+ if(/pension|saving|capital|fund|invest|dollar|abroad|american| us /.test(s))return 'money';
+ if(/ ai |model|algorithm|machine|agent|automat/.test(s))return 'ai';
+ if(/ price|spread|volume|liquidity|crash|sell|buy|market/.test(s))return 'market';
+ if(/should|could|whether|choose|decide|pause| or /.test(s))return 'dilemma';return 'desk'}
+function filmPlan(q,st,Q,vr){const role=st.role||roleOf(q,vr);const look=LOOKS[q]||LOOKS.A;const poles=(Q.x[0]+' '+Q.x[1]+' '+Q.y[0]+' '+Q.y[1]).toLowerCase();
+ const human=/human|people decide|advis|suggest|keep the decision/.test(poles)&&!/ai (decides|executes|takes over)|autopilot/.test(Q.x[0].toLowerCase()+' '+Q.y[0].toLowerCase());
+ const flow=/europe|european|eu /.test(poles)&&!/(us |abroad|outside|private)/.test(poles)?'eu':/(us |abroad|outside|private)/.test(poles)&&!/europe|european/.test(poles)?'us':'mix';
+ let beats=Array.isArray(st.film)&&st.film.length>=4?st.film.filter(b=>b&&b.line):null;
+ if(!beats){const lines=filmScript(st);beats=lines.map((l,i)=>({line:l,scene:guessScene(l,i,lines.length)}))}
+ beats=beats.map((b,i)=>({...b,scene:SCN.includes(b.scene)?b.scene:guessScene(b.line,i,beats.length)}));
+ const keyFor=s=>({city:'Amsterdam, 2036',desk:'On the desk',ai:Q.x[0].length<26?Q.x[0]:'The machines',money:'Where the savings go',market:'The market',change:'2026 → 2036',dilemma:'The decision'})[s];
+ return {role,look,human,flow,name:qLabel(q,vr),title:st.title||qLabel(q,vr),label:role==='ns'?'NORTH STAR':role==='bh'?'BLACK HOLE':'INSIGHT SCENARIO',xe:Q.xe,ye:Q.ye,xn:Q.x[0],yn:Q.y[0],
+  beats:beats.map(b=>({...b,key:String(b.key||keyFor(b.scene)).slice(0,32),key2:b.scene==='desk'?(Q.y[0]||'').slice(0,30):''}))}}
+function filmScript(st){let t=(st.narration&&st.narration.split(/\s+/).length>50)?st.narration:'';
+ if(!t){const ss=(st.story||'').replace(/\n+/g,' ').match(/[^.!?]+[.!?]+["'’”]?/g)||[];let w=0;const out=[];for(const x of ss){out.push(x.trim());w+=x.split(/\s+/).length;if(w>=115)break}t=out.join(' ')}
  return (t.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+["'’”]?/g)||[t]).map(x=>x.trim()).filter(Boolean)}
-function filmMusic(role){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return {stop(){}};const c=new AC();
- const out=c.createGain();out.gain.value=0;out.connect(c.destination);out.gain.linearRampToValueAtTime(role==='bh'?.2:.16,c.currentTime+4);
+/* ---- narrator voice: Kokoro-82M in a Web Worker (free, runs in the browser; model cached after first download) ---- */
+let ttsW=null,ttsSeq=0;const ttsCb={},voiceCache={};let ttsState='idle';
+function ttsWorker(){if(ttsW)return ttsW;const code=`let tts;self.onmessage=async e=>{const {id,lines,voice,speed}=e.data;try{if(!tts){const m=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1/+esm');tts=await m.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'})}const out=[];for(const l of (lines||[])){const a=await tts.generate(l,{voice,speed});out.push({data:a.audio,sr:a.sampling_rate})}self.postMessage({id,out},out.map(o=>o.data.buffer))}catch(err){self.postMessage({id,err:String(err&&err.message||err)})}}`;
+ ttsW=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'});ttsW.onmessage=e=>{const c=ttsCb[e.data.id];delete ttsCb[e.data.id];if(c)c(e.data)};ttsW.onerror=()=>{ttsState='error';Object.values(ttsCb).forEach(c=>c({err:'worker failed'}))};return ttsW}
+function ttsCall(lines){return new Promise((res,rej)=>{const id=++ttsSeq;ttsCb[id]=d=>d.err?rej(new Error(d.err)):res(d.out);ttsWorker().postMessage({id,lines,voice:VOICE.id,speed:VOICE.speed})})}
+function ttsWarm(){if(ttsState!=='idle')return;ttsState='loading';ttsCall([]).then(()=>{ttsState='ready';if(typeof render==='function'&&IS_ADMIN){lastKey='';render()}}).catch(()=>{ttsState='error'})}
+function narrate(lines){const k=lines.join('|');if(!voiceCache[k]){voiceCache[k]={state:'busy'};voiceCache[k].p=ttsCall(lines).then(o=>{voiceCache[k].state='ok';voiceCache[k].out=o;return o}).catch(e=>{voiceCache[k].state='error';throw e})}return voiceCache[k]}
+function narrationReady(q){const st=storyOf(q);if(!st||st.status!=='ok')return null;const Q=quads();if(!Q)return null;const pl=filmPlan(q,st,Q[q],voteResults());const v=voiceCache[pl.beats.map(b=>b.line).join('|')];return v?v.state:null}
+function prepareNarration(){const Q=quads(),vr=voteResults();if(!Q)return;QS.forEach(q=>{const st=storyOf(q);if(st&&st.status==='ok')narrate(filmPlan(q,st,Q[q],vr).beats.map(b=>b.line)).p.catch(()=>{})})}
+/* ---- music ---- */
+function filmMusic(role,c,dest){const out=c.createGain();out.gain.value=0;out.connect(dest);out.gain.linearRampToValueAtTime(role==='bh'?.2:.16,c.currentTime+4);
  const rv=c.createConvolver();const L=c.sampleRate*3,ib=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}rv.buffer=ib;
  const wet=c.createGain();wet.gain.value=.55;rv.connect(wet);wet.connect(out);
  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=role==='bh'?520:role==='ns'?1400:900;lp.connect(out);lp.connect(rv);
  const hz=m=>440*Math.pow(2,(m-69)/12);
  const P={ns:[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,55,62]],in:[[50,57,60,65],[46,53,62,65],[48,55,62,67],[45,52,60,64]],bh:[[36,43,51,55],[32,39,48,51],[34,41,49,53],[35,42,50,53]]}[role==='ns'?'ns':role==='bh'?'bh':'in'];
- const CH=8;let n=0;const nodes=[];
+ const CH=8;let n=0,next=c.currentTime+.1;
  function pad(ch,t){for(const m of ch)for(const [type,det,g] of [['sawtooth',-7,.035],['triangle',6,.06]]){const o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.value=hz(m);o.detune.value=det;
-   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+2.5);e.gain.setValueAtTime(g,t+CH-1);e.gain.linearRampToValueAtTime(0,t+CH+2.5);o.connect(e);e.connect(lp);o.start(t);o.stop(t+CH+3);nodes.push(o)}}
- function bell(m,t,g){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.value=hz(m);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(e);e.connect(out);e.connect(rv);o.start(t);o.stop(t+2.3);nodes.push(o)}
- function pulse(t){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(38,t+.4);e.gain.setValueAtTime(.32,t);e.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(e);e.connect(out);o.start(t);o.stop(t+1);nodes.push(o)}
- function step(){const t=c.currentTime+.1,ch=P[n%P.length];pad(ch,t);
-  if(role==='bh'){for(let b=0;b<CH;b+=1.6)pulse(t+b)}
-  else{const top=ch.map(m=>m+12);for(let b=0;b<CH;b+=role==='ns'?1:2)bell(top[(b*3+n)%top.length]+(b%4===3?12:0),t+b+.5,role==='ns'?.05:.035)}
-  n++}
- step();const iv=setInterval(step,CH*1000);
- return {stop(){clearInterval(iv);try{out.gain.cancelScheduledValues(c.currentTime);out.gain.setValueAtTime(out.gain.value,c.currentTime);out.gain.linearRampToValueAtTime(0,c.currentTime+2.5)}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},2800)}}}
-async function playFilm(q){const st=storyOf(q);if(!st||!st.story)return;const vr=voteResults();const role=st.role||roleOf(q,vr);
- const srcs=[S.img&&S.img[q+'_1'],S.img&&S.img[q],S.img&&S.img[q+'_2']].filter(x=>x&&/^data:image\/jpeg;base64,/.test(x));
- const imgs=await Promise.all(srcs.map(s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}))).then(a=>a.filter(Boolean));
- const ov=document.createElement('div');ov.id='film';ov.innerHTML='<canvas width="1280" height="720"></canvas><div class="sub"></div><div class="fctl"><button data-x="p">❚❚ Pause</button><button data-x="c">✕ Close</button></div>';document.body.appendChild(ov);
+   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+2.5);e.gain.setValueAtTime(g,t+CH-1);e.gain.linearRampToValueAtTime(0,t+CH+2.5);o.connect(e);e.connect(lp);o.start(t);o.stop(t+CH+3)}}
+ function bell(m,t,g){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.value=hz(m);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(e);e.connect(out);e.connect(rv);o.start(t);o.stop(t+2.3)}
+ function pulse(t){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(38,t+.4);e.gain.setValueAtTime(.32,t);e.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(e);e.connect(out);o.start(t);o.stop(t+1)}
+ function step(){const t=next,ch=P[n%P.length];pad(ch,t);
+  if(role==='bh'){for(let b=0;b<CH;b+=1.6)pulse(t+b)}else{const top=ch.map(m=>m+12);for(let b=0;b<CH;b+=role==='ns'?1:2)bell(top[(b*3+n)%top.length]+(b%4===3?12:0),t+b+.5,role==='ns'?.05:.035)}n++;next+=CH}
+ return {tick(){while(next<c.currentTime+2)step()},duck(v){out.gain.setTargetAtTime(v,c.currentTime,.4)},fade(){out.gain.setTargetAtTime(0,c.currentTime,.8)}}}
+/* ---- player ---- */
+async function playFilm(q){const st=storyOf(q),Q=quads();if(!st||!st.story||!Q)return;const vr=voteResults();const pl=filmPlan(q,st,Q[q],vr);const P=PAL[pl.role==='ns'?'ns':pl.role==='bh'?'bh':'in'];
+ const ov=document.createElement('div');ov.id='film';ov.innerHTML='<canvas width="1280" height="720"></canvas><div class="fctl"><button data-x="p">❚❚ Pause</button><button data-x="c">✕ Close</button></div>';document.body.appendChild(ov);
  try{ov.requestFullscreen&&await ov.requestFullscreen()}catch(e){}
- const cv=ov.querySelector('canvas'),g=cv.getContext('2d'),sub=ov.querySelector('.sub');
- const lines=filmScript(st),words=lines.map(l=>l.split(/\s+/).length),total=words.reduce((a,b)=>a+b,0);
- const segOf=i=>imgs.length?Math.min(imgs.length-1,Math.floor(words.slice(0,i).reduce((a,b)=>a+b,0)/total*imgs.length)):0;
- let stopped=false,paused=false,phase='title',seg=0,segT=performance.now(),prev=null,prevT=0,raf=0;const music=filmMusic(role);
- const label=role==='ns'?'NORTH STAR':role==='bh'?'BLACK HOLE':'INSIGHT SCENARIO',name=qLabel(q,vr);
- function cover(im,z,px,py,a){if(!im)return;const s=Math.max(1280/im.width,720/im.height)*z,w=im.width*s,h=im.height*s;g.globalAlpha=a;g.drawImage(im,(1280-w)/2+px*(w-1280)/2,(720-h)/2+py*(h-720)/2,w,h);g.globalAlpha=1}
- function kb(i,t){const k=Math.min(1,t/22000),d=i%2?-1:1;return [1.04+.12*k,d*(.6-1.2*k),(i%3-1)*.5*k]}
- function frame(now){if(stopped)return;raf=requestAnimationFrame(frame);if(paused)return;g.fillStyle='#000';g.fillRect(0,0,1280,720);
-  if(phase==='title'||phase==='end'){const t=now-segT;g.globalAlpha=Math.min(1,t/900);g.fillStyle='#fff';g.textAlign='center';
-   if(phase==='title'){g.font='600 22px system-ui,sans-serif';g.fillStyle=role==='ns'?'#3ddc97':role==='bh'?'#ff6b6b':'#7fb0ff';g.fillText(label,640,300);g.fillStyle='#fff';g.font='700 56px system-ui,sans-serif';g.fillText(st.title||name,640,372);g.font='24px system-ui,sans-serif';g.fillStyle='#bbb';g.fillText('Amsterdam · 2036 · '+name,640,420)}
-   else{g.font='700 40px system-ui,sans-serif';g.fillText(name,640,330);g.font='20px system-ui,sans-serif';g.fillStyle='#aaa';g.fillText("Story, pictures, narrator voice and music generated by AI from the group's input.",640,385);g.fillText('A possible future to discuss — not a forecast.',640,415)}
-   g.globalAlpha=1;return}
-  const t=now-segT;const [z,px,py]=kb(seg,t);cover(imgs[seg],z,px,py,1);
-  if(prev!==null&&now-prevT<1400){const [z2,px2,py2]=kb(prev,22000);cover(imgs[prev],z2,px2,py2,1-(now-prevT)/1400)}
-  const gr=g.createLinearGradient(0,470,0,720);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=gr;g.fillRect(0,470,1280,250)}
+ const g=ov.querySelector('canvas').getContext('2d');const AC=window.AudioContext||window.webkitAudioContext;const c=new AC();const master=c.createGain();master.connect(c.destination);const music=filmMusic(pl.role,c,master);
+ let stopped=false,raf=0,phase='prep';const t0=c.currentTime;const clock=()=>c.currentTime-t0;
+ const lines=pl.beats.map(b=>b.line);const nv=narrate(lines);let audio=null;
+ const close=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);try{music.fade()}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},900);try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}ov.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',onKey);
+ ov.querySelector('[data-x=c]').onclick=close;ov.querySelector('[data-x=p]').onclick=e=>{if(c.state==='running'){c.suspend();e.target.textContent='▶ Play'}else{c.resume();e.target.textContent='❚❚ Pause'}};
+ let segs=null,start=0;
+ const build=()=>{const pre=[{s:'title',d:3.4},{s:'axes',d:4.2}];let t=0;segs=[];pre.forEach(x=>{segs.push({...x,t});t+=x.d});const vStart=t;
+  pl.beats.forEach((b,i)=>{const dur=audio?audio[i].length/audio[i].sampleRate/VOICE.rate+.35:Math.max(2.4,b.line.split(/\s+/).length/2.5+.3);segs.push({s:b.scene,d:dur,t,b});t+=dur});
+  segs.push({s:'end',d:5.5,t});t+=5.5;
+  for(let i=segs.length-1;i>0;i--){const a=segs[i-1],b=segs[i];if(a.b&&b.b&&a.s===b.s&&b.s!=='dilemma'){a.d+=b.d;a.lines=(a.lines||[a.b]).concat(b.lines||[b.b]);segs.splice(i,1)}}
+  if(audio){let at=c.currentTime+(vStart-(clock()-start));const ins=[];pl.beats.forEach((b,i)=>{const src=c.createBufferSource();src.buffer=audio[i];src.playbackRate.value=VOICE.rate;src.connect(master);src.start(at);ins.push([at,at+audio[i].duration/VOICE.rate]);at+=audio[i].duration/VOICE.rate+.35});
+   music.duck(pl.role==='bh'?.11:.08)}
+  return t};
+ const subAt=T=>{let t=segs.find(s=>T>=s.t&&T<s.t+s.d);if(!t||!t.b)return null;const ls=t.lines||[t.b];let acc=t.t;for(const b of ls){const k=pl.beats.indexOf(b);const dd=audio?audio[k].length/audio[k].sampleRate/VOICE.rate+.35:Math.max(2.4,b.line.split(/\s+/).length/2.5+.3);if(T<acc+dd)return b.line;acc+=dd}return null};
+ let total=0;
+ function frame(){if(stopped)return;raf=requestAnimationFrame(frame);music.tick();const T=clock();g.save();
+  if(phase==='prep'){SC.title(g,P,T,99,pl);tx(g,'Preparing the narrator voice…',FW/2,640,'500 20px system-ui','#c9d1e6','center',.6+.4*Math.sin(T*3));g.restore();return}
+  const L=T-start;if(L>=total){g.restore();close();return}
+  const i=segs.findIndex(s=>L>=s.t&&L<s.t+s.d),s=segs[i];const lt=L-s.t;const o={...pl,...(s.b||{}),role:pl.role};
+  SC[s.s](g,P,lt,s.d,o);
+  if(lt<.6&&i>0){const p=segs[i-1];g.save();g.beginPath();g.rect(0,0,FW*(1-E.io(lt/.6)),FH);g.clip();SC[p.s](g,P,p.d-.01+lt,p.d,{...pl,...(p.b||{}),role:pl.role});g.restore()}
+  const sub=subAt(L);if(sub){g.font='600 30px system-ui,sans-serif';const ls=wrap(g,sub,1080).slice(0,3);const h=ls.length*40+28;g.fillStyle='rgba(0,0,0,.55)';rr(g,80,FH-40-h,FW-160,h,14);g.fill();ls.forEach((l,k)=>tx(g,l,FW/2,FH-40-h+34+k*40,'600 30px system-ui','#fff'))}
+  g.restore()}
  raf=requestAnimationFrame(frame);
- const voice=await filmVoice();const ss=window.speechSynthesis;
- const wait=ms=>new Promise(r=>{const t0=Date.now();const iv=setInterval(()=>{if(stopped||(!paused&&Date.now()-t0>=ms)){clearInterval(iv);r()}},100)});
- function say(text){return new Promise(r=>{const n=text.split(/\s+/).length;if(!voice||!ss){wait(Math.max(2500,n*430)).then(r);return}
-  const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=/Natural/i.test(voice.name)?.9:.85;u.pitch=.7;u.volume=1;
-  let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,n*900+4000);ss.speak(u)})}
- function close(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);try{ss&&ss.cancel()}catch(e){}music.stop();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}ov.remove()}
- ov.querySelector('[data-x=c]').onclick=close;
- ov.querySelector('[data-x=p]').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶ Play':'❚❚ Pause';try{paused?ss.pause():ss.resume()}catch(x){}};
- document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
- await wait(3500);if(stopped)return;phase='film';segT=performance.now();
- for(let i=0;i<lines.length&&!stopped;i++){const s2=segOf(i);if(s2!==seg){prev=seg;prevT=performance.now();seg=s2;segT=prevT}
-  sub.style.opacity=0;await wait(150);sub.textContent=lines[i];sub.style.opacity=1;await say(lines[i]);await wait(250)}
- if(stopped)return;sub.style.opacity=0;await wait(1200);phase='end';segT=performance.now();await wait(4500);close()}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-film]');if(b){e.preventDefault();playFilm(b.dataset.film)}
- if(e.target.id==='fvtest'){filmVoice().then(v=>{if(!v)return alert('No voice found in this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Amsterdam, twenty thirty-six. Before the market opens, the screens wake up one by one.');u.voice=v;u.lang=v.lang;u.rate=/Natural/i.test(v.name)?.9:.85;u.pitch=.7;speechSynthesis.speak(u)})}});
-document.addEventListener('change',e=>{if(e.target.id==='fvoice')ls.set('cc36-voice',e.target.value)});
-function voicePicker(){const ss=window.speechSynthesis;if(!ss)return '<p class="small mute">This browser has no narrator voices; the film will show subtitles only.</p>';
- const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));if(!v.length){setTimeout(()=>{const el=document.getElementById('fvoice');if(el&&el.options.length<2)render()},800);}
- const cur=ls.get('cc36-voice');let best='';for(const re of FILM_VOICES){const f=v.find(x=>re.test(x.name));if(f){best=f.name;break}}const sel=cur&&v.some(x=>x.name===cur)?cur:best;
- return `<div class="row small" style="margin-top:10px;align-items:center;gap:8px">🎙️ Narrator voice for the films: <select id="fvoice">${v.map(x=>`<option ${x.name===sel?'selected':''} value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select><button id="fvtest">▶ Test voice</button><span class="mute">Pick a deep, calm male voice. The choice is saved on this laptop.</span></div>`}
+ const waitV=nv.state==='ok'?Promise.resolve(nv.out):Promise.race([nv.p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),nv.state==='busy'?90000:1))]);
+ try{const out=await waitV;audio=out.map(o=>{const b=c.createBuffer(1,o.data.length,o.sr);b.copyToChannel(o.data instanceof Float32Array?o.data:new Float32Array(o.data),0);return b})}catch(e){audio=null}
+ if(stopped)return;start=clock();phase='play';total=build()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-film]');if(b){e.preventDefault();playFilm(b.dataset.film)}});
 
 function storyVisual(q,Q,role,name,score){const st=storyOf(q);const img=S.img&&S.img[q];const svg=scene(q,Q,role,name,score);
+ const fb=IS_ADMIN&&st&&st.status==='ok'&&st.story?`<button class="filmbtn" data-film="${q}">▶ Play the 1-minute film</button>`:'';
  const badge=t=>`<div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem">${t}</div>`;
- if(img&&/^data:image\/jpeg;base64,/.test(img))return `<div style="position:relative">${svg}<img src="${img}" alt="${esc(name)}" class="scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${badge(esc(name))}${st&&st.status==='ok'&&st.story?`<button class="filmbtn" data-film="${q}">▶ Watch the 1-minute film</button>`:''}</div>`;
- return `<div style="position:relative">${svg}${st&&st.status==='writing'?badge('✨ AI is writing this story…'):st&&st.status==='painting'?badge('🎨 AI is painting this future…'):''}</div>`}
+ if(img&&/^data:image\/jpeg;base64,/.test(img))return `<div style="position:relative">${svg}<img src="${img}" alt="${esc(name)}" class="scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${badge(esc(name))}${fb}</div>`;
+ return `<div style="position:relative">${svg}${fb}${st&&st.status==='writing'?badge('✨ AI is writing this story…'):st&&st.status==='painting'?badge('🎨 AI is painting this future…'):''}</div>`}
 function storyBody(q,Q,vr){const st=storyOf(q);const r=vr.q[q];const notes=notesOf(q).map(v=>v.note).filter(Boolean);
- const head=st&&(st.status==='ok'||st.status==='painting')&&st.story?`<h2 style="margin:8px 0">${esc(st.title)}</h2>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="small mute">✨ Story and picture generated by AI (Pollinations) from the group's two axes, notes and votes. Check them critically.</p>`
+ const head=st&&(st.status==='ok'||st.status==='painting')&&st.story?`<h2 style="margin:8px 0">${esc(st.title)}</h2>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="small mute">✨ Generated by AI from the group's input.</p>`
   :st&&st.status==='error'?`<div class="warn">The AI service did not answer (${esc(st.msg)}). The group's own notes are shown below.</div>`
   :`<p class="mute">✨ The AI is writing this story from the group's input…</p>`;
  return `${head}<details style="margin-top:6px"><summary class="small">What the group wrote and scored (${notes.length} notes)</summary><p class="small"><b>${esc(Q.x[0])}:</b> ${esc(Q.x[1])} <b>${esc(Q.y[0])}:</b> ${esc(Q.y[1])}</p>${notes.map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}${r.score!=null?`<p class="small">Group score <b>${r.score.toFixed(1)} / 25</b>.</p>`:''}</details>`}
@@ -1658,7 +1775,7 @@ function renderPart(st){
  const key=[st,!!joined,sub('scores'),sub('quad'),sub('votes'),sub('back'),sub('comments'),JSON.stringify(pend),live?JSON.stringify([S.scores,S.votes,S.quad,S.meta,S.runoff]).length:'',stKey,JSON.stringify(S.meta&&S.meta.axes||'')].join('|');
  if(key===lastKey)return;lastKey=key;
  const A=$('#app');
- if(!joined){A.innerHTML=`<div class="card hero"><h1>Welcome 👋</h1><p class="mute">Session ${esc(CODE)} · Dutch capital markets 2036. Your name is only used during the session. In the report you appear by role, never by name (Chatham House Rule).</p></div>
+ if(!joined){A.innerHTML=`<div class="card hero"><h1>Welcome 👋</h1><p class="mute">Session ${esc(CODE)} · Dutch capital markets 2036. Your name is only used during the session (Chatham House Rule).</p></div>
   <div class="card"><div class="row"><input id="nm" type="text" maxlength="40" placeholder="Your first name" style="max-width:300px"><button class="pri" id="jn">Join</button></div></div>`;
   $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n)return;PID=PID||rid(10);ss.set('cc36-pid-'+CODE,PID);$('#jn').disabled=true;await B.set('people/'+PID,{name:n.slice(0,40),t:Date.now()})};return}
  const hi=`<p class="mute small">Signed in as <b>${esc(joined.name)}</b></p>`;
@@ -1667,7 +1784,7 @@ function renderPart(st){
   <p class="mute">The next step opens here automatically when the facilitator moves on. You don't need to refresh.</p></div>`};
  if(st==='lobby')return A.innerHTML=`<div class="card">${hi}<h2>✅ You're in</h2><p class="mute">Waiting for the facilitator to start. The next step opens automatically.</p></div>`;
  if(st==='score'){if(sub('scores')||pend.sc==='sending')return partScoreDone(hi);return partScore(hi)}
- if(st==='results'){const rows=agg();A.innerHTML=`<div class="card">${hi}<h2>Group results</h2><p class="mute">The facilitator now proposes the two axes, and the group checks that they are independent.</p>${chart(rows,{sel:S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`;return}
+ if(st==='results'){const rows=agg();A.innerHTML=`<div class="card">${hi}<h2>Group results</h2><p class="mute">Follow the discussion on the main screen.</p>${chart(rows,{sel:S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`;return}
  if(st==='matrix'){if(sub('quad')||pend.q)return wait('q','Your scenario notes are in');return partMatrix(hi)}
  if(st==='vote'){if(sub('votes')||pend.v)return wait('v','Your vote is in');return partVote(hi)}
  if(st==='final'){const ro=S.meta&&S.meta.runoff;let roCard='';
@@ -1680,11 +1797,11 @@ function renderPart(st){
  if(st==='back'){if(sub('back')||pend.b)return wait('b','Your backcasting answers are in');return partBack(hi)}
  if(st==='end'){if(sub('comments')||pend.c){if(pend.c==='sending')return wait('c','');A.innerHTML=`<div class="card hero"><h1>Thank you! 🙏</h1><p class="mute">You will receive the session summary and, after 17 January 2027, the final report.</p></div>`;return}return partStories(hi)}}
 
-function trendCard(t,inner){return `<div class="trend"><div class="ico">${t.e}</div><div><div><span class="code c-${t.cl}">${t.id}</span><span class="ttl">${esc(t.t)}</span></div><div style="margin-top:4px">${esc(t.d)}</div><div class="ev"><b>Evidence:</b> ${esc(t.ev)}</div><div class="refs">Sources: ${esc(t.ref)}</div></div>${inner?`<div class="scores">${inner}</div>`:''}</div>`}
+function trendCard(t,inner){return `<div class="trend"><div class="ico">${t.e}</div><div><div><span class="code c-${t.cl}">${t.id}</span><span class="ttl">${esc(t.t)}</span></div><div style="margin-top:4px">${esc(t.d)}</div><details class="small" style="margin-top:4px"><summary class="mute">Evidence and sources</summary><div class="ev">${esc(t.ev)}</div><div class="refs">${esc(t.ref)}</div></details></div>${inner?`<div class="scores">${inner}</div>`:''}</div>`}
 function partScore(hi){draft.sc=draft.sc||{};const A=$('#app');
  A.innerHTML=`<div class="card">${hi}<h2>Step 2 · Score 20 trends</h2><p class="mute">Give your own view. There are no right answers.</p>
- <div class="grid2"><div class="note"><b>Impact (1–5)</b>How much will this change the work of traders and analysts, market integrity or Dutch savers by 2036? 1 = marginal · 3 = changes how a large part of the market works · 5 = changes who decides, who earns and who carries risk.</div>
- <div class="note"><b>Uncertainty (1–5)</b>How open is the outcome? 1 = direction and size are clear · 3 = direction clear, size open · 5 = experts disagree even on the direction.</div></div></div>
+ <div class="grid2"><div class="note"><b>Impact (1–5)</b>How much will this change the work of traders and analysts by 2036? 1 = little · 5 = changes who decides and who earns.</div>
+ <div class="note"><b>Uncertainty (1–5)</b>How open is the outcome? 1 = clear · 5 = experts disagree even on the direction.</div></div></div>
  <div class="card" id="list">${TR.map(t=>trendCard(t,['i','u'].map(d=>`<div style="margin:5px 0"><span class="lab">${d==='i'?'Impact':'Uncertainty'}</span><span class="seg" data-t="${t.id}" data-d="${d}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.sc[t.id]&&draft.sc[t.id][d]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join(''))).join('')}
  <div class="sticky"><span id="cnt" class="small"></span><button class="pri" id="sb">Send scores</button></div></div>`;
  const upd=()=>{const n=TR.filter(t=>draft.sc[t.id]&&draft.sc[t.id].i&&draft.sc[t.id].u).length;$('#cnt').textContent=n+' of 20 trends complete';$('#sb').disabled=n<20};
@@ -1698,13 +1815,13 @@ function partMatrix(hi){const a=axes(),Q=quads();draft.q=draft.q||{};if(!a){$('#
  const cell=q=>{const d=draft.q[q]||{};return `<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
  <textarea data-q="${q}" data-f="note" placeholder="What does this future mean for traders, analysts and savers? Good sides, bad sides.">${esc(d.note||'')}</textarea>
  <input type="text" data-q="${q}" data-f="name" maxlength="40" placeholder="Your name for this scenario" value="${esc(d.name||'')}" style="margin-top:8px"></div>`};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Step 4 · Build the four scenarios</h2><p class="mute">Each box combines one end of each axis. Two features are suggested; add what you think happens and propose a short, memorable name. A name is required for every box.</p>${mxShell(a.X,a.Y,QS.map(cell).join(''))}
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 4 · Build the four scenarios</h2><p class="mute">Write what each future means for traders and analysts, and give it a short name.</p>${mxShell(a.X,a.Y,QS.map(cell).join(''))}
  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="pri" id="sq">Send scenario notes</button></div></div>`;
  $('#app').querySelectorAll('[data-q]').forEach(el=>el.oninput=()=>{const q=el.dataset.q;draft.q[q]=draft.q[q]||{};draft.q[q][el.dataset.f]=el.value;saveDraft()});
  $('#sq').onclick=()=>{const miss=QS.filter(q=>!(draft.q[q]&&(draft.q[q].name||'').trim()));if(miss.length){alert('Please propose a name for scenario '+miss.join(', '));return}
   const v={done:true};QS.forEach(q=>v[q]={note:(draft.q[q].note||'').slice(0,800),name:draft.q[q].name.trim().slice(0,40)});send('q','quad/'+PID,v)}}
 function partVote(hi){const Q=quads();draft.v=draft.v||{names:{},crit:{}};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">For each scenario: read what everyone wrote, pick the best name, then score how good this future would be (1 = very bad, 5 = very good) on five criteria. The highest total becomes the <b>North Star</b>, the lowest the <b>Black Hole</b>.</p></div>`+
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">Pick the best name and score each future (1 = very bad, 5 = very good). Highest total = <b>North Star</b>, lowest = <b>Black Hole</b>.</p></div>`+
  QS.map(q=>{const opts=nameOptions(q);const notes=notesOf(q);return `<div class="vote-q"><div class="tag mute small">SCENARIO ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3>
  <div class="grid2"><div><p class="small mute" style="margin:6px 0">What everyone wrote (${notes.length}):</p>${notes.map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Proposed name: ${esc(v.name)}</b></div>`).join('')||'<p class="mute small">–</p>'}</div>
  <div><h3>Best name</h3>${opts.map(o=>`<label class="opt"><input type="radio" name="n${q}" value="${esc(o)}" ${draft.v.names[q]===o?'checked':''}> ${esc(o)}</label>`).join('')||'<p class="small mute">No names proposed.</p>'}
@@ -1722,10 +1839,10 @@ function backIntro(){const vr=voteResults(),Q=quads();const ns=vr.ns;if(!ns||!Q)
  <details><summary>What the group wrote about it</summary>${notesOf(ns).map(v=>v.note).filter(Boolean).map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}</details>
  <p class="small mute">Group score ${f1(vr.q[ns].score)} / 25</p></div></div>`}
 function partBack(hi){draft.b=draft.b||{};
- const QQ=[['y2030','2030','What must already be true in 2030?','Imagine it is 2036 and the North Star has happened. Looking back: what had to be in place by 2030? Think of rules, technology, how firms work, and where savings are invested.','e.g. Every AI trading model has a named human owner and a kill switch'],
-  ['y2027','2027','What has to start in 2027?','Now go back further, to next year. What must someone (AFM, an exchange, a trading firm, a bank, the government, you) start doing in 2027 so that 2030 becomes possible?','e.g. AFM pilots a "decision passport" for AI-assisted trades'],
-  ['sig','Today','Which signal do you already see today?','Name one thing happening now that points towards this future: a rule, a news item, a company or a habit.','e.g. ESMA now treats ML trading signals as algorithms']];
- $('#app').innerHTML=`<div class="card">${hi}<h2>Step 7 · Backcasting: from 2036 back to today</h2><p class="mute">Backcasting means: start from the future we want and work backwards to find the steps that lead there.</p>${backIntro()}</div>
+ const QQ=[['y2030','2030','What must already be true in 2030?','Rules, technology, how firms work, where savings go.','e.g. Every AI trading model has a named human owner and a kill switch'],
+  ['y2027','2027','What has to start in 2027?','Who must start what: AFM, an exchange, a firm, the government, you?','e.g. AFM pilots a "decision passport" for AI-assisted trades'],
+  ['sig','Today','Which signal do you already see today?','A rule, a news item, a company or a habit.','e.g. ESMA now treats ML trading signals as algorithms']];
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 7 · Backcasting: from 2036 back to today</h2><p class="mute">Start from the future we want and work backwards.</p>${backIntro()}</div>
  <div class="card">${QQ.map(([k,yr,q,ex,ph],i)=>`<div class="step"><div class="num">${i+1}</div><div style="flex:1"><h3>${yr} · ${q}</h3><p class="small mute" style="margin:0 0 6px">${ex}</p><textarea data-k="${k}" placeholder="${esc(ph)}">${esc(draft.b[k]||'')}</textarea></div></div>`).join('')}
  <div class="row" style="justify-content:flex-end"><button class="pri" id="bb">Send</button></div></div>`;
  $('#app').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{draft.b[t.dataset.k]=t.value;saveDraft()});
@@ -1733,7 +1850,7 @@ function partBack(hi){draft.b=draft.b||{};
   send('b','back/'+PID,{done:true,y2030:(draft.b.y2030||'').slice(0,600),y2027:(draft.b.y2027||'').slice(0,600),sig:(draft.b.sig||'').slice(0,600)})}}
 function partStories(hi){const Q=quads(),vr=voteResults();draft.c=draft.c||{};if(!Q){$('#app').innerHTML=`<div class="card">${hi}<h2>Thank you!</h2></div>`;return}
  const order=[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean);QS.forEach(q=>{if(!order.includes(q))order.push(q)});
- $('#app').innerHTML=`<div class="card">${hi}<h2>Step 8 · Four stories of 2036</h2><p class="mute">An AI turned your group's axes, notes and votes into a short story and a picture for each future. Read them and leave a comment: what is missing, what surprises you, what does it mean for traders and analysts?</p></div>`+
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 8 · Four stories of 2036</h2><p class="mute">AI turned the group's work into four stories. Leave a comment: what is missing or surprising?</p></div>`+
  order.map(q=>{const role=roleOf(q,vr);return `<div class="card"><div class="grid2"><div>${storyVisual(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}</div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyBody(q,Q[q],vr)}
  <textarea data-c="${q}" placeholder="Your comment on this story" style="margin-top:10px">${esc(draft.c[q]||'')}</textarea></div></div></div>`}).join('')+
  `<div class="card row" style="justify-content:flex-end"><button class="pri" id="cb">Send comments</button></div>`;
@@ -1752,18 +1869,17 @@ function finalBlocks(admin){const a=axes(),Q=quads(),vr=voteResults(),rows=agg()
   const rc=runoffCount(kind,ro.opts);return `<div class="warn"><b>Tie-break vote for the ${lbl}</b> — ${rc.n} / ${people().length} voted.<div style="margin:8px 0">${ro.opts.map(q=>`<div class="row small" style="gap:8px;margin:4px 0"><span style="width:180px">${esc(qLabel(q,vr))}</span><div style="flex:1">${bar(rc.c[q],Math.max(1,people().length),'#ff4f00')}</div><b>${rc.c[q]}</b></div>`).join('')}</div><button class="pri" data-roclose="${kind}">Close tie-break vote</button></div>`};
  if(vr.nsC.length>1&&!vr.ns)tieNote+=tieBox('ns',vr.nsC);
  else if(vr.bhC.length>1&&!vr.bh)tieNote+=tieBox('bh',vr.bhC);
- const top=rows.filter(r=>r.mi!=null).slice(0,6);
- const ourRows=top.map((r,i)=>{const d=Math.max(Math.abs(r.mi-r.t.i),Math.abs(r.mu-r.t.u));return `<tr><td><span class="rank">${i+1}</span></td><td><span style="font-size:1.3rem;margin-right:6px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span><b>${esc(r.t.t)}</b></td>
+ const top=rows.filter(r=>r.mi!=null).slice(0,5);
+ const ourRows=top.map((r,i)=>{const d=Math.max(Math.abs(r.mi-r.t.i),Math.abs(r.mu-r.t.u));return `<tr><td><span class="rank">${i+1}</span></td><td ${tipAttr(r.t.t+'\n'+r.t.why)}><span style="font-size:1.3rem;margin-right:6px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span><b>${esc(r.t.t)}</b></td>
   <td style="min-width:150px"><div class="small">Group ${f1(r.mi)} · Ours ${r.t.i}</div>${bar(r.mi,5,'#ff4f00')}${bar(r.t.i,5,'#9aa4b2')}</td>
   <td style="min-width:150px"><div class="small">Group ${f1(r.mu)} · Ours ${r.t.u}</div>${bar(r.mu,5,'#2563eb')}${bar(r.t.u,5,'#9aa4b2')}</td>
-  <td class="n ${d>=1.5?'flag':''}">${d.toFixed(1)}</td><td class="small">${esc(r.t.why)}<div class="refs">${esc(r.t.ref)}</div></td></tr>`}).join('');
+  <td class="n ${d>=1.5?'flag':''}">${d.toFixed(1)}</td></tr>`}).join('');
  const our=q=>`<div class="q ${q==='A'?'ns':q==='D'?'bh':''}">${OUR_MX.q[q][1]?`<span class="badge ${q==='A'?'b-ns':'b-bh'}">${esc(OUR_MX.q[q][1])}</span> `:''}<b>${esc(OUR_MX.q[q][0])}</b><div class="small" style="margin-top:4px">${esc(OUR_MX.q[q][2])}</div></div>`;
- return `<div class="card"><h2>Group matrix</h2>${tieNote}${mxShell(a.X,a.Y,QS.map(cell).join(''))}<p class="small mute">${vr.n} vote(s). North Star = highest mean total on the five criteria; Black Hole = lowest.</p></div>
- <div class="card"><h2>Top 6 trends: group vs our analysis</h2><div class="grid2"><div>${chart(rows,{ours:true,sel:[a.X.id,a.Y.id]})}</div>
- <div><h3>Our own axes and why</h3><ul class="small"><li><b>D1 AI autonomy in trading decisions</b> = T1, T2, T3, R1, R7, R8 (highest combined scores; T1 = 5 × 5).</li><li><b>D6 Where Dutch savings are invested</b> = E1, E5, P3, R4, S3: high impact; the uncertainty is in where the money goes.</li><li>Independence: AI autonomy can rise in a deep European market or a US-anchored one, so D1 and D6 combine freely.</li><li>P1 geopolitics scores high but drives D6 → background. P2 touches both axes → storyline of Rented Robots.</li></ul>
- <div style="background:#f6f8fb;border-radius:10px;padding:10px 12px;margin-top:8px">Group axes: <b>${esc(a.X.id)} × ${esc(a.Y.id)}</b> · Our axes: <b>D1 × D6</b></div></div></div>
- <div style="overflow:auto;margin-top:12px"><table><tr><th>#</th><th>Trend</th><th>Impact</th><th>Uncertainty</th><th>Gap</th><th>Our reasoning and sources</th></tr>${ourRows}</table></div><p class="small mute">Orange bar = group, grey bar = ours. Gap ≥ 1.5 in orange: discuss why the group and our analysis differ.</p></div>
- <div class="card"><h2>Our own matrix (D1 × D6)</h2>${mxGrid(OUR_MX.x,OUR_MX.xp,OUR_MX.y,OUR_MX.yp,QS.map(our).join(''))}<p class="small mute">Placement of Slow Lane and Rented Robots is our working assumption.</p></div>`}
+ return `<div class="card"><h2>Group matrix</h2>${tieNote}${mxShell(a.X,a.Y,QS.map(cell).join(''))}<p class="small mute">${vr.n} votes.</p></div>
+ <div class="card"><h2>Top 5 trends: group vs our analysis</h2><div class="grid2"><div>${chart(rows,{ours:true,sel:[a.X.id,a.Y.id],top:5,only:true})}</div>
+ <div><div style="background:#f6f8fb;border-radius:10px;padding:10px 12px">Group axes: <b>${esc(a.X.id)} × ${esc(a.Y.id)}</b> · Our axes: <b>D1 × D6</b></div>
+ <div style="overflow:auto;margin-top:12px"><table><tr><th>#</th><th>Trend</th><th>Impact</th><th>Uncertainty</th><th>Gap</th></tr>${ourRows}</table></div><p class="small mute">Orange = group, grey = ours. Orange gap: discuss.</p></div></div></div>
+ <div class="card"><h2>Our own matrix (D1 × D6)</h2>${mxGrid(OUR_MX.x,OUR_MX.xp,OUR_MX.y,OUR_MX.yp,QS.map(our).join(''))}</div>`}
 
 /* ===== admin ===== */
 function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.findIndex(s=>s[0]===st);
@@ -1785,33 +1901,34 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
  else if(st==='score')body=`<div class="card"><h1>Step 2 · Scoring the 20 trends</h1>${progress('scores','have sent their scores. Results stay hidden until you press Next.')}</div>`;
  else if(st==='results'){const rows=agg();const tie=tieInfo(rows);
   if(!adminSel||!adminSel.length)adminSel=S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).filter(r=>r.iu!=null).map(r=>r.t.id);
-  body=`<div class="card"><h1>Step 3 · Results: impact × uncertainty</h1><p class="mute">${doneOf('scores').length} participant(s) scored. Ranked by mean impact × mean uncertainty; equal products are ranked by higher uncertainty (Cairns &amp; Wright, 2017). <span class="flag">!</span> = scores spread widely (SD ≥ 1.2): discuss first.</p>
+  body=`<div class="card"><h1>Step 3 · Results: impact × uncertainty</h1><p class="mute">Ranked by impact × uncertainty. <span class="flag">!</span> = the group disagrees: discuss first.</p>
   ${tie&&tie.type==='true'?`<div class="warn"><b>Tie for the second axis:</b> ${tie.ids.join(', ')}. Ask the group, then tick the one that goes forward.</div>`:''}
   ${tie&&tie.type==='broken'?`<div class="warn">${tie.a} and ${tie.b} have the same impact × uncertainty; ${tie.a} is ranked higher because its uncertainty is higher.</div>`:''}
   <div class="grid2"><div>${chart(rows,{sel:adminSel})}</div><div style="overflow:auto;max-height:520px"><table><tr><th></th><th>#</th><th>Trend</th><th>Impact</th><th>Uncert.</th><th>I×U</th><th></th></tr>
   ${rows.map((r,i)=>`<tr class="${adminSel.includes(r.t.id)?'top':''}"><td><input type="checkbox" data-ax="${r.t.id}" ${adminSel.includes(r.t.id)?'checked':''}></td><td><span class="rank">${i+1}</span></td><td ${tipAttr(r.t.id+' · '+r.t.t+'\n'+r.t.d)}><span style="margin-right:4px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.t)}</td><td style="min-width:80px"><div class="small">${f1(r.mi)}</div>${bar(r.mi,5,'#ff4f00')}</td><td style="min-width:80px"><div class="small">${f1(r.mu)}</div>${bar(r.mu,5,'#2563eb')}</td><td class="n">${r.iu==null?'–':r.iu.toFixed(1)}</td><td class="flag">${r.sd>=1.2?'!':''}</td></tr>`).join('')}</table></div></div></div>
   <div class="card"><h2>Confirm the two axes</h2><p>Horizontal: <b>${esc(adminSel[0]?TBY[adminSel[0]].t:'–')}</b> · Vertical: <b>${esc(adminSel[1]?TBY[adminSel[1]].t:'–')}</b> <button id="sw" ${adminSel.length<2?'disabled':''}>Swap</button></p>
   ${adminSel.length===2?`<p class="small">${esc(TBY[adminSel[0]].poles[0][0])} ↔ ${esc(TBY[adminSel[0]].poles[1][0])} &nbsp;|&nbsp; ${esc(TBY[adminSel[1]].poles[0][0])} ↔ ${esc(TBY[adminSel[1]].poles[1][0])}</p>`:''}
-  <h3>Independence test — ask the group</h3><p class="small mute">Why: the two axes must move independently. If one automatically causes the other, the four scenarios collapse into two. Read each question aloud and tick it only if the group agrees.</p>${(adminSel.length===2?(()=>{const X=TBY[adminSel[0]],Y=TBY[adminSel[1]];return [`Can “${X.poles[0][0]}” happen together with “${Y.poles[1][0]}”, and also with “${Y.poles[0][0]}”? And the same for “${X.poles[1][0]}”?`,`Are “${X.poles[0][0]}” vs “${X.poles[1][0]}” and “${Y.poles[0][0]}” vs “${Y.poles[1][0]}” real opposites that could both plausibly happen by 2036?`,`Would the work of traders and analysts in Dutch capital markets look different in each of the four futures (jobs, skills, who decides, income)?`]})():['Select two trends first.','','']).map((q,i)=>q?`<label class="opt"><input type="checkbox" data-in="${i}" ${indep[i]?'checked':''}> ${esc(q)}</label>`:'').join('')}
+  <h3>Independence test — ask the group</h3><p class="small mute">Read aloud. Tick only if the group agrees.</p>${(adminSel.length===2?(()=>{const X=TBY[adminSel[0]],Y=TBY[adminSel[1]];return [`Can “${X.poles[0][0]}” happen together with “${Y.poles[1][0]}”, and also with “${Y.poles[0][0]}”? And the same for “${X.poles[1][0]}”?`,`Are “${X.poles[0][0]}” vs “${X.poles[1][0]}” and “${Y.poles[0][0]}” vs “${Y.poles[1][0]}” real opposites that could both plausibly happen by 2036?`,`Would the work of traders and analysts in Dutch capital markets look different in each of the four futures (jobs, skills, who decides, income)?`]})():['Select two trends first.','','']).map((q,i)=>q?`<label class="opt"><input type="checkbox" data-in="${i}" ${indep[i]?'checked':''}> ${esc(q)}</label>`:'').join('')}
   <div class="row" style="margin-top:12px"><button class="pri" id="cf" ${adminSel.length===2&&indep.every(Boolean)?'':'disabled'}>Confirm axes and build scenarios</button>${S.meta.axes?`<span class="ok">Confirmed: ${esc(S.meta.axes.x)} × ${esc(S.meta.axes.y)}</span>`:''}</div></div>`}
  else if(st==='matrix'){const a=axes(),Q=quads();
   body=a?`<div class="card"><h1>Step 4 · Four scenarios</h1>${progress('quad','have sent notes. Entries appear without names.')}</div><div class="card">
   ${mxShell(a.X,a.Y,QS.map(q=>`<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
   ${notesOf(q).map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Name: ${esc(v.name)}</b></div>`).join('')}</div>`).join(''))}</div>`:'<div class="card"><h2>Confirm the axes first (step 3).</h2></div>'}
- else if(st==='vote')body=`<div class="card"><h1>Step 5 · Voting</h1>${progress('votes','have voted on names and on the five criteria.')}<h3 style="margin-top:16px">Criteria (1 = very bad, 5 = very good)</h3><ul>${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small mute">Plausibility is not a criterion: every scenario must already be plausible.</p></div>`;
+ else if(st==='vote')body=`<div class="card"><h1>Step 5 · Voting</h1>${progress('votes','have voted on names and on the five criteria.')}<h3 style="margin-top:16px">Criteria (1 = very bad, 5 = very good)</h3><ul>${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;
  else if(st==='final'){const vr=voteResults();const nameTies=QS.filter(q=>vr.q[q].winners.length>1&&!vr.q[q].name);
   const sts=QS.map(q=>storyOf(q)).filter(Boolean);
-  body=`<div class="card"><h1>Step 6 · Compare</h1><p class="mute">The group's matrix and scores next to our own analysis.</p>${vr.ns&&vr.bh?`<p class="small">✨ AI stories: ${sts.filter(x=>x.status==='ok').length} / 4 ready${sts.some(x=>/writing|painting/.test(x.status))?' (working… the free AI service is slow, about 1 minute per story)':''}${sts.some(x=>x.status==='error')?' · some failed: retry in step 8 with “Write a new version”':''}. They appear in step 7 (North Star) and step 8.</p>`:''}</div>`+(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
+  body=`<div class="card"><h1>Step 6 · Compare</h1>${vr.ns&&vr.bh?`<p class="small mute">✨ Stories ready: ${sts.filter(x=>x.status==='ok').length} / 4</p>`:''}</div>`+(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
  else if(st==='back'){const bd=doneOf('back');
   body=`<div class="card"><h1>Step 7 · Backcasting</h1>${progress('back','answers so far.')}</div><div class="card">${backIntro()}</div>
   <div class="card"><div class="grid3">${[['y2030','① 2030 — must already be true'],['y2027','② 2027 — must start now'],['sig','③ Signals we see today']].map(([k,l])=>`<div><h3>${l}</h3>${bd.map(([p,v])=>v[k]?`<div class="note">${esc(v[k])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div>`).join('')}</div></div>`}
  else if(st==='end'){const Q=quads(),vr=voteResults();const cm=doneOf('comments');
-  body=`<div class="card"><h1>Step 8 · Four stories of 2036</h1>${progress('comments','have commented on the stories.')}<p class="small mute" style="margin-top:8px">The AI writes the stories as soon as the North Star and Black Hole are decided. Then it paints two more pictures per story for the film (a few extra minutes). Play each 1-minute film on the big screen (▶ on the picture), collect comments, then export. If the auto-delete script is set up, a summary is emailed to you and the data is deleted 24 hours after this step.</p>${voicePicker()}</div>`+
+  body=`<div class="card"><h1>Step 8 · Four stories of 2036</h1>${progress('comments','have commented on the stories.')}<p class="small mute" style="margin-top:8px">${(()=>{const n=QS.filter(q=>narrationReady(q)==='ok').length;return ttsState==='error'?'⚠️ The narrator voice could not load (internet needed). Films play with subtitles and music.':`🎙️ Films ready: ${n} / 4`+(ttsState==='loading'?' · loading the narrator voice…':'')})()}</p></div>`+
   (Q?[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean).concat(QS).filter((q,i,a)=>a.indexOf(q)===i).map(q=>{const role=roleOf(q,vr);const stt=storyOf(q);return `<div class="card"><div class="grid2"><div>${storyVisual(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}<div class="row small" style="margin-top:8px"><button data-regen="${q}" ${stt&&stt.status==='writing'?'disabled':''}>↻ Write a new version</button></div></div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyBody(q,Q[q],vr)}
   <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
- A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{b.disabled=true;const q=b.dataset.regen;for(const k of [q,q+'_1',q+'_2'])await B.set('img/'+k,null);genStories(q)});
- if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))||(x.status==='ok'&&x.scenes&&x.scenes.some((_,i)=>!(S.img&&S.img[q+'_'+(i+1)])&&!sceneTried.has(q+'_'+(i+1)+x.seed)))}))setTimeout(()=>genStories(),50)}
+ A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{b.disabled=true;const q=b.dataset.regen;await B.set('img/'+q,null);genStories(q)});
+ if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50);if(vr.ns&&vr.bh)prepareNarration()}
+ if(IS_ADMIN)ttsWarm();
  const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
  $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
  A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
