@@ -1404,9 +1404,15 @@ function Local(code){const key='cc36:'+code;const L=[];
 async function Fire(cfg,code){
  const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
  const D=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
- D.forceLongPolling();const db=D.getDatabase(A.initializeApp(cfg));const root='sessions/'+code;
- return {mode:'online',on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},onConn(f){D.onValue(D.ref(db,'.info/connected'),s=>f(!!s.val()))},
+ const U=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+ const app=A.initializeApp(cfg);D.forceLongPolling();const db=D.getDatabase(app);const auth=U.getAuth(app);
+ await auth.authStateReady();if(!auth.currentUser)await U.signInAnonymously(auth);
+ const root='sessions/'+code;
+ return {mode:'online',user:()=>auth.currentUser,async google(){await U.signInWithPopup(auth,new U.GoogleAuthProvider());return auth.currentUser},
+  on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},onConn(f){D.onValue(D.ref(db,'.info/connected'),s=>f(!!s.val()))},
   async set(p,v){await D.set(D.ref(db,root+'/'+p),v)}};}
+const isOwnerUser=u=>!!(u&&!u.isAnonymous);
+function adminCheck(){if(!P.get('admin')||!S.meta)return false;if(B.mode==='local')return !!(S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);const u=B.user();return isOwnerUser(u)&&S.meta.owner===u.uid}
 function showErr(e){$('#app').insertAdjacentHTML('afterbegin',`<div class="warn">Connection problem: ${esc(e&&e.message||e)}.</div>`)}
 
 /* ---------- state ---------- */
@@ -1424,12 +1430,15 @@ async function landing(){
  $('#app').innerHTML=`<div class="card hero"><h1>Dutch capital markets 2036</h1><p class="mute">Co-creation session · 20 trends · impact and uncertainty · scenario matrix · stories · backcasting</p></div>
  <div class="grid2"><div class="card"><h2>Join a session</h2><p class="mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
  <div class="row"><input id="jc" type="text" placeholder="Session code" style="max-width:220px;text-transform:uppercase"><button class="pri" id="jb">Join</button></div></div>
- <div class="card admin"><h2>Facilitator</h2><p class="mute">Start a new session. This browser becomes the admin screen.</p><button class="pri" id="nb">Start new session</button><div id="nbm" class="small mute" style="margin-top:8px"></div></div></div>`;
+ <div class="card admin"><h2>Facilitator</h2><p class="mute">Start a new session (facilitator Google account only).</p><button class="pri" id="nb">Start new session</button><div id="nbm" class="small mute" style="margin-top:8px"></div></div></div>`;
  $('#jb').onclick=()=>{const c=$('#jc').value.trim().toUpperCase();if(c)location.search='?s='+encodeURIComponent(c)};
  $('#nb').onclick=async()=>{const btn=$('#nb');btn.disabled=true;$('#nbm').textContent='Creating the session… this can take up to 15 seconds.';
-  const code=rid(6),tok=rid(16);ls.set('cc36-admin-'+code,tok);
-  try{const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);await b.set('meta',{stage:'lobby',created:Date.now(),adminToken:tok});location.search='?s='+code+'&admin=1'}
-  catch(e){btn.disabled=false;$('#nbm').textContent='Could not create the session: '+(e.message||e)}};
+  const code=rid(6);
+  try{const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);let meta={stage:'lobby',created:Date.now()};
+   if(b.mode==='local'){const tok=rid(16);ls.set('cc36-admin-'+code,tok);meta.adminToken=tok}
+   else{let u=b.user();if(!isOwnerUser(u)){$('#nbm').textContent='Sign in with the facilitator Google account…';u=await b.google()}meta.owner=u.uid}
+   await b.set('meta',meta);location.search='?s='+code+'&admin=1'}
+  catch(e){btn.disabled=false;$('#nbm').textContent=/permission|denied/i.test(e.message||'')?'Only the facilitator account can start a session.':'Could not create the session: '+(e.message||e)}};
 }
 
 /* ---------- boot ---------- */
@@ -1438,8 +1447,11 @@ async function boot(){
  try{B=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,CODE):Local(CODE)}catch(e){$('#app').innerHTML='';showErr(e);return}
  $('#mode').textContent=(B.mode==='online'?'session ':'local · ')+CODE;
  B.onConn(setConn);
- PID=ss.get('cc36-pid-'+CODE);
- B.on(st=>{S=st||{};IS_ADMIN=!!(P.get('admin')&&S.meta&&S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);render()});
+ PID=B.mode==='online'?B.user().uid:ss.get('cc36-pid-'+CODE);
+ B.on(st=>{S=st||{};IS_ADMIN=adminCheck();if(P.get('admin')&&!IS_ADMIN&&B.mode==='online'&&S.meta)return adminGate();render()});
+}
+function adminGate(){stageBar(S.meta.stage||'lobby');const u=B.user();$('#app').innerHTML=`<div class="card admin"><h2>Facilitator sign-in</h2><p class="mute">${isOwnerUser(u)?'This Google account is not the facilitator of this session.':'Sign in with the facilitator Google account to run this session.'}</p><button class="pri" id="gs">Sign in with Google</button> <a href="?s=${esc(CODE)}">Join as participant instead</a></div>`;
+ $('#gs').onclick=async()=>{try{await B.google();PID=B.user().uid;IS_ADMIN=adminCheck();lastKey='';IS_ADMIN?render():adminGate()}catch(e){showErr(e)}}
 }
 
 /* ---------- aggregation ---------- */
@@ -1777,7 +1789,7 @@ function renderPart(st){
  const A=$('#app');
  if(!joined){A.innerHTML=`<div class="card hero"><h1>Welcome 👋</h1><p class="mute">Session ${esc(CODE)} · Dutch capital markets 2036. Your name is only used during the session (Chatham House Rule).</p></div>
   <div class="card"><div class="row"><input id="nm" type="text" maxlength="40" placeholder="Your first name" style="max-width:300px"><button class="pri" id="jn">Join</button></div></div>`;
-  $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n)return;PID=PID||rid(10);ss.set('cc36-pid-'+CODE,PID);$('#jn').disabled=true;await B.set('people/'+PID,{name:n.slice(0,40),t:Date.now()})};return}
+  $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n)return;PID=PID||rid(10);if(B.mode!=='online')ss.set('cc36-pid-'+CODE,PID);$('#jn').disabled=true;await B.set('people/'+PID,{name:n.slice(0,40),t:Date.now()})};return}
  const hi=`<p class="mute small">Signed in as <b>${esc(joined.name)}</b></p>`;
  const wait=(k,m)=>{const p=pend[k];A.innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending…':'✅ '+m}</h2>
   <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has received your answers.'}</p>
