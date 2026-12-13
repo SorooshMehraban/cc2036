@@ -5,68 +5,93 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Co-creation 2036 · Dutch capital markets</title>
 <script>
-/* ===== SETUP: paste your Firebase web config between the braces (see README).
-   Leave it as null to run in LOCAL mode (one device, several browser tabs, no internet needed). ===== */
+/* ===== SETUP: Firebase web config (README). null = LOCAL mode (one device, several tabs). ===== */
 window.FIREBASE_CONFIG = { apiKey: "AIzaSyC2g8ge-w7g0yiYvFm-3GI_l_S1t8P9Ois", authDomain: "cc2036.firebaseapp.com", databaseURL: "https://cc2036-default-rtdb.europe-west1.firebasedatabase.app", projectId: "cc2036", storageBucket: "cc2036.firebasestorage.app", messagingSenderId: "108963735429", appId: "1:108963735429:web:a776aca32c7f368952c6ec" };
 </script>
 <style>
-:root{--bg:#e9eaec;--card:#fff;--ink:#16181d;--mute:#5f6670;--line:#d5d8dc;--acc:#ff4f00;--acc2:#fff1ea;--d1:#2b6cb0;--d6:#1f9d6b;--ctx:#8a6d1f;--r:12px}
+:root{--bg:#eef0f3;--card:#fff;--ink:#121418;--mute:#5d6470;--line:#dde1e6;--acc:#ff4f00;--acc2:#fff1ea;--d1:#2563eb;--d6:#0f9f6e;--ctx:#a16207;--ns:#0f9f6e;--bh:#1f1b2e;--r:16px}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{font-size:16px}
-.pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:#fff}
+html{font-size:17px}
+body{margin:0;font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='420' viewBox='0 0 1600 420'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe5ee'/%3E%3Cstop offset='1' stop-color='%23eef0f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='420' fill='url(%23g)'/%3E%3Cpolyline points='0,300 80,280 160,295 240,250 320,262 400,210 480,230 560,190 640,205 720,150 800,170 880,120 960,140 1040,95 1120,118 1200,80 1280,100 1360,60 1440,78 1520,40 1600,52' fill='none' stroke='%23ff4f00' stroke-opacity='.18' stroke-width='5'/%3E%3Cg fill='%23c9d1dc'%3E%3Cpath d='M0 420V330h40v-30l20-25 20 25v30h30v-45l25-30 25 30v45h30v-20l18-22 18 22v20h40v-60l28-32 28 32v60h30v-35l20-24 20 24v35h40v-50l25-28 25 28v50h30v-25l18-20 18 20v25h40v-65l30-34 30 34v65h30v-40l22-26 22 26v40h40v-55l26-30 26 30v55h30v-30l20-22 20 22v30h40v-70l30-36 30 36v70h30v-45l24-28 24 28v45h40v-50l26-30 26 30v50h30v-25l18-20 18 20v25h40v-60l28-32 28 32v60h30v-35l20-24 20 24v35h40v-55l26-30 26 30v55h40v-40l22-26 22 26v40h40V420z'/%3E%3C/g%3E%3C/svg%3E") top center/100% 420px no-repeat}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:1.05rem}
+.pill{font-size:.78rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:#fff}
 .pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .pill.done{color:var(--ink)}
-main{max-width:1180px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0 0 6px}
-.mute{color:var(--mute)}.small{font-size:12.5px}
-button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+#conn.ok{color:#0f9f6e;border-color:#9fdcc4}#conn.bad{color:#b42318;border-color:#f3b1a8}
+main{max-width:1200px;margin:0 auto;padding:22px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)}
+.hero{background:linear-gradient(135deg,#16213a 0%,#1f3a68 55%,#ff4f00 160%);color:#fff;border:0}
+.hero .mute{color:#d7deea}
+h1{font-size:1.9rem;margin:0 0 8px;line-height:1.2}h2{font-size:1.4rem;margin:0 0 10px}h3{font-size:1.08rem;margin:0 0 6px}
+.mute{color:var(--mute)}.small{font-size:.86rem}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650}
 button:disabled{opacity:.45;cursor:not-allowed}
-input[type=text],textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff}
-textarea{min-height:74px;resize:vertical}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.seg button{border:0;border-right:1px solid var(--line);border-radius:0;padding:7px 0;width:38px;background:#fff}
+button.pulse{animation:pulse 1.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,79,0,.55)}70%{box-shadow:0 0 0 14px rgba(255,79,0,0)}100%{box-shadow:0 0 0 0 rgba(255,79,0,0)}}
+input[type=text],textarea{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{border:0;border-right:1px solid var(--line);border-radius:0;padding:9px 0;width:46px;font-weight:600}
 .seg button:last-child{border-right:0}
-.seg button.on{background:var(--acc);color:#fff;font-weight:700}
-.tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.tr:first-child{border-top:0}
-@media(max-width:620px){.tr{grid-template-columns:1fr}#stages{display:none}main{padding:10px}}
-.code{font-weight:700;font-size:12px;padding:2px 7px;border-radius:6px;color:#fff;margin-right:6px}
+.seg button.on{background:var(--acc);color:#fff}
+.trend{display:grid;grid-template-columns:56px 1fr auto;gap:8px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.trend:first-child{border-top:0}
+.ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#f3f5f8}
+.code{font-weight:700;font-size:.75rem;padding:2px 8px;border-radius:7px;color:#fff;margin-right:6px;vertical-align:2px}
 .c-D1{background:var(--d1)}.c-D6{background:var(--d6)}.c-ctx{background:var(--ctx)}
-.lab{font-size:12px;color:var(--mute);width:84px;display:inline-block}
-.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -16px -16px;border-radius:0 0 var(--r) var(--r)}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--mute);font-weight:600}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ttl{font-size:1.12rem;font-weight:700}
+.ev{font-size:.85rem;color:#374151;background:#f6f8fb;border-left:3px solid #c7d2e0;padding:6px 10px;border-radius:6px;margin-top:6px}
+.refs{font-size:.78rem;color:var(--mute);font-style:italic;margin-top:4px}
+.lab{font-size:.8rem;color:var(--mute);width:96px;display:inline-block}
+@media(max-width:820px){.trend{grid-template-columns:44px 1fr}.trend .scores{grid-column:1/3}.ico{width:42px;height:42px;font-size:22px}}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -22px -22px;border-radius:0 0 var(--r) var(--r)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:650;text-align:left;padding:10px;border-bottom:2px solid var(--line);background:#fafbfc;position:sticky;top:0}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#fafbfc}
 tr.top td{background:var(--acc2)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar{height:8px;border-radius:99px;background:#eef1f5;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;border-radius:99px}
+.rank{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;background:#eef1f5}
+tr.top .rank{background:var(--acc);color:#fff}
 .flag{color:var(--acc);font-weight:700}
-.big{font-size:44px;font-weight:800;line-height:1}
-.chips span{display:inline-block;background:#f2f3f5;border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin:3px;font-size:13px}
-.chips button{border:0;background:none;padding:0 0 0 6px;color:var(--mute)}
-.mx{display:grid;grid-template-columns:28px 1fr 1fr;grid-template-rows:1fr 1fr 28px;gap:10px}
-.mx .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px;color:var(--mute)}
-.yh{font-size:12.5px;color:var(--mute);margin:4px 0 4px 38px}
-.mx .xlab{grid-column:2/4;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
-.q{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:#fff;min-height:140px}
-.q .tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
-.q.ns{border:2px solid var(--d6)}.q.bh{border:2px solid #222;background:#f6f6f6}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff}
-.b-ns{background:var(--d6)}.b-bh{background:#222}.b-in{background:var(--d1)}
-ul{margin:6px 0;padding-left:18px}li{margin:2px 0}
-.note{background:#f7f8f9;border-radius:8px;padding:6px 9px;margin:5px 0;font-size:13px}
+.big{font-size:3.2rem;font-weight:800;line-height:1}
+.chips span{display:inline-block;background:#f2f4f7;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:4px;font-size:.9rem}
+.chips span.ok{background:#e8f7f0;border-color:#a7e0c8}
+.chips button{border:0;background:none;padding:0 0 0 8px;color:var(--mute)}
+.mx{display:grid;grid-template-columns:30px 1fr 1fr;grid-template-rows:1fr 1fr 30px;gap:12px}
+.mx .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:.85rem;color:var(--mute)}
+.mx .xlab{grid-column:2/4;display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute)}
+.yh{font-size:.85rem;color:var(--mute);margin:4px 0 4px 42px}
+.q{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:#fff;min-height:150px}
+.q .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q.ns{border:2px solid var(--ns);background:#f3fbf7}.q.bh{border:2px solid var(--bh);background:#f4f3f7}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.b-ns{background:var(--ns)}.b-bh{background:var(--bh)}.b-in{background:var(--d1)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.note{background:#f6f8fb;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:.9rem}
+.note b{display:block;margin-top:3px;font-size:.85rem}
 .admin{border:2px dashed var(--acc)}
-.qr{display:block;width:220px;height:220px;image-rendering:pixelated}
-.warn{background:#fff7e6;border:1px solid #f3d18a;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13.5px}
-.ok{color:var(--d6);font-weight:600}
+.qr{display:block;width:240px;height:240px;image-rendering:pixelated;border-radius:12px;border:8px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.warn{background:#fff7e6;border:1px solid #f3d18a;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+.okbox{background:#e8f7f0;border:1px solid #a7e0c8;border-radius:12px;padding:10px 14px;margin:10px 0}
+.ok{color:var(--ns);font-weight:650}
 svg text{font-family:inherit}
 .hide{display:none}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#121418;color:#fff;font-size:.82rem;line-height:1.35;padding:8px 10px;border-radius:10px;max-width:260px;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.scene{width:100%;border-radius:14px;display:block}
+.story{font-size:.98rem}
+.story blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--acc);background:#fff8f4;border-radius:6px;font-style:italic}
+.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.step .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.vote-q{border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;background:#fff}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc2)}
 </style>
 <script>/* QR encoder: QRCode for JavaScript, Kazuhiko Arase (MIT), via qrcode-terminal (Apache-2.0) */
 window.QRLib=(function(){var M={'./QRErrorCorrectLevel':function(module,exports,require){
@@ -1326,16 +1351,16 @@ module.exports = QRRSBlock;
 }};var C={};function R(n){n=n.replace(/\.js$/,"");if(n==="./index"||n===".")n="./index";if(C[n])return C[n].exports;var m={exports:{}};C[n]=m;M[n](m,m.exports,R);return m.exports}return R("./index")})();</script>
 </head>
 <body>
-<header id="hdr"><b>Co-creation · Dutch capital markets 2036</b><span id="stages" class="row"></span><span id="mode" class="pill"></span></header>
-<main id="app"><div class="card">Loading…</div></main>
+<header id="hdr"><b>Co-creation · Dutch capital markets 2036</b><span id="stages" class="row"></span><span id="mode" class="pill"></span><span id="conn" class="pill hide"></span></header>
+<main id="app"><div class="card">Loading… <span class="mute small">(the first connection can take up to 15 seconds)</span></div></main>
+<div id="tip"></div>
 <script type="module">
-const OURS=[{"id": "T1", "name": "AI moves from analysis to execution", "icon": "chip", "cl": "D1", "what": "AI starts to decide how to split an order, when to trade and on which venue.", "ev": "AFM Trend Monitor 2027: AI shifts towards supporting and executing trades; ESMA (2026): ML signals that set order parameters count as algo trading.", "i": 5, "u": 5, "why": "Changes who decides a trade, the core of the trader’s job. Pace is contested: Coalition Greenwich (Jan 2026) saw no AI in execution yet; AFM (Nov 2026) does.", "ref": "AFM, 2026d; ESMA, 2026a; Coalition Greenwich, 2026"}, {"id": "T2", "name": "AI herding", "icon": "herd", "cl": "D1", "what": "Similar models and data make firms trade alike and amplify price swings.", "ev": "Now multi-source: AFM Trend Monitor 2027 (risk map), ECB FSR Nov 2026, Bank of England (2025), Dou et al. (2025) on collusion without communication.", "i": 5, "u": 4, "why": "Upgraded from signal to trend this week. Direction agreed; size in a stress event is unknown.", "ref": "AFM, 2026d; ECB, 2026b; Bank of England, 2025; Dou et al., 2025"}, {"id": "T3", "name": "AI agents and AI-native firms", "icon": "agent", "cl": "D1", "what": "Agents research, code and act with little human input.", "ev": "24% of financial entities can deploy agentic AI now, 57% more by 2030 (CCAF via AFM); almost all agents run on GPT, Claude or Gemini (MIT index via ADC, 2026).", "i": 4, "u": 5, "why": "Strong abroad, weak in NL: 78% of Dutch asset managers have no agent plans. Model concentration adds systemic risk.", "ref": "AFM, 2026a; AFM, 2026d; ADC, 2026"}, {"id": "T4", "name": "Data becomes the moat", "icon": "data", "cl": "ctx", "what": "The edge moves from rentable models to a firm’s own clean data.", "ev": "94% of Dutch asset managers use the same general models; data quality is the top AI challenge (50%). Invest-NL: advantage lies in unique, trusted data.", "i": 4, "u": 3, "why": "Direction clear (data wins); who owns the data pipelines is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "T6", "name": "Towards 24/7 trading", "icon": "clock", "cl": "ctx", "what": "Longer trading hours change shifts and thin night liquidity.", "ev": "London Stock Exchange plans a separate 24/5 market from 2027 (AFM Trend Monitor 2027).", "i": 3, "u": 3, "why": "Work-pattern change for execution roles; adoption by Euronext Amsterdam still open.", "ref": "AFM, 2026d"}, {"id": "T7", "name": "AI cyber threats and single points of failure", "icon": "shield", "cl": "ctx", "what": "Attackers use AI; many firms share the same few IT providers.", "ev": "ECB FSR Nov 2026: cyber risk from frontier AI is “substantial”; only 23% of Dutch asset managers protect against AI-specific attacks.", "i": 5, "u": 3, "why": "Predetermined: present in every scenario. Its size depends on D1 and on vendor concentration.", "ref": "ECB, 2026b; AFM, 2026a"}, {"id": "S1", "name": "Fewer junior analysts", "icon": "junior", "cl": "ctx", "what": "AI does junior research tasks; the first rung of the career ladder shortens.", "ev": "Dutch Innovation Monitor 2026: managers expect a smaller task range and lower employment for juniors; seniors get more complex work.", "i": 4, "u": 3, "why": "The inclusion question of this project: who can still enter the profession in 2036?", "ref": "UvA ACBI & SEO, 2026; DNB, 2026b"}, {"id": "N1", "name": "Green retreat in Dutch finance", "icon": "leaf", "cl": "ctx", "what": "Green products and climate ambition lose ground while climate risk stays underpriced.", "ev": "Pension funds’ energy portfolios still 75% fossil (EGW, 2024); firms aiming for a negligible footprint by 2030 fell to 36% (UvA ACBI, 2026); green-fund tax relief ends.", "i": 3, "u": 4, "why": "The sustainability lens: will savings follow climate goals or drift away from them?", "ref": "Warmerdam et al., 2024; UvA ACBI & SEO, 2026; AFM, 2026d"}, {"id": "S3", "name": "New retail money", "icon": "retail", "cl": "D6", "what": "More savings reach markets through apps, ETFs, heirs and first-time investors.", "ev": "23% of Dutch adults invest themselves (AFM, 2026); retail is in 80.8% of AEX option trades (Optiver, 2026).", "i": 3, "u": 3, "why": "Grows in all scenarios; whether it flows to European or US assets is the D6 question.", "ref": "AFM, 2026c; Optiver, 2026"}, {"id": "S4", "name": "Synthetic information", "icon": "fake", "cl": "ctx", "what": "AI makes false news, fake analyst videos and fraud cheap.", "ev": "OECD AI incidents rose 62% in 2025; two-thirds of 350 Belgian and Dutch firms were hit by AI fraud (ADC, 2026).", "i": 4, "u": 3, "why": "Verification becomes a core analyst skill in every scenario.", "ref": "ADC, 2026; AFM, 2026d"}, {"id": "E1", "name": "Market value concentrates in AI-linked shares", "icon": "bubble", "cl": "D6", "what": "A few AI and tech firms dominate indices and pension portfolios.", "ev": "Top 25 US firms ≈ 50% of US market value; the Magnificent 7 ≈ one-third of the S&P 500 (Ibbotson et al., 2026). CPB and DSTA name “AI fails expectations” as a downside risk.", "i": 5, "u": 4, "why": "Ties Dutch savings to US AI winners; a correction (wildcard W1) would reset D6.", "ref": "Ibbotson et al., 2026; CPB, 2026; DSTA, 2026"}, {"id": "E3", "name": "Energy-driven inflation and rate volatility", "icon": "bolt", "cl": "ctx", "what": "Energy shocks keep inflation and bond yields volatile.", "ev": "CPB (2026): oil $88 in 2026, NL long rate 3.1% → 3.3%; DSTA (2026): average issue yield 3.20% vs 2.88% a year earlier.", "i": 3, "u": 4, "why": "Shapes rates and commodity trading; not specific to AI or to savings allocation.", "ref": "CPB, 2026; DSTA, 2026; DNB, 2026a"}, {"id": "E5", "name": "Capital goes private and abroad", "icon": "out", "cl": "D6", "what": "Growth firms raise late money and exit in the US or private markets.", "ev": "National Investment Institution starts with ≈€6.6bn core capital (Kamerstuk 37 040); the current-account surplus is 7.9% of GDP — savings exported (EC, 2026).", "i": 4, "u": 4, "why": "Core of D6: will Dutch savings fund Dutch and European firms or keep flowing out?", "ref": "Ministers of Finance et al., 2026; European Commission, 2026; Invest-NL et al., 2026"}, {"id": "P1", "name": "Geopolitical fragmentation", "icon": "geo", "cl": "ctx", "what": "Sanctions, tariffs and war shape where money can flow.", "ev": "DNB names it the main risk to financial stability; the Strait of Hormuz closure drove 2026 energy prices (CPB, 2026).", "i": 4, "u": 5, "why": "High score, but it drives D6 rather than standing apart — used as scenario background.", "ref": "DNB, 2026a; CPB, 2026"}, {"id": "P2", "name": "Digital sovereignty", "icon": "cloud", "cl": "ctx", "what": "Markets depend on a few mainly US cloud, data and AI providers.", "ev": "Cabinet AI vision (6 Nov 2026): €120m for EU AI, Pax Silica, an AI safety institute under study; 68% of Dutch asset managers run AI on commercial cloud.", "i": 5, "u": 4, "why": "Touches both axes; it becomes the storyline of Rented Robots.", "ref": "Ministry of Economic Affairs, 2026; AFM, 2026a; AFM & DNB, 2025"}, {"id": "P3", "name": "Savings and Investments Union", "icon": "eu", "cl": "D6", "what": "The EU wants one deeper capital market that keeps savings in Europe.", "ev": "NL second-pillar pension assets exceed 150% of GDP; about half of euro-area fund assets are invested outside the euro area (ECB, 2026a). Member states disagree on central supervision.", "i": 4, "u": 4, "why": "Political direction set, delivery open — a natural pole of D6.", "ref": "ECB, 2026a; Draghi, 2024; Letta, 2024"}, {"id": "R1", "name": "AI governance gap", "icon": "gavel", "cl": "D1", "what": "AI use grows faster than firms’ rules for it.", "ev": "25% of Dutch asset managers have no AI policy, 89% none for agents (AFM, 2026a); AI Act high-risk duties from Aug 2026.", "i": 4, "u": 3, "why": "Drives demand for model-risk and validation roles; how strict supervision becomes is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "R8", "name": "Algo-trading rules stretch to AI", "icon": "code", "cl": "D1", "what": "MiFID algo rules now cover ML signals: testing, controls, accountability.", "ev": "ESMA (Feb 2026) widens what counts as an algorithm; AFM asks for validation reports from Q3 2026.", "i": 4, "u": 2, "why": "Direction is fixed by the rule-makers’ own texts — low uncertainty.", "ref": "ESMA, 2026a; AFM, 2026b"}, {"id": "R4", "name": "Pension reform (Wtp)", "icon": "pig", "cl": "D6", "what": "Dutch pension funds move to the new contract and change hedging and allocation.", "ev": "More than €900bn moves on 1 Jan 2027, incl. ABP (€543bn); pension funds’ Dutch state bond holdings rose from €74bn to €85bn in 2026 (DSTA, 2026).", "i": 5, "u": 2, "why": "Timing is legislated (low uncertainty); where the money then goes is D6.", "ref": "DSTA, 2026; AFM, 2026d"}, {"id": "R7", "name": "The simplification wave", "icon": "cut", "cl": "D1", "what": "The EU and NL ease rules just as AI enters trading.", "ev": "Digital Omnibus would amend the AI Act; Invest-NL expects a lighter “AI Act 2.0”.", "i": 3, "u": 4, "why": "Pulls against R1: if rules loosen while autonomy rises, risk shifts to firms’ own controls.", "ref": "Invest-NL, 2025; AFM, 2026d"}];
-const POLES={"T1": [["AI advises", "Traders still choose order timing and venue; AI only suggests."], ["AI executes", "Models split, time and route most orders; traders set limits and handle exceptions."]], "T2": [["Diverse models", "Firms run different models and data, so price moves stay firm-specific."], ["Herding models", "Shared models trade alike; sudden synchronised moves are common and contrarian judgment is scarce."]], "T3": [["Agents as tools", "AI agents draft research but cannot send orders without a named human."], ["Agents act", "Autonomous agents research and trade; the human role is 'sponsor of record'."]], "T4": [["Shared data", "Common data utilities; the edge comes from judgment, not data ownership."], ["Proprietary data wins", "Firms with their own clean data pull ahead; data roles dominate analyst hiring."]], "T6": [["Exchange hours", "Trading stays within daytime sessions; work patterns stay familiar."], ["Round the clock", "Near-24/7 trading brings shift work and thin night-time liquidity."]], "T7": [["Resilient, many vendors", "Outages stay local; firms can switch providers quickly."], ["Single points of failure", "One cloud or vendor outage can stop trading and settlement market-wide."]], "S1": [["Juniors trained with AI", "Junior analysts still enter and learn by checking AI output."], ["Junior entry disappears", "AI does junior tasks; few new analysts enter, and the expertise pipeline thins."]], "N1": [["Green capital returns", "Savings and research follow climate goals again; ESG skills are valued."], ["Green retreat deepens", "Sustainability fades from portfolios; ESG analyst roles shrink."]], "S3": [["Retail stays small", "Few new retail investors; institutional flow dominates."], ["Retail becomes a major flow", "Apps, ETFs and heirs make retail sentiment a big price factor."]], "S4": [["Verified information", "Trusted sources and verification tools keep analysis credible."], ["Synthetic noise", "Fake reports and videos are cheap; checking authenticity takes much of the analyst's time."]], "E1": [["Broad markets", "Index value is spread across many firms and sectors; diversification works."], ["Few AI giants", "A handful of AI-linked firms dominate indices and Dutch savings."]], "E3": [["Stable energy and rates", "Inflation and yields stay calm; fewer macro shocks to trade."], ["Recurring shocks", "Energy-driven inflation and rate swings recur; rates and commodity desks stay busy."]], "E5": [["Capital stays listed and local", "Dutch and European firms list and raise money at home."], ["Capital goes private and abroad", "Firms raise money privately or in the US; fewer Dutch listings to cover."]], "P1": [["Cooperative world", "Trade and capital flow freely; sanctions are rare."], ["Fragmented blocs", "Sanctions and blocs limit what can be traded and where capital may go."]], "P2": [["European tech stack", "Key cloud, data and AI tools are European and switchable."], ["Dependent on US vendors", "A few non-European vendors run the models, cloud and data."]], "P3": [["Deep EU capital market", "One integrated market keeps European savings in Europe."], ["Fragmented national markets", "Markets stay national; savings look for depth elsewhere."]], "R1": [["Strong AI governance", "Firms validate and explain every model; supervisors check outcomes."], ["Governance gap", "AI use outruns policies; accountability is unclear when models fail."]], "R8": [["AI under algo rules", "ML trading is tested, controlled and explainable under MiFID rules."], ["AI outside the rulebook", "New AI trading forms escape existing algo rules."]], "R4": [["Pension money stays European", "After the transition, pension funds invest more in European assets."], ["Pension money goes global", "After the transition, pension money keeps flowing to US and global assets."]], "R7": [["Rules hold", "AI and market rules stay strict; compliance remains a large job."], ["Rules loosen", "Simplification lowers rules; more risk sits with firms' own controls."]]};
-const TR=OURS.map(t=>({...t,poles:POLES[t.id]}));
+const OURS=[{"id": "T1", "name": "AI moves from analysis to execution", "icon": "chip", "cl": "D1", "what": "AI starts to decide how to split an order, when to trade and on which venue.", "ev": "AFM Trend Monitor 2027: AI shifts towards supporting and executing trades; ESMA (2026): ML signals that set order parameters count as algo trading.", "i": 5, "u": 5, "why": "Changes who decides a trade, the core of the trader’s job. Pace is contested: Coalition Greenwich (Jan 2026) saw no AI in execution yet; AFM (Nov 2026) does.", "ref": "AFM, 2026d; ESMA, 2026a; Coalition Greenwich, 2026"}, {"id": "T2", "name": "AI herding", "icon": "herd", "cl": "D1", "what": "Similar models and data make firms trade alike and amplify price swings.", "ev": "Now multi-source: AFM Trend Monitor 2027 (risk map), ECB FSR Nov 2026, Bank of England (2025), Dou et al. (2025) on collusion without communication.", "i": 5, "u": 4, "why": "Upgraded from signal to trend this week. Direction agreed; size in a stress event is unknown.", "ref": "AFM, 2026d; ECB, 2026b; Bank of England, 2025; Dou et al., 2025"}, {"id": "T3", "name": "AI agents and AI-native firms", "icon": "agent", "cl": "D1", "what": "Agents research, code and act with little human input.", "ev": "24% of financial entities can deploy agentic AI now, 57% more by 2030 (CCAF via AFM); almost all agents run on GPT, Claude or Gemini (MIT index via ADC, 2026).", "i": 4, "u": 5, "why": "Strong abroad, weak in NL: 78% of Dutch asset managers have no agent plans. Model concentration adds systemic risk.", "ref": "AFM, 2026a; AFM, 2026d; ADC, 2026"}, {"id": "T4", "name": "Data becomes the moat", "icon": "data", "cl": "ctx", "what": "The edge moves from rentable models to a firm’s own clean data.", "ev": "94% of Dutch asset managers use the same general models; data quality is the top AI challenge (50%). Invest-NL: advantage lies in unique, trusted data.", "i": 4, "u": 3, "why": "Direction clear (data wins); who owns the data pipelines is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "T6", "name": "Towards 24/7 trading", "icon": "clock", "cl": "ctx", "what": "Longer trading hours change shifts and thin night liquidity.", "ev": "London Stock Exchange plans a separate 24/5 market from 2027 (AFM Trend Monitor 2027).", "i": 3, "u": 3, "why": "Work-pattern change for execution roles; adoption by Euronext Amsterdam still open.", "ref": "AFM, 2026d"}, {"id": "T7", "name": "AI cyber threats and single points of failure", "icon": "shield", "cl": "ctx", "what": "Attackers use AI; many firms share the same few IT providers.", "ev": "ECB FSR Nov 2026: cyber risk from frontier AI is “substantial”; only 23% of Dutch asset managers protect against AI-specific attacks.", "i": 5, "u": 3, "why": "Predetermined: present in every scenario. Its size depends on D1 and on vendor concentration.", "ref": "ECB, 2026b; AFM, 2026a"}, {"id": "S1", "name": "Fewer junior analysts", "icon": "junior", "cl": "ctx", "what": "AI does junior research tasks; the first rung of the career ladder shortens.", "ev": "Dutch Innovation Monitor 2026: managers expect a smaller task range and lower employment for juniors; seniors get more complex work.", "i": 4, "u": 3, "why": "The inclusion question of this project: who can still enter the profession in 2036?", "ref": "UvA ACBI & SEO, 2026; DNB, 2026b"}, {"id": "N1", "name": "Green retreat in Dutch finance", "icon": "leaf", "cl": "ctx", "what": "Green products and climate ambition lose ground while climate risk stays underpriced.", "ev": "Pension funds’ energy portfolios still 75% fossil (EGW, 2024); firms aiming for a negligible footprint by 2030 fell to 36% (UvA ACBI, 2026); green-fund tax relief ends.", "i": 3, "u": 4, "why": "The sustainability lens: will savings follow climate goals or drift away from them?", "ref": "Warmerdam et al., 2024; UvA ACBI & SEO, 2026; AFM, 2026d"}, {"id": "S3", "name": "New retail money", "icon": "retail", "cl": "D6", "what": "More savings reach markets through apps, ETFs, heirs and first-time investors.", "ev": "23% of Dutch adults invest themselves (AFM, 2026); retail is in 80.8% of AEX option trades (Optiver, 2026).", "i": 3, "u": 3, "why": "Grows in all scenarios; whether it flows to European or US assets is the D6 question.", "ref": "AFM, 2026c; Optiver, 2026"}, {"id": "S4", "name": "Synthetic information", "icon": "fake", "cl": "ctx", "what": "AI makes false news, fake analyst videos and fraud cheap.", "ev": "OECD AI incidents rose 62% in 2025; two-thirds of 350 Belgian and Dutch firms were hit by AI fraud (ADC, 2026).", "i": 4, "u": 3, "why": "Verification becomes a core analyst skill in every scenario.", "ref": "ADC, 2026; AFM, 2026d"}, {"id": "E1", "name": "Market value concentrates in AI-linked shares", "icon": "bubble", "cl": "D6", "what": "A few AI and tech firms dominate indices and pension portfolios.", "ev": "Top 25 US firms ≈ 50% of US market value; the Magnificent 7 ≈ one-third of the S&P 500 (Ibbotson et al., 2026). CPB and DSTA name “AI fails expectations” as a downside risk.", "i": 5, "u": 4, "why": "Ties Dutch savings to US AI winners; a correction (wildcard W1) would reset D6.", "ref": "Ibbotson et al., 2026; CPB, 2026; DSTA, 2026"}, {"id": "E3", "name": "Energy-driven inflation and rate volatility", "icon": "bolt", "cl": "ctx", "what": "Energy shocks keep inflation and bond yields volatile.", "ev": "CPB (2026): oil $88 in 2026, NL long rate 3.1% → 3.3%; DSTA (2026): average issue yield 3.20% vs 2.88% a year earlier.", "i": 3, "u": 4, "why": "Shapes rates and commodity trading; not specific to AI or to savings allocation.", "ref": "CPB, 2026; DSTA, 2026; DNB, 2026a"}, {"id": "E5", "name": "Capital goes private and abroad", "icon": "out", "cl": "D6", "what": "Growth firms raise late money and exit in the US or private markets.", "ev": "National Investment Institution starts with ≈€6.6bn core capital (Kamerstuk 37 040); the current-account surplus is 7.9% of GDP — savings exported (EC, 2026).", "i": 4, "u": 4, "why": "Core of D6: will Dutch savings fund Dutch and European firms or keep flowing out?", "ref": "Ministers of Finance et al., 2026; European Commission, 2026; Invest-NL et al., 2026"}, {"id": "P1", "name": "Geopolitical fragmentation", "icon": "geo", "cl": "ctx", "what": "Sanctions, tariffs and war shape where money can flow.", "ev": "DNB names it the main risk to financial stability; the Strait of Hormuz closure drove 2026 energy prices (CPB, 2026).", "i": 4, "u": 5, "why": "High score, but it drives D6 rather than standing apart — used as scenario background.", "ref": "DNB, 2026a; CPB, 2026"}, {"id": "P2", "name": "Digital sovereignty", "icon": "cloud", "cl": "ctx", "what": "Markets depend on a few mainly US cloud, data and AI providers.", "ev": "Cabinet AI vision (6 Nov 2026): €120m for EU AI, Pax Silica, an AI safety institute under study; 68% of Dutch asset managers run AI on commercial cloud.", "i": 5, "u": 4, "why": "Touches both axes; it becomes the storyline of Rented Robots.", "ref": "Ministry of Economic Affairs, 2026; AFM, 2026a; AFM & DNB, 2025"}, {"id": "P3", "name": "Savings and Investments Union", "icon": "eu", "cl": "D6", "what": "The EU wants one deeper capital market that keeps savings in Europe.", "ev": "NL second-pillar pension assets exceed 150% of GDP; about half of euro-area fund assets are invested outside the euro area (ECB, 2026a). Member states disagree on central supervision.", "i": 4, "u": 4, "why": "Political direction set, delivery open — a natural pole of D6.", "ref": "ECB, 2026a; Draghi, 2024; Letta, 2024"}, {"id": "R1", "name": "AI governance gap", "icon": "gavel", "cl": "D1", "what": "AI use grows faster than firms’ rules for it.", "ev": "25% of Dutch asset managers have no AI policy, 89% none for agents (AFM, 2026a); AI Act high-risk duties from Aug 2026.", "i": 4, "u": 3, "why": "Drives demand for model-risk and validation roles; how strict supervision becomes is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "R8", "name": "Algo-trading rules stretch to AI", "icon": "code", "cl": "D1", "what": "MiFID algo rules now cover ML signals: testing, controls, accountability.", "ev": "ESMA (Feb 2026) widens what counts as an algorithm; AFM asks for validation reports from Q3 2026.", "i": 4, "u": 2, "why": "Direction is fixed by the rule-makers’ own texts — low uncertainty.", "ref": "ESMA, 2026a; AFM, 2026b"}, {"id": "R4", "name": "Pension reform (Wtp)", "icon": "pig", "cl": "D6", "what": "Dutch pension funds move to the new contract and change hedging and allocation.", "ev": "More than €900bn moves on 1 Jan 2027, incl. ABP (€543bn); pension funds’ Dutch state bond holdings rose from €74bn to €85bn in 2026 (DSTA, 2026).", "i": 5, "u": 2, "why": "Timing is legislated (low uncertainty); where the money then goes is D6.", "ref": "DSTA, 2026; AFM, 2026d"}, {"id": "R7", "name": "The simplification wave", "icon": "cut", "cl": "D1", "what": "The EU and NL ease rules just as AI enters trading.", "ev": "Digital Omnibus would amend the AI Act; Invest-NL expects a lighter “AI Act 2.0”.", "i": 3, "u": 4, "why": "Pulls against R1: if rules loosen while autonomy rises, risk shifts to firms’ own controls.", "ref": "Invest-NL, 2025; AFM, 2026d"}];const POLES={"T1": [["AI advises", "Traders still choose order timing and venue; AI only suggests."], ["AI executes", "Models split, time and route most orders; traders set limits and handle exceptions."]], "T2": [["Diverse models", "Firms run different models and data, so price moves stay firm-specific."], ["Herding models", "Shared models trade alike; sudden synchronised moves are common and contrarian judgment is scarce."]], "T3": [["Agents as tools", "AI agents draft research but cannot send orders without a named human."], ["Agents act", "Autonomous agents research and trade; the human role is 'sponsor of record'."]], "T4": [["Shared data", "Common data utilities; the edge comes from judgment, not data ownership."], ["Proprietary data wins", "Firms with their own clean data pull ahead; data roles dominate analyst hiring."]], "T6": [["Exchange hours", "Trading stays within daytime sessions; work patterns stay familiar."], ["Round the clock", "Near-24/7 trading brings shift work and thin night-time liquidity."]], "T7": [["Resilient, many vendors", "Outages stay local; firms can switch providers quickly."], ["Single points of failure", "One cloud or vendor outage can stop trading and settlement market-wide."]], "S1": [["Juniors trained with AI", "Junior analysts still enter and learn by checking AI output."], ["Junior entry disappears", "AI does junior tasks; few new analysts enter, and the expertise pipeline thins."]], "N1": [["Green capital returns", "Savings and research follow climate goals again; ESG skills are valued."], ["Green retreat deepens", "Sustainability fades from portfolios; ESG analyst roles shrink."]], "S3": [["Retail stays small", "Few new retail investors; institutional flow dominates."], ["Retail becomes a major flow", "Apps, ETFs and heirs make retail sentiment a big price factor."]], "S4": [["Verified information", "Trusted sources and verification tools keep analysis credible."], ["Synthetic noise", "Fake reports and videos are cheap; checking authenticity takes much of the analyst's time."]], "E1": [["Broad markets", "Index value is spread across many firms and sectors; diversification works."], ["Few AI giants", "A handful of AI-linked firms dominate indices and Dutch savings."]], "E3": [["Stable energy and rates", "Inflation and yields stay calm; fewer macro shocks to trade."], ["Recurring shocks", "Energy-driven inflation and rate swings recur; rates and commodity desks stay busy."]], "E5": [["Capital stays listed and local", "Dutch and European firms list and raise money at home."], ["Capital goes private and abroad", "Firms raise money privately or in the US; fewer Dutch listings to cover."]], "P1": [["Cooperative world", "Trade and capital flow freely; sanctions are rare."], ["Fragmented blocs", "Sanctions and blocs limit what can be traded and where capital may go."]], "P2": [["European tech stack", "Key cloud, data and AI tools are European and switchable."], ["Dependent on US vendors", "A few non-European vendors run the models, cloud and data."]], "P3": [["Deep EU capital market", "One integrated market keeps European savings in Europe."], ["Fragmented national markets", "Markets stay national; savings look for depth elsewhere."]], "R1": [["Strong AI governance", "Firms validate and explain every model; supervisors check outcomes."], ["Governance gap", "AI use outruns policies; accountability is unclear when models fail."]], "R8": [["AI under algo rules", "ML trading is tested, controlled and explainable under MiFID rules."], ["AI outside the rulebook", "New AI trading forms escape existing algo rules."]], "R4": [["Pension money stays European", "After the transition, pension funds invest more in European assets."], ["Pension money goes global", "After the transition, pension money keeps flowing to US and global assets."]], "R7": [["Rules hold", "AI and market rules stay strict; compliance remains a large job."], ["Rules loosen", "Simplification lowers rules; more risk sits with firms' own controls."]]};const TRX={"T1": {"t": "AI takes over trade execution", "e": "🤖", "d": "Today AI mostly helps with analysis. The trend: AI also decides how to split an order, when to trade and on which venue, while the human trader sets limits and handles exceptions.", "pe": ["🧑‍💼", "🤖"]}, "T2": {"t": "AI herding: everyone trades alike", "e": "🐑", "d": "When many firms use similar models and data, they buy and sell at the same moment. Price swings and flash crashes get bigger, without anyone coordinating.", "pe": ["🧭", "🐑"]}, "T3": {"t": "Autonomous AI agents", "e": "🧠", "d": "AI agents research, write code and place orders with little human input, and new 'AI-native' firms are built around them.", "pe": ["🛠️", "🧠"]}, "T4": {"t": "A firm's own data becomes the edge", "e": "🗄️", "d": "Everyone can rent the same AI models. The advantage moves to a firm's own clean, unique data, and to people who can judge data quality.", "pe": ["🤝", "🗄️"]}, "T6": {"t": "Trading around the clock", "e": "🕐", "d": "Exchanges extend trading hours towards 24 hours a day. Shift work grows and night-time trading is thin and riskier.", "pe": ["🌅", "🌙"]}, "T7": {"t": "Cyber attacks and single points of failure", "e": "🛡️", "d": "Attackers use AI, and many firms depend on the same few IT and cloud providers. One outage or attack can stop trading and settlement.", "pe": ["🛡️", "⚠️"]}, "S1": {"t": "Fewer junior analysts", "e": "🎓", "d": "AI does junior research tasks, so fewer starters are hired. The path from junior to expert gets shorter and harder.", "pe": ["🎓", "🚪"]}, "N1": {"t": "Green retreat in Dutch finance", "e": "🌿", "d": "Green savings products and climate targets lose ground, while climate risk in portfolios is still underpriced.", "pe": ["🌳", "🏭"]}, "S3": {"t": "More retail investors", "e": "📱", "d": "More savings reach markets through apps, ETFs, heirs and first-time investors, so retail mood moves prices more.", "pe": ["🏦", "📱"]}, "S4": {"t": "Fake news and synthetic information", "e": "🎭", "d": "AI makes fake news, fake analyst videos and investment fraud cheap. Checking what is real takes more of an analyst's time.", "pe": ["✅", "🎭"]}, "E1": {"t": "A few AI giants dominate the market", "e": "🏙️", "d": "A handful of AI and tech firms make up a large share of stock indices and of Dutch pension portfolios. A correction would hit savers hard.", "pe": ["🏘️", "🏙️"]}, "E3": {"t": "Energy shocks, inflation and rate swings", "e": "⚡", "d": "Energy price shocks keep inflation and bond yields volatile, which matters most for rates and commodity traders.", "pe": ["☀️", "⚡"]}, "E5": {"t": "Capital goes private and abroad", "e": "✈️", "d": "Dutch growth firms raise late-stage money and exit in the US or in private markets, instead of listing in Amsterdam.", "pe": ["🏛️", "✈️"]}, "P1": {"t": "A fragmented, geopolitical world", "e": "🌍", "d": "Sanctions, tariffs and war decide where money may flow and what can be traded.", "pe": ["🤝", "🧱"]}, "P2": {"t": "Dependence on US tech (digital sovereignty)", "e": "☁️", "d": "Markets run on a few mainly US cloud, data and AI providers. The Netherlands and the EU want European alternatives.", "pe": ["🔐", "☁️"]}, "P3": {"t": "One European capital market (SIU)", "e": "🌉", "d": "The EU wants one deep capital market that keeps European savings invested in Europe instead of abroad.", "pe": ["🌉", "🧩"]}, "R1": {"t": "AI rules lag behind AI use", "e": "⚖️", "d": "Firms use AI faster than they write policies, test models and decide who is responsible when a model fails.", "pe": ["✅", "❓"]}, "R8": {"t": "Algo-trading rules now cover AI", "e": "📜", "d": "EU rules for trading algorithms now also apply to machine-learning signals: testing, controls and a named person accountable.", "pe": ["📏", "🌀"]}, "R4": {"t": "Dutch pension reform (Wtp)", "e": "🐷", "d": "Pension funds move to the new pension contract (over €900bn on 1 Jan 2027). They change how they hedge and where they invest.", "pe": ["🏠", "🌐"]}, "R7": {"t": "The deregulation wave", "e": "✂️", "d": "The EU and the Netherlands simplify rules, such as the AI Act, just as AI enters trading. More risk sits with firms' own controls.", "pe": ["📚", "✂️"]}};
+const TR=OURS.map(t=>({...t,...TRX[t.id],poles:POLES[t.id]}));
 const TBY=Object.fromEntries(TR.map(t=>[t.id,t]));
 const CRIT=['Market integrity and stability','Inclusion: junior roles, retail investors, fair access','Sustainability: climate alignment of capital, AI energy use','European autonomy over data, models and capital',"Value for an asset manager's trading desk"];
 const CRIT_SHORT=['Integrity','Inclusion','Sustainability','EU autonomy','Desk value'];
-const STAGES=[['lobby','Join'],['score','Score'],['results','Axes'],['matrix','Scenarios'],['vote','Vote'],['final','Compare'],['back','Backcast'],['end','Close']];
+const STAGES=[['lobby','Join'],['score','Score'],['results','Axes'],['matrix','Scenarios'],['vote','Vote'],['final','Compare'],['back','Backcast'],['end','Stories']];
 const QS=['A','B','C','D'];
 const OUR_MX={x:'D1 · AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'D6 · where Dutch savings are invested',yp:['US / private','Deep European'],
  q:{A:['Human-in-the-Loop Europe','North Star','Humans own each AI-assisted decision ("decision passport"); pension and retail money deepens EU markets.'],
@@ -1350,48 +1375,62 @@ const P=new URLSearchParams(location.search);
 const CODE=(P.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));r.forEach(x=>s+=a[x%a.length]);return s};
+const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';crypto.getRandomValues(new Uint8Array(n)).forEach(x=>s+=a[x%a.length]);return s};
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
 const f1=v=>v==null?'–':v.toFixed(1);
 function pathSet(o,path,val){const k=path.split('/');for(let i=0;i<k.length-1;i++){if(typeof o[k[i]]!=='object'||o[k[i]]===null)o[k[i]]={};o=o[k[i]]}if(val===null)delete o[k[k.length-1]];else o[k[k.length-1]]=val}
+const tipAttr=t=>`data-tip="${esc(t)}"`;
 
-/* ---------- storage backends ---------- */
+/* ---------- tooltip (mouse + touch) ---------- */
+const tip=$('#tip');
+function showTip(el,x,y){tip.innerHTML=el.getAttribute('data-tip').split('\n').map((l,i)=>i?esc(l):`<b>${esc(l)}</b>`).join('<br>');tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,x+14)+'px';tip.style.top=Math.max(8,y-h-10)+'px'}
+document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)showTip(el,e.clientX,e.clientY);else tip.style.display='none'});
+document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const t=e.touches[0];showTip(el,t.clientX,t.clientY)}else tip.style.display='none'},{passive:true});
+
+/* ---------- backends ---------- */
 function Local(code){const key='cc36:'+code;const L=[];
  const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch(e){return {}}};
  const emit=()=>{const s=read();L.forEach(f=>f(s))};
  addEventListener('storage',e=>{if(e.key===key)emit()});
- return {mode:'local',on(f){L.push(f);f(read())},async set(p,v){const s=read();pathSet(s,p,v);try{localStorage.setItem(key,JSON.stringify(s))}catch(e){alert('Could not save in this browser.')}emit()}};}
+ return {mode:'local',on(f){L.push(f);f(read())},onConn(f){f(true)},async set(p,v){const s=read();pathSet(s,p,v);try{localStorage.setItem(key,JSON.stringify(s))}catch(e){alert('Could not save in this browser.')}emit()}};}
 async function Fire(cfg,code){
  const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
  const D=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
  const db=D.getDatabase(A.initializeApp(cfg));const root='sessions/'+code;
- return {mode:'online',on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},async set(p,v){try{await D.set(D.ref(db,root+'/'+p),v)}catch(e){showErr(e)}}};}
-function showErr(e){const m=$('#app');m.insertAdjacentHTML('afterbegin',`<div class="warn">Connection problem: ${esc(e&&e.message||e)}. Check the Firebase config and database rules (README).</div>`)}
+ return {mode:'online',on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},onConn(f){D.onValue(D.ref(db,'.info/connected'),s=>f(!!s.val()))},
+  async set(p,v){await D.set(D.ref(db,root+'/'+p),v)}};}
+function showErr(e){$('#app').insertAdjacentHTML('afterbegin',`<div class="warn">Connection problem: ${esc(e&&e.message||e)}.</div>`)}
 
 /* ---------- state ---------- */
-let B,S={},PID=null,IS_ADMIN=false,lastKey='',adminSel=null,indep=[false,false,false];
+let B,S={},PID=null,IS_ADMIN=false,lastKey='',adminSel=null,indep=[false,false,false],CONN=false;
+const pend={};
 const draft=JSON.parse(ss.get('cc36-draft-'+CODE)||'{}');
 const saveDraft=()=>ss.set('cc36-draft-'+CODE,JSON.stringify(draft));
+async function send(kind,path,val){pend[kind]='sending';lastKey='';render();
+ try{await B.set(path,val);pend[kind]='ok'}catch(e){pend[kind]='err';showErr(e)}lastKey='';render()}
+function setConn(c){CONN=c;const el=$('#conn');el.classList.remove('hide');el.className='pill '+(c?'ok':'bad');el.textContent=c?'● connected':'● reconnecting…'}
 
-/* ---------- landing (no session code) ---------- */
+/* ---------- landing ---------- */
 async function landing(){
  $('#mode').textContent=window.FIREBASE_CONFIG?'online':'local mode';
- $('#app').innerHTML=`<div class="card"><h1>Co-creation session</h1><p class="mute">Dutch capital markets 2036 · impact and uncertainty of 20 trends, scenario matrix, voting and backcasting.</p>
- <div class="grid2"><div class="card"><h2>Join a session</h2><p class="small mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
- <div class="row"><input id="jc" type="text" placeholder="Session code" style="max-width:200px;text-transform:uppercase"><button class="pri" id="jb">Join</button></div></div>
- <div class="card admin"><h2>Facilitator</h2><p class="small mute">Start a new session. This browser becomes the admin screen.</p><button class="pri" id="nb">Start new session</button></div></div></div>`;
+ $('#app').innerHTML=`<div class="card hero"><h1>Dutch capital markets 2036</h1><p class="mute">Co-creation session · 20 trends · impact and uncertainty · scenario matrix · stories · backcasting</p></div>
+ <div class="grid2"><div class="card"><h2>Join a session</h2><p class="mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
+ <div class="row"><input id="jc" type="text" placeholder="Session code" style="max-width:220px;text-transform:uppercase"><button class="pri" id="jb">Join</button></div></div>
+ <div class="card admin"><h2>Facilitator</h2><p class="mute">Start a new session. This browser becomes the admin screen.</p><button class="pri" id="nb">Start new session</button><div id="nbm" class="small mute" style="margin-top:8px"></div></div></div>`;
  $('#jb').onclick=()=>{const c=$('#jc').value.trim().toUpperCase();if(c)location.search='?s='+encodeURIComponent(c)};
- $('#nb').onclick=async()=>{const code=rid(6),tok=rid(16);ls.set('cc36-admin-'+code,tok);
-  const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);
-  await b.set('meta',{stage:'lobby',created:Date.now(),adminToken:tok});location.search='?s='+code+'&admin=1'};
+ $('#nb').onclick=async()=>{const btn=$('#nb');btn.disabled=true;$('#nbm').textContent='Creating the session… this can take up to 15 seconds.';
+  const code=rid(6),tok=rid(16);ls.set('cc36-admin-'+code,tok);
+  try{const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);await b.set('meta',{stage:'lobby',created:Date.now(),adminToken:tok});location.search='?s='+code+'&admin=1'}
+  catch(e){btn.disabled=false;$('#nbm').textContent='Could not create the session: '+(e.message||e)}};
 }
 
 /* ---------- boot ---------- */
 async function boot(){
  if(!CODE)return landing();
  try{B=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,CODE):Local(CODE)}catch(e){$('#app').innerHTML='';showErr(e);return}
- $('#mode').textContent=B.mode==='online'?'online · '+CODE:'local mode · '+CODE;
+ $('#mode').textContent=(B.mode==='online'?'session ':'local · ')+CODE;
+ B.onConn(setConn);
  PID=ss.get('cc36-pid-'+CODE);
  B.on(st=>{S=st||{};IS_ADMIN=!!(P.get('admin')&&S.meta&&S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);render()});
 }
@@ -1408,10 +1447,11 @@ function tieInfo(rows){if(rows.length<3||rows[1].iu==null||rows[2].iu==null)retu
  if(r(rows[1].mu)!==r(rows[2].mu))return {type:'broken',a:rows[1].t.id,b:rows[2].t.id};
  return {type:'true',ids:rows.filter(x=>x.iu!=null&&r(x.iu)===r(rows[1].iu)).map(x=>x.t.id)}}
 function axes(){const a=S.meta&&S.meta.axes;return a&&TBY[a.x]&&TBY[a.y]?{X:TBY[a.x],Y:TBY[a.y]}:null}
-function quads(){const a=axes();if(!a)return null;const X=a.X.poles,Y=a.Y.poles;
- const mk=(xi,yi)=>({x:X[xi],y:Y[yi],feat:[X[xi][1],Y[yi][1]]});
+function quads(){const a=axes();if(!a)return null;const X=a.X,Y=a.Y;
+ const mk=(xi,yi)=>({x:X.poles[xi],y:Y.poles[yi],xe:X.pe[xi],ye:Y.pe[yi],feat:[X.poles[xi][1],Y.poles[yi][1]],xi,yi});
  return {A:mk(0,1),B:mk(1,1),C:mk(0,0),D:mk(1,0)}}
-function nameOptions(q){const seen=new Map();doneOf('quad').forEach(([p,v])=>{const n=(v[q]&&v[q].name||'').trim();if(n&&!seen.has(n.toLowerCase()))seen.set(n.toLowerCase(),n)});return [...seen.values()]}
+function notesOf(q){return doneOf('quad').map(([p,v])=>v[q]).filter(Boolean)}
+function nameOptions(q){const seen=new Map();notesOf(q).forEach(v=>{const n=(v.name||'').trim();if(n&&!seen.has(n.toLowerCase()))seen.set(n.toLowerCase(),n)});return [...seen.values()]}
 function voteResults(){const vs=doneOf('votes');const out={};
  QS.forEach(q=>{const cnt={};const tot=[];const per=[[],[],[],[],[]];
   vs.forEach(([p,v])=>{const n=v.names&&v.names[q];if(n)cnt[n]=(cnt[n]||0)+1;const c=v.crit&&v.crit[q];if(c){let s=0,ok=true;for(let i=0;i<5;i++){const x=c['c'+i];if(!x)ok=false;else{s+=x;per[i].push(x)}}if(ok)tot.push(s)}});
@@ -1424,18 +1464,33 @@ function voteResults(){const vs=doneOf('votes');const out={};
  const pk=(S.meta&&S.meta.pick)||{};
  return {q:out,nsC,bhC,ns:nsC.length===1?nsC[0]:(nsC.includes(pk.ns)?pk.ns:null),bh:bhC.length===1?bhC[0]:(bhC.includes(pk.bh)?pk.bh:null),n:vs.length}}
 const qLabel=(q,vr)=>vr.q[q].name||('Scenario '+q);
+const roleOf=(q,vr)=>vr.ns===q?'ns':vr.bh===q?'bh':'in';
 
-/* ---------- chart ---------- */
-function chart(rows,showOurs,sel){const W=560,H=430,x=v=>60+(v-1)*115,y=v=>380-(v-1)*85;let g='';
- for(let i=1;i<=5;i++){g+=`<line x1="${x(i)}" y1="40" x2="${x(i)}" y2="380" stroke="#e3e5e8"/><line x1="60" y1="${y(i)}" x2="520" y2="${y(i)}" stroke="#e3e5e8"/><text x="${x(i)}" y="400" text-anchor="middle" font-size="12" fill="#5f6670">${i}</text><text x="48" y="${y(i)+4}" text-anchor="end" font-size="12" fill="#5f6670">${i}</text>`}
- g+=`<rect x="${x(3.5)}" y="40" width="${x(5)-x(3.5)+10}" height="${y(3.5)-40}" fill="#fff1ea"/><text x="520" y="54" text-anchor="end" font-size="11" fill="#ff4f00">high impact · high uncertainty</text>`;
- g+=`<text x="290" y="424" text-anchor="middle" font-size="12.5">Impact by 2036 →</text><text x="16" y="210" transform="rotate(-90 16 210)" text-anchor="middle" font-size="12.5">Uncertainty →</text>`;
- const col={D1:'#2b6cb0',D6:'#1f9d6b',ctx:'#8a6d1f'};const jit=s=>((s.charCodeAt(0)*7+s.charCodeAt(1)*13)%17-8);
- if(showOurs)TR.forEach(t=>{g+=`<circle cx="${x(t.i)+jit(t.id)}" cy="${y(t.u)+jit(t.id[1]+t.id[0])}" r="8" fill="none" stroke="${col[t.cl]}" stroke-width="1.6" opacity=".7"/>`});
- rows.forEach(r=>{if(r.mi==null)return;const cx=x(r.mi)+jit(r.t.id)*.6,cy=y(r.mu)+jit(r.t.id[1]+r.t.id[0])*.6,on=sel&&sel.includes(r.t.id);
-  g+=`<circle cx="${cx}" cy="${cy}" r="${on?13:10}" fill="${col[r.t.cl]}" stroke="${on?'#ff4f00':'#fff'}" stroke-width="${on?3:1.5}"/><text x="${cx}" y="${cy+3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${r.t.id}</text>`});
+/* ---------- visuals ---------- */
+const COL={D1:'#2563eb',D6:'#0f9f6e',ctx:'#a16207'};
+function bar(v,max,col){return `<div class="bar"><i style="width:${v==null?0:Math.round(v/max*100)}%;background:${col}"></i></div>`}
+function chart(rows,opts={}){const {ours=false,sel=[],top=6}=opts;const W=600,H=460,x=v=>64+(v-1)*120,y=v=>400-(v-1)*88;let g='';
+ for(let i=1;i<=5;i++){g+=`<line x1="${x(i)}" y1="44" x2="${x(i)}" y2="400" stroke="#e7eaee"/><line x1="64" y1="${y(i)}" x2="544" y2="${y(i)}" stroke="#e7eaee"/><text x="${x(i)}" y="422" text-anchor="middle" font-size="13" fill="#5d6470">${i}</text><text x="50" y="${y(i)+4}" text-anchor="end" font-size="13" fill="#5d6470">${i}</text>`}
+ g+=`<rect x="${x(3.5)}" y="44" width="${x(5)-x(3.5)+12}" height="${y(3.5)-44}" rx="10" fill="#fff1ea"/><text x="556" y="60" text-anchor="end" font-size="12" fill="#ff4f00" font-weight="600">critical uncertainties</text>`;
+ g+=`<text x="304" y="452" text-anchor="middle" font-size="13.5" font-weight="600">Impact by 2036 →</text><text x="16" y="222" transform="rotate(-90 16 222)" text-anchor="middle" font-size="13.5" font-weight="600">Uncertainty →</text>`;
+ const topIds=rows.filter(r=>r.mi!=null).slice(0,top).map(r=>r.t.id);
+ const jit=s=>((s.charCodeAt(0)*7+s.charCodeAt(1)*13)%13-6);
+ rows.forEach(r=>{if(r.mi==null)return;const isTop=topIds.includes(r.t.id),on=sel.includes(r.t.id);
+  const cx=x(r.mi)+jit(r.t.id)*.7,cy=y(r.mu)+jit(r.t.id[1]+r.t.id[0])*.7;
+  const tt=`${r.t.id} · ${r.t.t}\nGroup: impact ${f1(r.mi)}, uncertainty ${f1(r.mu)} (n=${r.n})\nOurs: impact ${r.t.i}, uncertainty ${r.t.u}`;
+  if(ours&&isTop){g+=`<line x1="${cx}" y1="${cy}" x2="${x(r.t.i)}" y2="${y(r.t.u)}" stroke="${COL[r.t.cl]}" stroke-dasharray="3 3" opacity=".6"/><circle cx="${x(r.t.i)}" cy="${y(r.t.u)}" r="9" fill="#fff" stroke="${COL[r.t.cl]}" stroke-width="2" ${tipAttr(tt)}/>`}
+  if(isTop||on)g+=`<g ${tipAttr(tt)} style="cursor:help"><circle cx="${cx}" cy="${cy}" r="${on?17:15}" fill="${COL[r.t.cl]}" stroke="${on?'#ff4f00':'#fff'}" stroke-width="${on?3.5:2}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${r.t.id}</text></g>`;
+  else g+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${COL[r.t.cl]}" opacity=".35" ${tipAttr(tt)} style="cursor:help"/>`});
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg>
- <div class="small mute">Filled = group mean${showOurs?' · hollow = our own scores':''} · colour: <span style="color:#2b6cb0">AI autonomy</span>, <span style="color:#1f9d6b">savings</span>, <span style="color:#8a6d1f">context</span></div>`}
+ <div class="small mute">Big circles = top ${top} by impact × uncertainty; small dots = the other trends. ${ours?'White circles = our own scores (dashed line = gap). ':''}Hover or tap a circle for its name and scores.</div>`}
+function scene(q,Q,role,name,score){const pal={ns:['#0b3d33','#19a37a','#ffd27a'],bh:['#0d0b17','#3a2b5e','#8b5cf6'],in:['#14284b','#2f6db3','#ffb38a']}[role];
+ const up=score==null?0:(score-13)/12;const pts=[];for(let i=0;i<=10;i++){pts.push(`${40+i*52},${210-i*up*9+Math.sin(i*1.7+q.charCodeAt(0))*12}`)}
+ return `<svg class="scene" viewBox="0 0 600 300" role="img" aria-label="${esc(name)}"><defs><linearGradient id="sky${q}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>
+ <rect width="600" height="300" fill="url(#sky${q})"/><circle cx="500" cy="70" r="34" fill="${pal[2]}" opacity="${role==='bh'?.35:.85}"/>
+ <polyline points="${pts.join(' ')}" fill="none" stroke="${pal[2]}" stroke-width="4" stroke-linejoin="round" opacity=".9"/>
+ <path d="M0 300V250h30v-18l14-16 14 16v18h24v-30l18-20 18 20v30h26v-14l12-14 12 14v14h28v-40l20-22 20 22v40h24v-24l14-16 14 16v24h28v-34l18-20 18 20v34h26v-18l12-14 12 14v18h30v-46l22-24 22 24v46h26v-28l16-18 16 18v28h30v-36l18-20 18 20v36h30v-20l14-14 14 14v20h30V300z" fill="#000" opacity=".35"/>
+ <text x="150" y="150" font-size="92" text-anchor="middle">${Q.xe}</text><text x="300" y="150" font-size="44" text-anchor="middle" fill="#fff" opacity=".85">+</text><text x="450" y="160" font-size="92" text-anchor="middle">${Q.ye}</text>
+ <text x="24" y="40" font-size="22" font-weight="800" fill="#fff">${esc(name)}</text><text x="24" y="64" font-size="14" fill="#fff" opacity=".85">${esc(Q.x[0])} + ${esc(Q.y[0])}</text></svg>`}
 
 /* ---------- QR ---------- */
 function qrSVG(text){const q=new window.QRLib(-1,0);q.addData(text);q.make();const n=q.getModuleCount(),m=4;let d='';
@@ -1443,134 +1498,159 @@ function qrSVG(text){const q=new window.QRLib(-1,0);q.addData(text);q.make();con
  return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
 
 /* ---------- render ---------- */
-function stageBar(st){$('#stages').innerHTML=STAGES.map(([k,l],i)=>{const cur=STAGES.findIndex(s=>s[0]===st);return `<span class="pill ${k===st?'on':i<cur?'done':''}">${i+1} ${l}</span>`}).join('')}
+function stageBar(st){const cur=STAGES.findIndex(s=>s[0]===st);$('#stages').innerHTML=STAGES.map(([k,l],i)=>`<span class="pill ${k===st?'on':i<cur?'done':''}">${i+1} ${l}</span>`).join('')}
 function render(){const st=(S.meta&&S.meta.stage)||null;
  if(!st){$('#app').innerHTML='<div class="card"><h2>Session not found</h2><p class="mute">Check the code, or ask the facilitator for the QR code.</p></div>';return}
- stageBar(st);
- if(IS_ADMIN)return renderAdmin(st);
- renderPart(st)}
+ stageBar(st);if(IS_ADMIN)return renderAdmin(st);renderPart(st)}
+function mxShell(X,Y,cells){return mxGrid(X.id+' · '+X.t,[X.poles[0][0],X.poles[1][0]],Y.id+' · '+Y.t,[Y.poles[0][0],Y.poles[1][0]],cells)}
+function mxGrid(xn,xp,yn,yp,cells){return `<div class="yh">↑ top row: <b>${esc(yp[1])}</b></div><div class="mx"><div class="ylab"><b>${esc(yn)}</b></div>${cells}<div></div><div class="xlab"><span>← <b>${esc(xp[0])}</b></span><b>${esc(xn)}</b><span><b>${esc(xp[1])}</b> →</span></div></div><div class="yh">↓ bottom row: <b>${esc(yp[0])}</b></div>`}
+function storyText(q,Q,vr){const r=vr.q[q];const notes=notesOf(q).map(v=>v.note).filter(Boolean).slice(0,3);
+ const per=r.per.map((v,i)=>[v,i]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0]);
+ return `<p><b>Amsterdam, 2036.</b> ${esc(Q.x[0])}: ${esc(Q.x[1])} ${esc(Q.y[0])}: ${esc(Q.y[1])}</p>
+ ${notes.length?`<p class="small mute">What the group wrote about this future:</p>${notes.map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}`:''}
+ ${r.score!=null?`<p>The group scored this future <b>${r.score.toFixed(1)} / 25</b>${per.length?`: strongest on <b>${CRIT_SHORT[per[0][1]].toLowerCase()}</b> (${f1(per[0][0])}), weakest on <b>${CRIT_SHORT[per[per.length-1][1]].toLowerCase()}</b> (${f1(per[per.length-1][0])}).`:'.'}</p>`:''}`}
 
 /* ===== participant ===== */
 function me(){return PID&&S.people&&S.people[PID]}
 function renderPart(st){
- const joined=me();
- const sub=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);
- const live=['results','final'].includes(st);
- const key=[st,!!joined,sub('scores'),sub('quad'),sub('votes'),sub('back'),st==='vote'?QS.map(q=>nameOptions(q).length).join('.'):'',live?JSON.stringify([S.scores,S.votes,S.meta]).length:'',JSON.stringify(S.meta&&S.meta.axes||'')].join('|');
+ const joined=me();const sub=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);
+ const live=['results','final','vote'].includes(st);
+ const key=[st,!!joined,sub('scores'),sub('quad'),sub('votes'),sub('back'),sub('comments'),JSON.stringify(pend),live?JSON.stringify([S.scores,S.votes,S.quad,S.meta]).length:'',JSON.stringify(S.meta&&S.meta.axes||'')].join('|');
  if(key===lastKey)return;lastKey=key;
  const A=$('#app');
- if(!joined){A.innerHTML=`<div class="card"><h1>Welcome</h1><p class="mute">Session ${esc(CODE)}. Your name is only used to compare scores in the session. In the report you appear by role, not by name (Chatham House Rule).</p>
-  <div class="row"><input id="nm" type="text" maxlength="40" placeholder="Your first name" style="max-width:260px"><button class="pri" id="jn">Join</button></div></div>`;
-  $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n)return;PID=PID||rid(10);ss.set('cc36-pid-'+CODE,PID);await B.set('people/'+PID,{name:n.slice(0,40),t:Date.now()})};return}
+ if(!joined){A.innerHTML=`<div class="card hero"><h1>Welcome 👋</h1><p class="mute">Session ${esc(CODE)} · Dutch capital markets 2036. Your name is only used during the session. In the report you appear by role, never by name (Chatham House Rule).</p></div>
+  <div class="card"><div class="row"><input id="nm" type="text" maxlength="40" placeholder="Your first name" style="max-width:300px"><button class="pri" id="jn">Join</button></div></div>`;
+  $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n)return;PID=PID||rid(10);ss.set('cc36-pid-'+CODE,PID);$('#jn').disabled=true;await B.set('people/'+PID,{name:n.slice(0,40),t:Date.now()})};return}
  const hi=`<p class="mute small">Signed in as <b>${esc(joined.name)}</b></p>`;
- const wait=m=>A.innerHTML=`<div class="card">${hi}<h2>${m}</h2><p class="mute">The next step opens on your screen when the facilitator moves on.</p></div>`;
- if(st==='lobby')return wait("You're in. Waiting for the facilitator…");
- if(st==='score'){if(sub('scores'))return partScoreDone(hi);return partScore(hi)}
- if(st==='results'){const rows=agg();A.innerHTML=`<div class="card">${hi}<h2>Group results</h2><p class="mute">The facilitator now proposes the two axes and the group checks that they are independent.</p>${chart(rows,false,S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).map(r=>r.t.id))}</div>`;return}
- if(st==='matrix'){if(sub('quad'))return wait('Thanks — your scenario notes are in.');return partMatrix(hi)}
- if(st==='vote'){if(sub('votes'))return wait('Thanks — your vote is in.');return partVote(hi)}
+ const wait=(k,m)=>{const p=pend[k];A.innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending…':'✅ '+m}</h2>
+  <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has received your answers.'}</p>
+  <p class="mute">The next step opens here automatically when the facilitator moves on. You don't need to refresh.</p></div>`};
+ if(st==='lobby')return A.innerHTML=`<div class="card">${hi}<h2>✅ You're in</h2><p class="mute">Waiting for the facilitator to start. The next step opens automatically.</p></div>`;
+ if(st==='score'){if(sub('scores')||pend.sc==='sending')return partScoreDone(hi);return partScore(hi)}
+ if(st==='results'){const rows=agg();A.innerHTML=`<div class="card">${hi}<h2>Group results</h2><p class="mute">The facilitator now proposes the two axes, and the group checks that they are independent.</p>${chart(rows,{sel:S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`;return}
+ if(st==='matrix'){if(sub('quad')||pend.q)return wait('q','Your scenario notes are in');return partMatrix(hi)}
+ if(st==='vote'){if(sub('votes')||pend.v)return wait('v','Your vote is in');return partVote(hi)}
  if(st==='final'){A.innerHTML=`<div class="card">${hi}<h2>Results</h2><p class="mute">Follow the discussion on the main screen.</p></div>`+finalBlocks(false);return}
- if(st==='back'){if(sub('back'))return wait('Thanks — your backcasting answers are in.');return partBack(hi)}
- if(st==='end')A.innerHTML=`<div class="card">${hi}<h1>Thank you!</h1><p>You will receive the session summary and, after 17 January 2027, the final report.</p></div>`}
+ if(st==='back'){if(sub('back')||pend.b)return wait('b','Your backcasting answers are in');return partBack(hi)}
+ if(st==='end'){if(sub('comments')||pend.c){if(pend.c==='sending')return wait('c','');A.innerHTML=`<div class="card hero"><h1>Thank you! 🙏</h1><p class="mute">You will receive the session summary and, after 17 January 2027, the final report.</p></div>`;return}return partStories(hi)}}
 
+function trendCard(t,inner){return `<div class="trend"><div class="ico">${t.e}</div><div><div><span class="code c-${t.cl}">${t.id}</span><span class="ttl">${esc(t.t)}</span></div><div style="margin-top:4px">${esc(t.d)}</div><div class="ev"><b>Evidence:</b> ${esc(t.ev)}</div><div class="refs">Sources: ${esc(t.ref)}</div></div>${inner?`<div class="scores">${inner}</div>`:''}</div>`}
 function partScore(hi){draft.sc=draft.sc||{};const A=$('#app');
- A.innerHTML=`<div class="card">${hi}<h2>Score 20 trends</h2><p class="small mute">Your own view. Impact = how much it changes traders' and analysts' work, market integrity or Dutch savers by 2036. Uncertainty = how open the outcome is.</p>
- <table class="small"><tr><th>Score</th><th>Impact</th><th>Uncertainty</th></tr><tr><td>1</td><td>Marginal; affects a niche</td><td>Direction and size are clear</td></tr><tr><td>3</td><td>Changes how a large part of the market works</td><td>Direction clear, size open</td></tr><tr><td>5</td><td>Changes who decides, who earns and who carries risk</td><td>Experts disagree on the direction itself</td></tr></table></div>
- <div class="card" id="list">${TR.map(t=>`<div class="tr"><div><span class="code c-${t.cl}">${t.id}</span><b>${esc(t.name)}</b><div class="small mute">${esc(t.what)}</div></div>
- <div>${['i','u'].map(d=>`<div style="margin:3px 0"><span class="lab">${d==='i'?'Impact':'Uncertainty'}</span><span class="seg" data-t="${t.id}" data-d="${d}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.sc[t.id]&&draft.sc[t.id][d]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div></div>`).join('')}
+ A.innerHTML=`<div class="card">${hi}<h2>Step 2 · Score 20 trends</h2><p class="mute">Give your own view. There are no right answers.</p>
+ <div class="grid2"><div class="note"><b>Impact (1–5)</b>How much will this change the work of traders and analysts, market integrity or Dutch savers by 2036? 1 = marginal · 3 = changes how a large part of the market works · 5 = changes who decides, who earns and who carries risk.</div>
+ <div class="note"><b>Uncertainty (1–5)</b>How open is the outcome? 1 = direction and size are clear · 3 = direction clear, size open · 5 = experts disagree even on the direction.</div></div></div>
+ <div class="card" id="list">${TR.map(t=>trendCard(t,['i','u'].map(d=>`<div style="margin:5px 0"><span class="lab">${d==='i'?'Impact':'Uncertainty'}</span><span class="seg" data-t="${t.id}" data-d="${d}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.sc[t.id]&&draft.sc[t.id][d]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join(''))).join('')}
  <div class="sticky"><span id="cnt" class="small"></span><button class="pri" id="sb">Send scores</button></div></div>`;
  const upd=()=>{const n=TR.filter(t=>draft.sc[t.id]&&draft.sc[t.id].i&&draft.sc[t.id].u).length;$('#cnt').textContent=n+' of 20 trends complete';$('#sb').disabled=n<20};
  A.querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=sg.dataset.t,d=sg.dataset.d;draft.sc[t]=draft.sc[t]||{};draft.sc[t][d]=+b.dataset.v;saveDraft();sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
- upd();$('#sb').onclick=async()=>{const v={done:true,t:Date.now()};TR.forEach(t=>v[t.id]={i:draft.sc[t.id].i,u:draft.sc[t.id].u});await B.set('scores/'+PID,v)}}
-function partScoreDone(hi){$('#app').innerHTML=`<div class="card">${hi}<h2>Scores sent ✓</h2><p class="mute">Results stay hidden until everyone has scored and the facilitator reveals them.</p><button id="ed">Change my scores</button></div>`;
- $('#ed').onclick=()=>B.set('scores/'+PID+'/done',null)}
-
-function mxShell(X,Y,cells){return mxGrid(X.id+' · '+X.name,[X.poles[0][0],X.poles[1][0]],Y.id+' · '+Y.name,[Y.poles[0][0],Y.poles[1][0]],cells)}
-function mxGrid(xn,xp,yn,yp,cells){return `<div class="yh">↑ top row: ${esc(yp[1])}</div><div class="mx"><div class="ylab"><b>${esc(yn)}</b></div>${cells}<div></div><div class="xlab"><span>← ${esc(xp[0])}</span><b>${esc(xn)}</b><span>${esc(xp[1])} →</span></div></div><div class="yh">↓ bottom row: ${esc(yp[0])}</div>`}
+ upd();$('#sb').onclick=()=>{const v={done:true,t:Date.now()};TR.forEach(t=>v[t.id]={i:draft.sc[t.id].i,u:draft.sc[t.id].u});send('sc','scores/'+PID,v)}}
+function partScoreDone(hi){const p=pend.sc;$('#app').innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending your scores…':'✅ Scores received'}</h2>
+ <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has your scores. Results stay hidden until everyone has scored.'}</p>
+ <p class="mute">The next step opens automatically when the facilitator moves on.</p>${p==='sending'?'':'<button id="ed">Change my scores</button>'}</div>`;
+ const ed=$('#ed');if(ed)ed.onclick=()=>{pend.sc=null;B.set('scores/'+PID+'/done',null)}}
 function partMatrix(hi){const a=axes(),Q=quads();draft.q=draft.q||{};if(!a){$('#app').innerHTML=`<div class="card">${hi}<h2>Waiting for the axes…</h2></div>`;return}
- const cell=q=>{const d=draft.q[q]||{};return `<div class="q"><div class="tag">Scenario ${q} · ${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
- <textarea data-q="${q}" data-f="note" placeholder="What does this future mean for traders and analysts? Good sides, bad sides">${esc(d.note||'')}</textarea>
- <input type="text" data-q="${q}" data-f="name" maxlength="40" placeholder="Your name for this scenario" value="${esc(d.name||'')}" style="margin-top:6px"></div>`};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Build the four scenarios</h2><p class="small mute">Each box combines one end of each axis. Two features are suggested; add what you think happens and propose a name. Fill at least a name for every box.</p>${mxShell(a.X,a.Y,['A','B','C','D'].map(cell).join(''))}
- <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pri" id="sq">Send scenario notes</button></div></div>`;
+ const cell=q=>{const d=draft.q[q]||{};return `<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+ <textarea data-q="${q}" data-f="note" placeholder="What does this future mean for traders, analysts and savers? Good sides, bad sides.">${esc(d.note||'')}</textarea>
+ <input type="text" data-q="${q}" data-f="name" maxlength="40" placeholder="Your name for this scenario" value="${esc(d.name||'')}" style="margin-top:8px"></div>`};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 4 · Build the four scenarios</h2><p class="mute">Each box combines one end of each axis. Two features are suggested; add what you think happens and propose a short, memorable name. A name is required for every box.</p>${mxShell(a.X,a.Y,QS.map(cell).join(''))}
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="pri" id="sq">Send scenario notes</button></div></div>`;
  $('#app').querySelectorAll('[data-q]').forEach(el=>el.oninput=()=>{const q=el.dataset.q;draft.q[q]=draft.q[q]||{};draft.q[q][el.dataset.f]=el.value;saveDraft()});
- $('#sq').onclick=async()=>{const miss=QS.filter(q=>!(draft.q[q]&&(draft.q[q].name||'').trim()));if(miss.length){alert('Please propose a name for scenario '+miss.join(', '));return}
-  const v={done:true};QS.forEach(q=>v[q]={note:(draft.q[q].note||'').slice(0,800),name:draft.q[q].name.trim().slice(0,40)});await B.set('quad/'+PID,v)}}
-function partVote(hi){const a=axes(),Q=quads();draft.v=draft.v||{names:{},crit:{}};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Vote</h2><p class="small mute">For each scenario: pick the best name, then score how good this future would be on each criterion (1 = very bad, 5 = very good). The highest total becomes the North Star, the lowest the Black Hole.</p></div>`+
- QS.map(q=>{const opts=nameOptions(q);return `<div class="card"><div class="tag mute small">Scenario ${q} · ${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div>
- <h3>Best name</h3>${opts.length?opts.map(o=>`<label class="row" style="margin:4px 0"><input type="radio" name="n${q}" value="${esc(o)}" ${draft.v.names[q]===o?'checked':''}> ${esc(o)}</label>`).join(''):'<p class="small mute">No names proposed.</p>'}
- <h3 style="margin-top:10px">How good is this future?</h3>${CRIT.map((c,i)=>`<div style="margin:5px 0"><div class="small">${esc(c)}</div><span class="seg" data-q="${q}" data-c="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.v.crit[q]&&draft.v.crit[q]['c'+i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div>`}).join('')+
- `<div class="card row" style="justify-content:space-between"><span id="vc" class="small"></span><button class="pri" id="vb">Send vote</button></div>`;
- const upd=()=>{const n=QS.reduce((s,q)=>s+CRIT.filter((c,i)=>draft.v.crit[q]&&draft.v.crit[q]['c'+i]).length,0);const nn=QS.filter(q=>draft.v.names[q]||!nameOptions(q).length).length;$('#vc').textContent=`${n} of 20 criteria scores · ${nn} of 4 names`;$('#vb').disabled=n<20||nn<4};
+ $('#sq').onclick=()=>{const miss=QS.filter(q=>!(draft.q[q]&&(draft.q[q].name||'').trim()));if(miss.length){alert('Please propose a name for scenario '+miss.join(', '));return}
+  const v={done:true};QS.forEach(q=>v[q]={note:(draft.q[q].note||'').slice(0,800),name:draft.q[q].name.trim().slice(0,40)});send('q','quad/'+PID,v)}}
+function partVote(hi){const Q=quads();draft.v=draft.v||{names:{},crit:{}};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">For each scenario: read what everyone wrote, pick the best name, then score how good this future would be (1 = very bad, 5 = very good) on five criteria. The highest total becomes the <b>North Star</b>, the lowest the <b>Black Hole</b>.</p></div>`+
+ QS.map(q=>{const opts=nameOptions(q);const notes=notesOf(q);return `<div class="vote-q"><div class="tag mute small">SCENARIO ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3>
+ <div class="grid2"><div><p class="small mute" style="margin:6px 0">What everyone wrote (${notes.length}):</p>${notes.map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Proposed name: ${esc(v.name)}</b></div>`).join('')||'<p class="mute small">–</p>'}</div>
+ <div><h3>Best name</h3>${opts.map(o=>`<label class="opt"><input type="radio" name="n${q}" value="${esc(o)}" ${draft.v.names[q]===o?'checked':''}> ${esc(o)}</label>`).join('')||'<p class="small mute">No names proposed.</p>'}
+ <h3 style="margin-top:14px">How good is this future?</h3>${CRIT.map((c,i)=>`<div style="margin:8px 0"><div class="small">${esc(c)}</div><span class="seg" data-q="${q}" data-c="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.v.crit[q]&&draft.v.crit[q]['c'+i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div></div></div>`}).join('')+
+ `<div class="card row" style="justify-content:space-between;position:sticky;bottom:0"><span id="vc" class="small"></span><button class="pri" id="vb">Send vote</button></div>`;
+ const upd=()=>{const n=QS.reduce((s,q)=>s+CRIT.filter((c,i)=>draft.v.crit[q]&&draft.v.crit[q]['c'+i]).length,0);const nn=QS.filter(q=>draft.v.names[q]||!nameOptions(q).length).length;$('#vc').textContent=`${n} of 20 scores · ${nn} of 4 names`;$('#vb').disabled=n<20||nn<4};
  $('#app').querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{draft.v.names[r.name.slice(1)]=r.value;saveDraft();upd()});
  $('#app').querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=sg.dataset.q;draft.v.crit[q]=draft.v.crit[q]||{};draft.v.crit[q]['c'+sg.dataset.c]=+b.dataset.v;saveDraft();sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
- upd();$('#vb').onclick=async()=>{await B.set('votes/'+PID,{done:true,names:Object.fromEntries(QS.filter(q=>draft.v.names[q]).map(q=>[q,draft.v.names[q]])),crit:draft.v.crit})}}
-function partBack(hi){const vr=voteResults();const ns=vr.ns;draft.b=draft.b||{};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Backcasting from the North Star</h2><p class="mute">${ns?`<b>${esc(qLabel(ns,vr))}</b> in 2036. Work back: what must be true earlier?`:'The North Star is still being confirmed.'}</p>
- ${[['y2030','By 2030, what must be true?'],['y2027','By 2027, what must be true?'],['sig','Which signal can we already see today?']].map(([k,l])=>`<h3 style="margin-top:10px">${l}</h3><textarea data-k="${k}">${esc(draft.b[k]||'')}</textarea>`).join('')}
- <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri" id="bb">Send</button></div></div>`;
+ upd();$('#vb').onclick=()=>send('v','votes/'+PID,{done:true,names:Object.fromEntries(QS.filter(q=>draft.v.names[q]).map(q=>[q,draft.v.names[q]])),crit:draft.v.crit})}
+function backIntro(){const vr=voteResults(),Q=quads();const ns=vr.ns;if(!ns||!Q)return '<p class="mute">The North Star is still being confirmed.</p>';
+ return `<div class="grid2"><div>${scene(ns,Q[ns],'ns',qLabel(ns,vr),vr.q[ns].score)}</div><div><span class="badge b-ns">North Star</span><h2 style="margin-top:6px">${esc(qLabel(ns,vr))}</h2><ul><li>${esc(Q[ns].x[1])}</li><li>${esc(Q[ns].y[1])}</li></ul><p class="small mute">Group score ${f1(vr.q[ns].score)} / 25</p></div></div>`}
+function partBack(hi){draft.b=draft.b||{};
+ const QQ=[['y2030','2030','What must already be true in 2030?','Imagine it is 2036 and the North Star has happened. Looking back: what had to be in place by 2030? Think of rules, technology, how firms work, and where savings are invested.','e.g. Every AI trading model has a named human owner and a kill switch'],
+  ['y2027','2027','What has to start in 2027?','Now go back further, to next year. What must someone (AFM, a bank, an asset manager, the government, you) start doing in 2027 so that 2030 becomes possible?','e.g. AFM pilots a "decision passport" for AI-assisted trades'],
+  ['sig','Today','Which signal do you already see today?','Name one thing happening now that points towards this future: a rule, a news item, a company or a habit.','e.g. ESMA now treats ML trading signals as algorithms']];
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 7 · Backcasting: from 2036 back to today</h2><p class="mute">Backcasting means: start from the future we want and work backwards to find the steps that lead there.</p>${backIntro()}</div>
+ <div class="card">${QQ.map(([k,yr,q,ex,ph],i)=>`<div class="step"><div class="num">${i+1}</div><div style="flex:1"><h3>${yr} · ${q}</h3><p class="small mute" style="margin:0 0 6px">${ex}</p><textarea data-k="${k}" placeholder="${esc(ph)}">${esc(draft.b[k]||'')}</textarea></div></div>`).join('')}
+ <div class="row" style="justify-content:flex-end"><button class="pri" id="bb">Send</button></div></div>`;
  $('#app').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{draft.b[t.dataset.k]=t.value;saveDraft()});
- $('#bb').onclick=async()=>{if(!['y2030','y2027','sig'].some(k=>(draft.b[k]||'').trim())){alert('Please write at least one answer.');return}
-  await B.set('back/'+PID,{done:true,y2030:(draft.b.y2030||'').slice(0,600),y2027:(draft.b.y2027||'').slice(0,600),sig:(draft.b.sig||'').slice(0,600)})}}
+ $('#bb').onclick=()=>{if(!['y2030','y2027','sig'].some(k=>(draft.b[k]||'').trim())){alert('Please write at least one answer.');return}
+  send('b','back/'+PID,{done:true,y2030:(draft.b.y2030||'').slice(0,600),y2027:(draft.b.y2027||'').slice(0,600),sig:(draft.b.sig||'').slice(0,600)})}}
+function partStories(hi){const Q=quads(),vr=voteResults();draft.c=draft.c||{};if(!Q){$('#app').innerHTML=`<div class="card">${hi}<h2>Thank you!</h2></div>`;return}
+ const order=[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean);QS.forEach(q=>{if(!order.includes(q))order.push(q)});
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 8 · Four stories of 2036</h2><p class="mute">Each story is built from your group's axes, notes and votes. Read them and leave a short comment: what is missing, what surprises you, what should we tell the AFM?</p></div>`+
+ order.map(q=>{const role=roleOf(q,vr);return `<div class="card"><div class="grid2"><div>${scene(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}</div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyText(q,Q[q],vr)}
+ <textarea data-c="${q}" placeholder="Your comment on this story">${esc(draft.c[q]||'')}</textarea></div></div></div>`}).join('')+
+ `<div class="card row" style="justify-content:flex-end"><button class="pri" id="cb">Send comments</button></div>`;
+ $('#app').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{draft.c[t.dataset.c]=t.value;saveDraft()});
+ $('#cb').onclick=()=>{const v={done:true};QS.forEach(q=>v[q]=(draft.c[q]||'').slice(0,600));send('c','comments/'+PID,v)}}
 
-/* ===== shared final blocks ===== */
+/* ===== shared compare blocks ===== */
 function finalBlocks(admin){const a=axes(),Q=quads(),vr=voteResults(),rows=agg();if(!a)return '';
- const cell=q=>{const cls=vr.ns===q?'ns':vr.bh===q?'bh':'';const badge=vr.ns===q?'<span class="badge b-ns">North Star</span>':vr.bh===q?'<span class="badge b-bh">Black Hole</span>':'<span class="badge b-in">Insight scenario</span>';
-  const r=vr.q[q];return `<div class="q ${cls}">${badge} <b>${esc(qLabel(q,vr))}</b><div class="tag">${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div>
-  <div class="small">Score ${r.score==null?'–':r.score.toFixed(1)} / 25 · ${r.per.map((v,i)=>CRIT_SHORT[i]+' '+f1(v)).join(' · ')}</div></div>`};
- let tieNote='';if(vr.nsC.length>1&&!vr.ns)tieNote+=`<div class="warn">North Star tie: ${vr.nsC.map(q=>esc(qLabel(q,vr))).join(' / ')}. ${admin?'Ask the group, then pick:':'The facilitator will ask the group.'} ${admin?vr.nsC.map(q=>`<button data-pk="ns" data-v="${q}">${esc(qLabel(q,vr))}</button>`).join(' '):''}</div>`;
+ const cell=q=>{const role=roleOf(q,vr);const r=vr.q[q];return `<div class="q ${role==='in'?'':role}"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span> <b style="font-size:1.05rem">${esc(qLabel(q,vr))}</b><div class="tag" style="margin:4px 0 8px">${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</div>
+  <div class="row" style="gap:6px"><span class="big" style="font-size:2rem">${r.score==null?'–':r.score.toFixed(1)}</span><span class="mute small">/ 25</span></div>
+  ${r.per.map((v,i)=>`<div class="row small" style="gap:8px;margin:3px 0"><span style="width:96px">${CRIT_SHORT[i]}</span><div style="flex:1">${bar(v,5,role==='bh'?'#6b5ca5':role==='ns'?'#0f9f6e':'#2563eb')}</div><span style="width:28px;text-align:right">${f1(v)}</span></div>`).join('')}</div>`};
+ let tieNote='';if(vr.nsC.length>1&&!vr.ns)tieNote+=`<div class="warn">North Star tie: ${vr.nsC.map(q=>esc(qLabel(q,vr))).join(' / ')}. ${admin?'Ask the group, then pick: '+vr.nsC.map(q=>`<button data-pk="ns" data-v="${q}">${esc(qLabel(q,vr))}</button>`).join(' '):'The facilitator will ask the group.'}</div>`;
  if(vr.bhC.length>1&&!vr.bh)tieNote+=`<div class="warn">Black Hole tie: ${vr.bhC.map(q=>esc(qLabel(q,vr))).join(' / ')}. ${admin?vr.bhC.map(q=>`<button data-pk="bh" data-v="${q}">${esc(qLabel(q,vr))}</button>`).join(' '):''}</div>`;
- const ourRows=rows.map(r=>{const d=r.mi==null?null:Math.max(Math.abs(r.mi-r.t.i),Math.abs(r.mu-r.t.u));return `<tr><td><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.name)}</td><td class="n">${f1(r.mi)}</td><td class="n">${f1(r.mu)}</td><td class="n">${r.t.i}</td><td class="n">${r.t.u}</td><td class="n ${d!=null&&d>=1.5?'flag':''}">${d==null?'–':d.toFixed(1)}</td><td class="small">${esc(r.t.why)}<div class="mute">${esc(r.t.ref)}</div></td></tr>`}).join('');
- const our=q=>`<div class="q ${q==='A'?'ns':q==='D'?'bh':''}">${OUR_MX.q[q][1]?`<span class="badge ${q==='A'?'b-ns':'b-bh'}">${esc(OUR_MX.q[q][1])}</span> `:''}<b>${esc(OUR_MX.q[q][0])}</b><div class="small">${esc(OUR_MX.q[q][2])}</div></div>`;
- return `<div class="card"><h2>Group matrix</h2>${tieNote}${mxShell(a.X,a.Y,QS.map(cell).join(''))}<p class="small mute">${vr.n} vote(s). North Star = highest mean score on the five criteria, Black Hole = lowest.</p></div>
- <div class="card"><h2>Group scores vs our own scores</h2><div class="grid2"><div>${chart(rows,true,[a.X.id,a.Y.id])}</div>
- <div class="small"><h3>Our own axes and why</h3><ul><li><b>D1 AI autonomy in trading decisions</b> = T1, T2, T3, R1, R7, R8 (highest combined scores, T1 = 5×5).</li><li><b>D6 Where Dutch savings are invested</b> = E1, E5, P3, R4, S3: high impact; the uncertainty is in where the money goes, not in the pension transition itself.</li><li>Independence: AI autonomy can rise in a deep European market or a US-anchored one, so D1 and D6 combine freely.</li><li>P1 geopolitics scores high but drives D6 → background. P2 touches both axes → storyline of Rented Robots.</li></ul>
- <p class="mute">Group axes: <b>${esc(a.X.id)} × ${esc(a.Y.id)}</b>. Our axes: <b>D1 × D6</b>.</p></div></div>
- <div style="overflow:auto"><table><tr><th>Trend</th><th>Group I</th><th>Group U</th><th>Our I</th><th>Our U</th><th>Max gap</th><th>Our reasoning and sources</th></tr>${ourRows}</table></div><p class="small mute">Gap ≥ 1.5 in orange: discuss why the group and our analysis differ.</p></div>
+ const top=rows.filter(r=>r.mi!=null).slice(0,6);
+ const ourRows=top.map((r,i)=>{const d=Math.max(Math.abs(r.mi-r.t.i),Math.abs(r.mu-r.t.u));return `<tr><td><span class="rank">${i+1}</span></td><td><span style="font-size:1.3rem;margin-right:6px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span><b>${esc(r.t.t)}</b></td>
+  <td style="min-width:150px"><div class="small">Group ${f1(r.mi)} · Ours ${r.t.i}</div>${bar(r.mi,5,'#ff4f00')}${bar(r.t.i,5,'#9aa4b2')}</td>
+  <td style="min-width:150px"><div class="small">Group ${f1(r.mu)} · Ours ${r.t.u}</div>${bar(r.mu,5,'#2563eb')}${bar(r.t.u,5,'#9aa4b2')}</td>
+  <td class="n ${d>=1.5?'flag':''}">${d.toFixed(1)}</td><td class="small">${esc(r.t.why)}<div class="refs">${esc(r.t.ref)}</div></td></tr>`}).join('');
+ const our=q=>`<div class="q ${q==='A'?'ns':q==='D'?'bh':''}">${OUR_MX.q[q][1]?`<span class="badge ${q==='A'?'b-ns':'b-bh'}">${esc(OUR_MX.q[q][1])}</span> `:''}<b>${esc(OUR_MX.q[q][0])}</b><div class="small" style="margin-top:4px">${esc(OUR_MX.q[q][2])}</div></div>`;
+ return `<div class="card"><h2>Group matrix</h2>${tieNote}${mxShell(a.X,a.Y,QS.map(cell).join(''))}<p class="small mute">${vr.n} vote(s). North Star = highest mean total on the five criteria; Black Hole = lowest.</p></div>
+ <div class="card"><h2>Top 6 trends: group vs our analysis</h2><div class="grid2"><div>${chart(rows,{ours:true,sel:[a.X.id,a.Y.id]})}</div>
+ <div><h3>Our own axes and why</h3><ul class="small"><li><b>D1 AI autonomy in trading decisions</b> = T1, T2, T3, R1, R7, R8 (highest combined scores; T1 = 5 × 5).</li><li><b>D6 Where Dutch savings are invested</b> = E1, E5, P3, R4, S3: high impact; the uncertainty is in where the money goes.</li><li>Independence: AI autonomy can rise in a deep European market or a US-anchored one, so D1 and D6 combine freely.</li><li>P1 geopolitics scores high but drives D6 → background. P2 touches both axes → storyline of Rented Robots.</li></ul>
+ <div style="background:#f6f8fb;border-radius:10px;padding:10px 12px;margin-top:8px">Group axes: <b>${esc(a.X.id)} × ${esc(a.Y.id)}</b> · Our axes: <b>D1 × D6</b></div></div></div>
+ <div style="overflow:auto;margin-top:12px"><table><tr><th>#</th><th>Trend</th><th>Impact</th><th>Uncertainty</th><th>Gap</th><th>Our reasoning and sources</th></tr>${ourRows}</table></div><p class="small mute">Orange bar = group, grey bar = ours. Gap ≥ 1.5 in orange: discuss why the group and our analysis differ.</p></div>
  <div class="card"><h2>Our own matrix (D1 × D6)</h2>${mxGrid(OUR_MX.x,OUR_MX.xp,OUR_MX.y,OUR_MX.yp,QS.map(our).join(''))}<p class="small mute">Placement of Slow Lane and Rented Robots is our working assumption.</p></div>`}
 
 /* ===== admin ===== */
 function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.findIndex(s=>s[0]===st);
- const cnt=k=>doneOf(k).length;
- const nav=`<div class="card admin"><div class="row" style="justify-content:space-between"><div><b>Facilitator</b> · ${esc(STAGES[idx][1])} · <span class="mute">${ppl.length} joined</span></div>
- <div class="row"><button id="pv" ${idx===0?'disabled':''}>← Back</button>${STAGES.map(([k,l],i)=>`<button data-st="${k}" class="${k===st?'pri':''}" style="padding:5px 9px;font-size:12.5px">${i+1}</button>`).join('')}<button id="nx" class="pri" ${idx===STAGES.length-1||(st==='results'&&!axes())?'disabled':''}>Next →</button></div></div>
- <div class="row small" style="margin-top:8px"><button id="ex1">Export JSON</button><button id="ex2">Export CSV</button><a href="?s=${esc(CODE)}" target="_blank">Open participant view in a new tab</a>${B.mode==='local'?'<span class="mute">(local mode: each new tab = one participant)</span>':''}</div></div>`;
+ const stageKey={score:'scores',matrix:'quad',vote:'votes',back:'back',end:'comments'}[st];
+ const nd=stageKey?doneOf(stageKey).length:0;const allDone=stageKey&&ppl.length>0&&nd>=ppl.length;
+ const nav=`<div class="card admin"><div class="row" style="justify-content:space-between"><div><b>Facilitator</b> · step ${idx+1} ${esc(STAGES[idx][1])} · <span class="mute">${ppl.length} joined</span></div>
+ <div class="row"><button id="pv" ${idx===0?'disabled':''}>← Back</button>${STAGES.map(([k,l],i)=>`<button data-st="${k}" class="${k===st?'pri':''}" style="padding:6px 10px;font-size:.85rem" title="${l}">${i+1}</button>`).join('')}<button id="nx" class="pri ${allDone&&idx<STAGES.length-1?'pulse':''}" ${idx===STAGES.length-1||(st==='results'&&!axes())?'disabled':''}>Next →</button></div></div>
+ ${allDone&&idx<STAGES.length-1?'<div class="okbox" style="margin-top:10px">✅ Everyone is done. Press <b>Next →</b> to open the next step on all screens.</div>':''}
+ ${st==='results'&&!axes()?'<div class="warn" style="margin-top:10px">Confirm the two axes below to unlock Next.</div>':''}
+ <div class="row small" style="margin-top:10px"><button id="ex1">Export JSON</button><button id="ex2">Export CSV</button><a href="?s=${esc(CODE)}" target="_blank">Open participant view in a new tab</a>${B.mode==='local'?'<span class="mute">(local mode: each new tab = one participant)</span>':''}</div></div>`;
+ const progress=(k,label)=>{const d=doneOf(k).map(([p])=>p);return `<div class="row" style="gap:18px"><div class="big">${d.length} / ${ppl.length}</div><div class="mute">${label}</div></div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span class="${d.includes(p)?'ok':''}">${d.includes(p)?'✓ ':'… '}${esc(v.name)}</span>`).join('')}</div>`};
  let body='';
  if(st==='lobby'){const url=location.origin+location.pathname+'?s='+CODE;
-  body=`<div class="card"><div class="grid2"><div><h1>Join the session</h1><p>Scan the QR code or go to<br><b style="word-break:break-all">${esc(url)}</b></p><p>Session code: <b style="font-size:22px;letter-spacing:.1em">${esc(CODE)}</b></p>${location.protocol==='file:'?'<div class="warn">This page is opened as a local file: phones cannot reach it. Use the hosted (GitHub Pages) address for the QR code.</div>':''}${qrSVG(url)}</div>
+  body=`<div class="card hero"><h1>Join the session</h1><p class="mute">Scan the QR code with your phone camera, or go to <b style="color:#fff">${esc(url)}</b></p></div>
+  <div class="card"><div class="grid2"><div>${qrSVG(url)}<p style="margin-top:12px">Session code: <b style="font-size:1.6rem;letter-spacing:.12em">${esc(CODE)}</b></p>${location.protocol==='file:'?'<div class="warn">Opened as a local file: phones cannot reach it.</div>':''}</div>
   <div><div class="big">${ppl.length}</div><div class="mute">participants joined</div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${esc(v.name)}<button data-rm="${p}" title="Remove">×</button></span>`).join('')||'<span class="mute">Nobody yet</span>'}</div></div></div></div>`}
- else if(st==='score'){const subs=doneOf('scores').map(([p])=>p);
-  body=`<div class="card"><h1>Scoring the 20 trends</h1><div class="big">${subs.length} / ${ppl.length}</div><div class="mute">have sent their scores. Results stay hidden until you press Next.</div>
-  <div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${subs.includes(p)?'✓ ':'… '}${esc(v.name)}</span>`).join('')}</div></div>`}
+ else if(st==='score')body=`<div class="card"><h1>Step 2 · Scoring the 20 trends</h1>${progress('scores','have sent their scores. Results stay hidden until you press Next.')}</div>`;
  else if(st==='results'){const rows=agg();const tie=tieInfo(rows);
   if(!adminSel||!adminSel.length)adminSel=S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).filter(r=>r.iu!=null).map(r=>r.t.id);
-  const n=cnt('scores');
-  body=`<div class="card"><h1>Results: impact × uncertainty</h1><p class="mute">${n} participant(s) scored. Ranked by mean impact × mean uncertainty; equal products are ranked by higher uncertainty (Cairns &amp; Wright, 2017). ! = scores spread widely (SD ≥ 1.2): discuss first.</p>
-  ${tie&&tie.type==='true'?`<div class="warn"><b>Tie for the second axis:</b> ${tie.ids.join(', ')} have the same score. Ask the group, then tick the one that goes forward.</div>`:''}
+  body=`<div class="card"><h1>Step 3 · Results: impact × uncertainty</h1><p class="mute">${doneOf('scores').length} participant(s) scored. Ranked by mean impact × mean uncertainty; equal products are ranked by higher uncertainty (Cairns &amp; Wright, 2017). <span class="flag">!</span> = scores spread widely (SD ≥ 1.2): discuss first.</p>
+  ${tie&&tie.type==='true'?`<div class="warn"><b>Tie for the second axis:</b> ${tie.ids.join(', ')}. Ask the group, then tick the one that goes forward.</div>`:''}
   ${tie&&tie.type==='broken'?`<div class="warn">${tie.a} and ${tie.b} have the same impact × uncertainty; ${tie.a} is ranked higher because its uncertainty is higher.</div>`:''}
-  <div class="grid2"><div>${chart(rows,false,adminSel)}</div><div style="overflow:auto;max-height:470px"><table><tr><th></th><th>Trend</th><th>n</th><th>I</th><th>U</th><th>I×U</th><th></th></tr>
-  ${rows.map((r,i)=>`<tr class="${adminSel.includes(r.t.id)?'top':''}"><td><input type="checkbox" data-ax="${r.t.id}" ${adminSel.includes(r.t.id)?'checked':''}></td><td><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.name)}</td><td class="n">${r.n}</td><td class="n">${f1(r.mi)}</td><td class="n">${f1(r.mu)}</td><td class="n">${r.iu==null?'–':r.iu.toFixed(1)}</td><td class="flag">${r.sd>=1.2?'!':''}</td></tr>`).join('')}</table></div></div></div>
-  <div class="card"><h2>Confirm the two axes</h2><p>Horizontal: <b>${esc(adminSel[0]||'–')}</b> · Vertical: <b>${esc(adminSel[1]||'–')}</b> <button id="sw" ${adminSel.length<2?'disabled':''}>Swap</button></p>
+  <div class="grid2"><div>${chart(rows,{sel:adminSel})}</div><div style="overflow:auto;max-height:520px"><table><tr><th></th><th>#</th><th>Trend</th><th>Impact</th><th>Uncert.</th><th>I×U</th><th></th></tr>
+  ${rows.map((r,i)=>`<tr class="${adminSel.includes(r.t.id)?'top':''}"><td><input type="checkbox" data-ax="${r.t.id}" ${adminSel.includes(r.t.id)?'checked':''}></td><td><span class="rank">${i+1}</span></td><td ${tipAttr(r.t.id+' · '+r.t.t+'\n'+r.t.d)}><span style="margin-right:4px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.t)}</td><td style="min-width:80px"><div class="small">${f1(r.mi)}</div>${bar(r.mi,5,'#ff4f00')}</td><td style="min-width:80px"><div class="small">${f1(r.mu)}</div>${bar(r.mu,5,'#2563eb')}</td><td class="n">${r.iu==null?'–':r.iu.toFixed(1)}</td><td class="flag">${r.sd>=1.2?'!':''}</td></tr>`).join('')}</table></div></div></div>
+  <div class="card"><h2>Confirm the two axes</h2><p>Horizontal: <b>${esc(adminSel[0]?TBY[adminSel[0]].t:'–')}</b> · Vertical: <b>${esc(adminSel[1]?TBY[adminSel[1]].t:'–')}</b> <button id="sw" ${adminSel.length<2?'disabled':''}>Swap</button></p>
   ${adminSel.length===2?`<p class="small">${esc(TBY[adminSel[0]].poles[0][0])} ↔ ${esc(TBY[adminSel[0]].poles[1][0])} &nbsp;|&nbsp; ${esc(TBY[adminSel[1]].poles[0][0])} ↔ ${esc(TBY[adminSel[1]].poles[1][0])}</p>`:''}
-  <h3>Independence test — ask the group</h3>${['Can each end of axis 1 occur together with each end of axis 2?','Are the end points plausible and genuinely opposite?','Would the four futures lead an asset manager to different choices?'].map((q,i)=>`<label class="row" style="margin:4px 0"><input type="checkbox" data-in="${i}" ${indep[i]?'checked':''}> ${q}</label>`).join('')}
-  <div class="row" style="margin-top:10px"><button class="pri" id="cf" ${adminSel.length===2&&indep.every(Boolean)?'':'disabled'}>Confirm axes and build scenarios</button>${S.meta.axes?`<span class="ok">Confirmed: ${esc(S.meta.axes.x)} × ${esc(S.meta.axes.y)}</span>`:''}</div></div>`}
- else if(st==='matrix'){const a=axes(),Q=quads();const qd=doneOf('quad');
-  body=a?`<div class="card"><h1>Four scenarios</h1><p class="mute">${qd.length} / ${ppl.length} participants have sent notes. Entries appear without names.</p>
-  ${mxShell(a.X,a.Y,QS.map(q=>`<div class="q"><div class="tag">Scenario ${q} · ${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-  ${qd.map(([p,v])=>v[q]?`<div class="note">${v[q].note?esc(v[q].note):'<span class="mute">(no note)</span>'}<div><b>Name: ${esc(v[q].name)}</b></div></div>`:'').join('')}</div>`).join(''))}</div>`:'<div class="card"><h2>Confirm the axes first (step 3).</h2></div>'}
- else if(st==='vote'){const vd=doneOf('votes').map(([p])=>p);
-  body=`<div class="card"><h1>Voting</h1><div class="big">${vd.length} / ${ppl.length}</div><div class="mute">have voted on names and on the five criteria.</div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${vd.includes(p)?'✓ ':'… '}${esc(v.name)}</span>`).join('')}</div>
-  <h3 style="margin-top:12px">Criteria</h3><ul class="small">${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small mute">Plausibility is not a criterion: every scenario must already be plausible.</p></div>`}
- else if(st==='final'){const vr=voteResults();
-  const nameTies=QS.filter(q=>vr.q[q].winners.length>1&&!vr.q[q].name);
-  body=(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
- else if(st==='back'){const bd=doneOf('back');const vr=voteResults();
-  body=`<div class="card"><h1>Backcasting: ${vr.ns?esc(qLabel(vr.ns,vr)):'North Star'}</h1><p class="mute">${bd.length} / ${ppl.length} answers. From 2036 back to 2030 and 2027, plus signals visible today.</p>
-  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">${[['y2030','2030 — must be true'],['y2027','2027 — must be true'],['sig','Signals today']].map(([k,l])=>`<div><h3>${l}</h3>${bd.map(([p,v])=>v[k]?`<div class="note">${esc(v[k])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div>`).join('')}</div></div>`}
- else if(st==='end'){body=`<div class="card"><h1>Close</h1><p>Recap the decisions, then export the results (JSON for the record, CSV for the score table). If the auto-delete script is set up (README step 6), a summary is emailed to you and the data is deleted 24 hours after Close.</p></div>`+finalBlocks(true)}
+  <h3>Independence test — ask the group</h3>${['Can each end of axis 1 occur together with each end of axis 2?','Are the end points plausible and genuinely opposite?','Would the four futures lead an asset manager to different choices?'].map((q,i)=>`<label class="opt"><input type="checkbox" data-in="${i}" ${indep[i]?'checked':''}> ${q}</label>`).join('')}
+  <div class="row" style="margin-top:12px"><button class="pri" id="cf" ${adminSel.length===2&&indep.every(Boolean)?'':'disabled'}>Confirm axes and build scenarios</button>${S.meta.axes?`<span class="ok">Confirmed: ${esc(S.meta.axes.x)} × ${esc(S.meta.axes.y)}</span>`:''}</div></div>`}
+ else if(st==='matrix'){const a=axes(),Q=quads();
+  body=a?`<div class="card"><h1>Step 4 · Four scenarios</h1>${progress('quad','have sent notes. Entries appear without names.')}</div><div class="card">
+  ${mxShell(a.X,a.Y,QS.map(q=>`<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  ${notesOf(q).map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Name: ${esc(v.name)}</b></div>`).join('')}</div>`).join(''))}</div>`:'<div class="card"><h2>Confirm the axes first (step 3).</h2></div>'}
+ else if(st==='vote')body=`<div class="card"><h1>Step 5 · Voting</h1>${progress('votes','have voted on names and on the five criteria.')}<h3 style="margin-top:16px">Criteria (1 = very bad, 5 = very good)</h3><ul>${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small mute">Plausibility is not a criterion: every scenario must already be plausible.</p></div>`;
+ else if(st==='final'){const vr=voteResults();const nameTies=QS.filter(q=>vr.q[q].winners.length>1&&!vr.q[q].name);
+  body=`<div class="card"><h1>Step 6 · Compare</h1><p class="mute">The group's matrix and scores next to our own analysis.</p></div>`+(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
+ else if(st==='back'){const bd=doneOf('back');
+  body=`<div class="card"><h1>Step 7 · Backcasting</h1>${progress('back','answers so far.')}</div><div class="card">${backIntro()}</div>
+  <div class="card"><div class="grid3">${[['y2030','① 2030 — must already be true'],['y2027','② 2027 — must start now'],['sig','③ Signals we see today']].map(([k,l])=>`<div><h3>${l}</h3>${bd.map(([p,v])=>v[k]?`<div class="note">${esc(v[k])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div>`).join('')}</div></div>`}
+ else if(st==='end'){const Q=quads(),vr=voteResults();const cm=doneOf('comments');
+  body=`<div class="card"><h1>Step 8 · Four stories of 2036</h1>${progress('comments','have commented on the stories.')}<p class="small mute" style="margin-top:8px">Read each story aloud, collect comments, then export the results. If the auto-delete script is set up, a summary is emailed to you and the data is deleted 24 hours after this step.</p></div>`+
+  (Q?[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean).concat(QS).filter((q,i,a)=>a.indexOf(q)===i).map(q=>{const role=roleOf(q,vr);return `<div class="card"><div class="grid2"><div>${scene(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}</div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyText(q,Q[q],vr)}
+  <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
- /* handlers */
  const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
  $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
  A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
@@ -1578,12 +1658,12 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
  A.querySelectorAll('[data-ax]').forEach(c=>c.onchange=()=>{const id=c.dataset.ax;if(c.checked){if(adminSel.length>=2)adminSel.shift();adminSel.push(id)}else adminSel=adminSel.filter(x=>x!==id);render()});
  A.querySelectorAll('[data-in]').forEach(c=>c.onchange=()=>{indep[+c.dataset.in]=c.checked;render()});
  const sw=$('#sw');if(sw)sw.onclick=()=>{adminSel=[adminSel[1],adminSel[0]];render()};
- const cf=$('#cf');if(cf)cf.onclick=async()=>{await B.set('meta/axes',{x:adminSel[0],y:adminSel[1]});await go('matrix')};
+ const cf=$('#cf');if(cf)cf.onclick=async()=>{cf.disabled=true;await B.set('meta/axes',{x:adminSel[0],y:adminSel[1]});await go('matrix')};
  A.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>B.set('meta/pick/'+b.dataset.pk,b.dataset.v));
  A.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>B.set('meta/pick/names/'+b.dataset.pn,b.dataset.v));
  $('#ex1').onclick=()=>{const c=JSON.parse(JSON.stringify(S));if(c.meta)delete c.meta.adminToken;dl('cocreation_'+CODE+'.json',JSON.stringify(c,null,2),'application/json')};
  $('#ex2').onclick=()=>{const L=[['participant','trend','impact','uncertainty']];Object.entries(S.scores||{}).forEach(([p,v])=>{if(!v||!v.done)return;const nm=(S.people&&S.people[p]&&S.people[p].name)||p;TR.forEach(t=>v[t.id]&&L.push([nm,t.id,v[t.id].i,v[t.id].u]))});
-  L.push([]);L.push(['trend','name','n','group_impact','group_uncertainty','IxU','our_impact','our_uncertainty']);agg().forEach(r=>L.push([r.t.id,r.t.name,r.n,f1(r.mi),f1(r.mu),r.iu==null?'':r.iu.toFixed(2),r.t.i,r.t.u]));
+  L.push([]);L.push(['trend','title','n','group_impact','group_uncertainty','IxU','our_impact','our_uncertainty']);agg().forEach(r=>L.push([r.t.id,r.t.t,r.n,f1(r.mi),f1(r.mu),r.iu==null?'':r.iu.toFixed(2),r.t.i,r.t.u]));
   const vr=voteResults();L.push([]);L.push(['scenario','name','mean_total_of_25',...CRIT_SHORT,'role']);QS.forEach(q=>L.push([q,qLabel(q,vr),vr.q[q].score==null?'':vr.q[q].score.toFixed(2),...vr.q[q].per.map(f1),vr.ns===q?'North Star':vr.bh===q?'Black Hole':'Insight']));
   dl('cocreation_'+CODE+'.csv',L.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
