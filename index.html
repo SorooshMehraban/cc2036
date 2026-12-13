@@ -1562,12 +1562,9 @@ async function genStories(onlyQ){if(genRunning)return;const Q=quads(),vr=voteRes
  const order=[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh];
  for(const q of order){if(onlyQ&&q!==onlyQ)continue;const cur=S.meta&&S.meta.stories&&S.meta.stories[q];if(!onlyQ&&cur&&(cur.status==='ok'||(/writing|painting/.test(cur.status)&&Date.now()-(cur.ts||0)<300000)))continue;
   await B.set('meta/stories/'+q,{status:'writing',ts:Date.now()});
-  try{const res=await aiStory(q,Q[q],vr);const seed=Math.floor(Math.random()*1e6);await B.set('meta/stories/'+q,{status:'painting',...res,seed,role:roleOf(q,vr),ts:Date.now()});
-   await sleep(8000);
-   try{const img=await aiImage(res.prompt+'. Main character: '+LOOK[q]+', adult professional',roleOf(q,vr),seed);await B.set('img/'+q,img)}catch(e){}
-   await B.set('meta/stories/'+q,{status:'ok',...res,seed,role:roleOf(q,vr)})}
+  try{const res=await aiStory(q,Q[q],vr);const seed=Math.floor(Math.random()*1e6);await B.set('meta/stories/'+q,{status:'ok',...res,seed,role:roleOf(q,vr)})}
   catch(e){await B.set('meta/stories/'+q,{status:'error',msg:String(e.message||e).slice(0,200)})}
-  await sleep(15000)}
+  await sleep(4000)}
  for(const q of order){if(onlyQ&&q!==onlyQ)continue;const st=storyOf(q);if(!st||st.status!=='ok'||!st.prompt||(S.img&&S.img[q])||sceneTried.has(q+st.seed))continue;sceneTried.add(q+st.seed);
   try{const img=await aiImage(st.prompt+'. Main character: '+LOOK[q]+', adult professional',st.role||roleOf(q,vr),st.seed||1);await B.set('img/'+q,img)}catch(e){}await sleep(15000)}
  genRunning=false}
@@ -1857,7 +1854,7 @@ function soloControls(st){const done=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);let 
   <button class="pri" id="snx" ${soloAgree&&d.x!==d.y?'':'disabled'}>Confirm the axes and continue →</button>`:'';
   act=async()=>{await B.set('meta/axes',{x:S.meta.axesDraft.x,y:S.meta.axesDraft.y});soloAgree=false;await soloGo('matrix')}}
  else if(st==='final'){const n=QS.filter(q=>{const x=storyOf(q);return x&&x.story}).length;h=`<span class="mute small">AI stories ready: ${n} / 4 (they appear in step 7 and 8).</span> <button class="pri" id="snx">Continue to backcasting →</button>`;act=()=>soloGo('back')}
- else if(st==='end'){h=done('comments')?`<span>✅ Done. Your results are sent to the organiser automatically within about 10 minutes. You can close this page.</span>`:`<span class="mute">Leave your comments above and press Send to finish.</span>`}
+ else if(st==='end'){const n=QS.filter(q=>{const x=storyOf(q);return x&&x.status==='ok'}).length;h=(n<4?`<div class="warn">⏳ Please keep this page open: the AI is still writing the stories (${n} / 4 ready).</div>`:'')+(done('comments')?`<span>✅ Done. Your results are sent to the organiser automatically within about 10 minutes.${n<4?'':' You can close this page.'}</span>`:`<span class="mute">Leave your comments above and press Send to finish.</span>`)}
  let el=document.getElementById('solo');if(!el){el=document.createElement('div');el.id='solo';el.className='card admin';$('#app').appendChild(el)}
  const html=`<h3 style="margin-top:0">🧪 Test on your own · step ${STAGES.findIndex(s=>s[0]===st)+1} of 8</h3>${h}`;if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}
  const b=document.getElementById('snx');if(b&&act)b.onclick=async()=>{b.disabled=true;try{await act()}catch(e){b.disabled=false;showErr(e)}};
