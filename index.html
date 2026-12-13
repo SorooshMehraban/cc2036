@@ -1513,25 +1513,34 @@ function parseStory(txt,q,Q,vr){let t=String(txt||'').replace(/```json|```/g,'')
  try{const j=JSON.parse(t.slice(a,b+1));if(j.story)return {title:String(j.title||qLabel(q,vr)).slice(0,120),story:String(j.story).slice(0,3000),prompt:String(j.image_prompt||'').slice(0,400)||(Q.x[0]+' and '+Q.y[0]+' on a trading floor')}}catch(e){}
  return {title:qLabel(q,vr),story:t.slice(0,3000),prompt:Q.x[0]+' and '+Q.y[0]+' on an Amsterdam trading floor'}}
 async function aiStory(q,Q,vr){let last='';
- for(let i=0;i<3;i++){if(i)await sleep(8000*i);
+ for(let i=0;i<6;i++){if(i)await sleep(/40[29]/.test(last)?20000*i:6000*i);
   try{const r=await fetch('https://text.pollinations.ai/openai?referrer=cc2036',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:STORY_SYS},{role:'user',content:storyInput(q,Q,vr)}],response_format:{type:'json_object'}})});
    if(!r.ok){last='HTTP '+r.status;continue}const j=await r.json();const c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c){last='empty answer';continue}return parseStory(c,q,Q,vr)}catch(e){last=e.message||String(e)}}
  throw new Error(last||'AI service did not answer')}
+async function aiImage(prompt,role,seed){let last='';
+ for(let i=0;i<6;i++){if(i)await sleep(/40[29]/.test(last)?20000*i:6000*i);
+  try{const r=await fetch(imgUrl(prompt,role,seed));if(!r.ok){last='HTTP '+r.status;continue}const bl=await r.blob();const bm=await createImageBitmap(bl);
+   const W=960,H=Math.round(bm.height*W/bm.width);const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(bm,0,0,W,H);return c.toDataURL('image/jpeg',.72)}catch(e){last=e.message||String(e)}}
+ throw new Error(last||'image service did not answer')}
 let genRunning=false;
 async function genStories(onlyQ){if(genRunning)return;const Q=quads(),vr=voteResults();if(!Q||!vr.ns||!vr.bh)return;genRunning=true;
  const order=[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh];
- for(const q of order){if(onlyQ&&q!==onlyQ)continue;const cur=S.meta&&S.meta.stories&&S.meta.stories[q];if(!onlyQ&&cur&&(cur.status==='ok'||(cur.status==='writing'&&Date.now()-(cur.ts||0)<150000)))continue;
+ for(const q of order){if(onlyQ&&q!==onlyQ)continue;const cur=S.meta&&S.meta.stories&&S.meta.stories[q];if(!onlyQ&&cur&&(cur.status==='ok'||(/writing|painting/.test(cur.status)&&Date.now()-(cur.ts||0)<300000)))continue;
   await B.set('meta/stories/'+q,{status:'writing',ts:Date.now()});
-  try{const res=await aiStory(q,Q[q],vr);await B.set('meta/stories/'+q,{status:'ok',...res,seed:Math.floor(Math.random()*1e6),role:roleOf(q,vr)})}
+  try{const res=await aiStory(q,Q[q],vr);const seed=Math.floor(Math.random()*1e6);await B.set('meta/stories/'+q,{status:'painting',...res,seed,role:roleOf(q,vr),ts:Date.now()});
+   await sleep(8000);
+   try{const img=await aiImage(res.prompt,roleOf(q,vr),seed);await B.set('img/'+q,img)}catch(e){}
+   await B.set('meta/stories/'+q,{status:'ok',...res,seed,role:roleOf(q,vr)})}
   catch(e){await B.set('meta/stories/'+q,{status:'error',msg:String(e.message||e).slice(0,200)})}
-  await sleep(2500)}
+  await sleep(15000)}
  genRunning=false}
 function storyOf(q){return S.meta&&S.meta.stories&&S.meta.stories[q]}
-function storyVisual(q,Q,role,name,score){const st=storyOf(q);const svg=scene(q,Q,role,name,score);
- if(!st||st.status!=='ok')return `<div style="position:relative">${svg}${st&&st.status==='writing'?'<div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem">✨ AI is writing and painting this future…</div>':''}</div>`;
- return `<div style="position:relative">${svg}<img src="${esc(imgUrl(st.prompt,role,st.seed||1))}" alt="${esc(name)}" class="scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s" onload="this.style.opacity=1" onerror="this.remove()"><div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:5px 12px;font-size:.8rem">${esc(name)}</div></div>`}
+function storyVisual(q,Q,role,name,score){const st=storyOf(q);const img=S.img&&S.img[q];const svg=scene(q,Q,role,name,score);
+ const badge=t=>`<div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem">${t}</div>`;
+ if(img&&/^data:image\/jpeg;base64,/.test(img))return `<div style="position:relative">${svg}<img src="${img}" alt="${esc(name)}" class="scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${badge(esc(name))}</div>`;
+ return `<div style="position:relative">${svg}${st&&st.status==='writing'?badge('✨ AI is writing this story…'):st&&st.status==='painting'?badge('🎨 AI is painting this future…'):''}</div>`}
 function storyBody(q,Q,vr){const st=storyOf(q);const r=vr.q[q];const notes=notesOf(q).map(v=>v.note).filter(Boolean);
- const head=st&&st.status==='ok'?`<h2 style="margin:8px 0">${esc(st.title)}</h2>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="small mute">✨ Story and picture generated by AI (Pollinations) from the group's two axes, notes and votes. Check them critically.</p>`
+ const head=st&&(st.status==='ok'||st.status==='painting')&&st.story?`<h2 style="margin:8px 0">${esc(st.title)}</h2>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="small mute">✨ Story and picture generated by AI (Pollinations) from the group's two axes, notes and votes. Check them critically.</p>`
   :st&&st.status==='error'?`<div class="warn">The AI service did not answer (${esc(st.msg)}). The group's own notes are shown below.</div>`
   :`<p class="mute">✨ The AI is writing this story from the group's input…</p>`;
  return `${head}<details style="margin-top:6px"><summary class="small">What the group wrote and scored (${notes.length} notes)</summary><p class="small"><b>${esc(Q.x[0])}:</b> ${esc(Q.x[1])} <b>${esc(Q.y[0])}:</b> ${esc(Q.y[1])}</p>${notes.map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}${r.score!=null?`<p class="small">Group score <b>${r.score.toFixed(1)} / 25</b>.</p>`:''}</details>`}
@@ -1558,7 +1567,7 @@ function storyText(q,Q,vr){const r=vr.q[q];const notes=notesOf(q).map(v=>v.note)
 function me(){return PID&&S.people&&S.people[PID]}
 function renderPart(st){
  const joined=me();const sub=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);
- const live=['results','final','vote'].includes(st);const stKey=['back','end'].includes(st)?JSON.stringify(S.meta&&S.meta.stories||'').length+'/'+JSON.stringify(S.meta&&S.meta.pick||''):'';
+ const live=['results','final','vote'].includes(st);const stKey=['back','end'].includes(st)?JSON.stringify(S.meta&&S.meta.stories||'').length+'/'+JSON.stringify(S.meta&&S.meta.pick||'')+'/'+Object.keys(S.img||{}).join(''):'';
  const key=[st,!!joined,sub('scores'),sub('quad'),sub('votes'),sub('back'),sub('comments'),JSON.stringify(pend),live?JSON.stringify([S.scores,S.votes,S.quad,S.meta,S.runoff]).length:'',stKey,JSON.stringify(S.meta&&S.meta.axes||'')].join('|');
  if(key===lastKey)return;lastKey=key;
  const A=$('#app');
@@ -1622,7 +1631,7 @@ function backIntro(){const vr=voteResults(),Q=quads();const ns=vr.ns;if(!ns||!Q)
  const st=storyOf(ns);
  return `<div class="okbox" style="font-size:1.05rem">🌟 Our North Star for 2036 is <b>${esc(qLabel(ns,vr))}</b>: ${Q[ns].xe} <b>${esc(Q[ns].x[0])}</b> + ${Q[ns].ye} <b>${esc(Q[ns].y[0])}</b>. All answers below are about this future.</div>
  <div class="grid2"><div>${storyVisual(ns,Q[ns],'ns',qLabel(ns,vr),vr.q[ns].score)}</div><div><span class="badge b-ns">North Star</span><h2 style="margin-top:6px">${esc(qLabel(ns,vr))}</h2><ul><li>${esc(Q[ns].x[1])}</li><li>${esc(Q[ns].y[1])}</li></ul>
- ${st&&st.status==='ok'?`<details><summary>Read the story of this future</summary><h3 style="margin-top:8px">${esc(st.title)}</h3>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p class="small">${esc(p)}</p>`).join('')}</details>`:''}
+ ${st&&st.story?`<details><summary>Read the story of this future</summary><h3 style="margin-top:8px">${esc(st.title)}</h3>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p class="small">${esc(p)}</p>`).join('')}</details>`:''}
  <details><summary>What the group wrote about it</summary>${notesOf(ns).map(v=>v.note).filter(Boolean).map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}</details>
  <p class="small mute">Group score ${f1(vr.q[ns].score)} / 25</p></div></div>`}
 function partBack(hi){draft.b=draft.b||{};
@@ -1705,7 +1714,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
  else if(st==='vote')body=`<div class="card"><h1>Step 5 · Voting</h1>${progress('votes','have voted on names and on the five criteria.')}<h3 style="margin-top:16px">Criteria (1 = very bad, 5 = very good)</h3><ul>${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small mute">Plausibility is not a criterion: every scenario must already be plausible.</p></div>`;
  else if(st==='final'){const vr=voteResults();const nameTies=QS.filter(q=>vr.q[q].winners.length>1&&!vr.q[q].name);
   const sts=QS.map(q=>storyOf(q)).filter(Boolean);
-  body=`<div class="card"><h1>Step 6 · Compare</h1><p class="mute">The group's matrix and scores next to our own analysis.</p>${vr.ns&&vr.bh?`<p class="small">✨ AI stories: ${sts.filter(x=>x.status==='ok').length} / 4 ready${sts.some(x=>x.status==='writing')?' (writing…)':''}. They appear in step 7 (North Star) and step 8.</p>`:''}</div>`+(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
+  body=`<div class="card"><h1>Step 6 · Compare</h1><p class="mute">The group's matrix and scores next to our own analysis.</p>${vr.ns&&vr.bh?`<p class="small">✨ AI stories: ${sts.filter(x=>x.status==='ok').length} / 4 ready${sts.some(x=>/writing|painting/.test(x.status))?' (working… the free AI service is slow, about 1 minute per story)':''}${sts.some(x=>x.status==='error')?' · some failed: retry in step 8 with “Write a new version”':''}. They appear in step 7 (North Star) and step 8.</p>`:''}</div>`+(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
  else if(st==='back'){const bd=doneOf('back');
   body=`<div class="card"><h1>Step 7 · Backcasting</h1>${progress('back','answers so far.')}</div><div class="card">${backIntro()}</div>
   <div class="card"><div class="grid3">${[['y2030','① 2030 — must already be true'],['y2027','② 2027 — must start now'],['sig','③ Signals we see today']].map(([k,l])=>`<div><h3>${l}</h3>${bd.map(([p,v])=>v[k]?`<div class="note">${esc(v[k])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div>`).join('')}</div></div>`}
@@ -1714,8 +1723,8 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   (Q?[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean).concat(QS).filter((q,i,a)=>a.indexOf(q)===i).map(q=>{const role=roleOf(q,vr);const stt=storyOf(q);return `<div class="card"><div class="grid2"><div>${storyVisual(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}<div class="row small" style="margin-top:8px"><button data-regen="${q}" ${stt&&stt.status==='writing'?'disabled':''}>↻ Write a new version</button></div></div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyBody(q,Q[q],vr)}
   <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
- A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=()=>{b.disabled=true;genStories(b.dataset.regen)});
- if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(x.status==='writing'&&Date.now()-(x.ts||0)>150000)}))setTimeout(()=>genStories(),50)}
+ A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{b.disabled=true;await B.set('img/'+b.dataset.regen,null);genStories(b.dataset.regen)});
+ if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)}))setTimeout(()=>genStories(),50)}
  const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
  $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
  A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
@@ -1729,7 +1738,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
  A.querySelectorAll('[data-roclose]').forEach(b=>b.onclick=async()=>{const ro=S.meta.runoff;const rc=runoffCount(ro.kind,ro.opts);const max=Math.max(...ro.opts.map(q=>rc.c[q]));const w=ro.opts.filter(q=>rc.c[q]===max);
   if(w.length===1&&max>0){await B.set('meta/pick/'+ro.kind,w[0]);await B.set('meta/runoff',null)}else alert('Still a tie ('+w.length+' options with '+max+' votes). Decide yourself with one of the buttons next to the tie, or start the tie-break again.')});
  A.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>B.set('meta/pick/names/'+b.dataset.pn,b.dataset.v));
- $('#ex1').onclick=()=>{const c=JSON.parse(JSON.stringify(S));if(c.meta)delete c.meta.adminToken;dl('cocreation_'+CODE+'.json',JSON.stringify(c,null,2),'application/json')};
+ $('#ex1').onclick=()=>{const c=JSON.parse(JSON.stringify(S));if(c.meta)delete c.meta.adminToken;delete c.img;dl('cocreation_'+CODE+'.json',JSON.stringify(c,null,2),'application/json')};
  $('#ex2').onclick=()=>{const L=[['participant','trend','impact','uncertainty']];Object.entries(S.scores||{}).forEach(([p,v])=>{if(!v||!v.done)return;const nm=(S.people&&S.people[p]&&S.people[p].name)||p;TR.forEach(t=>v[t.id]&&L.push([nm,t.id,v[t.id].i,v[t.id].u]))});
   L.push([]);L.push(['trend','title','n','group_impact','group_uncertainty','IxU','our_impact','our_uncertainty']);agg().forEach(r=>L.push([r.t.id,r.t.t,r.n,f1(r.mi),f1(r.mu),r.iu==null?'':r.iu.toFixed(2),r.t.i,r.t.u]));
   const vr=voteResults();L.push([]);L.push(['scenario','name','mean_total_of_25',...CRIT_SHORT,'role']);QS.forEach(q=>L.push([q,qLabel(q,vr),vr.q[q].score==null?'':vr.q[q].score.toFixed(2),...vr.q[q].per.map(f1),vr.ns===q?'North Star':vr.bh===q?'Black Hole':'Insight']));
