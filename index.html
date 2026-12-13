@@ -1900,7 +1900,7 @@ function renderPart(st){
   if(ro){const vr=voteResults();const mine=S.runoff&&S.runoff[ro.kind]&&S.runoff[ro.kind][PID];const lbl=ro.kind==='ns'?'North Star (the future we want)':'Black Hole (the future we fear most)';
    roCard=mine?`<div class="card okbox">✅ Your tie-break vote is in: <b>${esc(qLabel(mine,vr))}</b>. Waiting for the others.</div>`
    :`<div class="card admin"><h2>Tie-break vote</h2><p>These scenarios have the same score. Which one should be our <b>${lbl}</b>?</p>${ro.opts.map(q=>`<label class="opt"><input type="radio" name="ro" value="${q}" ${draft.ro===q?'checked':''}> <b>${esc(qLabel(q,vr))}</b> <span class="small mute">· ${esc(quads()[q].x[0])} + ${esc(quads()[q].y[0])}</span></label>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri" id="rob">Send tie-break vote</button></div></div>`}
-  A.innerHTML=roCard+`<div class="card">${hi}<h2>Results</h2><p class="mute">Follow the discussion on the main screen.</p></div>`+finalBlocks(false);
+  A.innerHTML=roCard+`<div class="card">${hi}<h2>Results</h2><p class="mute">${SOLO()?'Your scenario matrix and scores, next to our own analysis.':'Follow the discussion on the main screen.'}</p></div>`+finalBlocks(false);
   A.querySelectorAll('input[name=ro]').forEach(r=>r.onchange=()=>{draft.ro=r.value;saveDraft()});
   const rob=$('#rob');if(rob)rob.onclick=async()=>{if(!draft.ro){alert('Pick one scenario first.');return}rob.disabled=true;await B.set('runoff/'+ro.kind+'/'+PID,draft.ro)};return}
  if(st==='back'){if(sub('back')||pend.b)return wait('b','Your backcasting answers are in');return partBack(hi)}
