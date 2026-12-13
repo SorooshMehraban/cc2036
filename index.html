@@ -1552,6 +1552,7 @@ function storyOf(q){return S.meta&&S.meta.stories&&S.meta.stories[q]}
 const FILM_VOICES=[/Guy.*Natural/i,/Davis.*Natural/i,/Christopher.*Natural/i,/Roger.*Natural/i,/Andrew.*Natural/i,/Brian.*Natural/i,/Eric.*Natural/i,/Thomas.*Natural/i,/Ryan.*Natural/i,/Google UK English Male/i,/Daniel/i,/Microsoft Mark/i,/Microsoft David/i,/Alex/i,/Fred/i];
 async function filmVoice(){const ss=window.speechSynthesis;if(!ss)return null;let v=ss.getVoices();
  if(!v.length)await new Promise(r=>{const t=setTimeout(r,1500);ss.onvoiceschanged=()=>{clearTimeout(t);r()}});v=ss.getVoices();
+ const saved=ls.get('cc36-voice');const sv=saved&&v.find(x=>x.name===saved);if(sv)return sv;
  for(const re of FILM_VOICES){const f=v.find(x=>re.test(x.name)&&/^en/i.test(x.lang));if(f)return f}
  return v.find(x=>/^en/i.test(x.lang)&&/male|man|guy|david|mark|daniel/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}
 function filmScript(st){let t=(st.narration&&st.narration.split(/\s+/).length>60)?st.narration:'';
@@ -1609,7 +1610,13 @@ async function playFilm(q){const st=storyOf(q);if(!st||!st.story)return;const vr
  for(let i=0;i<lines.length&&!stopped;i++){const s2=segOf(i);if(s2!==seg){prev=seg;prevT=performance.now();seg=s2;segT=prevT}
   sub.style.opacity=0;await wait(150);sub.textContent=lines[i];sub.style.opacity=1;await say(lines[i]);await wait(250)}
  if(stopped)return;sub.style.opacity=0;await wait(1200);phase='end';segT=performance.now();await wait(4500);close()}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-film]');if(b){e.preventDefault();playFilm(b.dataset.film)}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-film]');if(b){e.preventDefault();playFilm(b.dataset.film)}
+ if(e.target.id==='fvtest'){filmVoice().then(v=>{if(!v)return alert('No voice found in this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Amsterdam, twenty thirty-six. Before the market opens, the screens wake up one by one.');u.voice=v;u.lang=v.lang;u.rate=/Natural/i.test(v.name)?.9:.85;u.pitch=.7;speechSynthesis.speak(u)})}});
+document.addEventListener('change',e=>{if(e.target.id==='fvoice')ls.set('cc36-voice',e.target.value)});
+function voicePicker(){const ss=window.speechSynthesis;if(!ss)return '<p class="small mute">This browser has no narrator voices; the film will show subtitles only.</p>';
+ const v=ss.getVoices().filter(x=>/^en/i.test(x.lang));if(!v.length){setTimeout(()=>{const el=document.getElementById('fvoice');if(el&&el.options.length<2)render()},800);}
+ const cur=ls.get('cc36-voice');let best='';for(const re of FILM_VOICES){const f=v.find(x=>re.test(x.name));if(f){best=f.name;break}}const sel=cur&&v.some(x=>x.name===cur)?cur:best;
+ return `<div class="row small" style="margin-top:10px;align-items:center;gap:8px">🎙️ Narrator voice for the films: <select id="fvoice">${v.map(x=>`<option ${x.name===sel?'selected':''} value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select><button id="fvtest">▶ Test voice</button><span class="mute">Pick a deep, calm male voice. The choice is saved on this laptop.</span></div>`}
 
 function storyVisual(q,Q,role,name,score){const st=storyOf(q);const img=S.img&&S.img[q];const svg=scene(q,Q,role,name,score);
  const badge=t=>`<div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem">${t}</div>`;
@@ -1795,7 +1802,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   body=`<div class="card"><h1>Step 7 · Backcasting</h1>${progress('back','answers so far.')}</div><div class="card">${backIntro()}</div>
   <div class="card"><div class="grid3">${[['y2030','① 2030 — must already be true'],['y2027','② 2027 — must start now'],['sig','③ Signals we see today']].map(([k,l])=>`<div><h3>${l}</h3>${bd.map(([p,v])=>v[k]?`<div class="note">${esc(v[k])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div>`).join('')}</div></div>`}
  else if(st==='end'){const Q=quads(),vr=voteResults();const cm=doneOf('comments');
-  body=`<div class="card"><h1>Step 8 · Four stories of 2036</h1>${progress('comments','have commented on the stories.')}<p class="small mute" style="margin-top:8px">The AI writes the stories as soon as the North Star and Black Hole are decided. Then it paints two more pictures per story for the film (a few extra minutes). Play each 1-minute film on the big screen (▶ on the picture; best in the Edge browser for a natural voice), collect comments, then export. If the auto-delete script is set up, a summary is emailed to you and the data is deleted 24 hours after this step.</p></div>`+
+  body=`<div class="card"><h1>Step 8 · Four stories of 2036</h1>${progress('comments','have commented on the stories.')}<p class="small mute" style="margin-top:8px">The AI writes the stories as soon as the North Star and Black Hole are decided. Then it paints two more pictures per story for the film (a few extra minutes). Play each 1-minute film on the big screen (▶ on the picture), collect comments, then export. If the auto-delete script is set up, a summary is emailed to you and the data is deleted 24 hours after this step.</p>${voicePicker()}</div>`+
   (Q?[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean).concat(QS).filter((q,i,a)=>a.indexOf(q)===i).map(q=>{const role=roleOf(q,vr);const stt=storyOf(q);return `<div class="card"><div class="grid2"><div>${storyVisual(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}<div class="row small" style="margin-top:8px"><button data-regen="${q}" ${stt&&stt.status==='writing'?'disabled':''}>↻ Write a new version</button></div></div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyBody(q,Q[q],vr)}
   <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
