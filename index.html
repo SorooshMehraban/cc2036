@@ -1520,9 +1520,9 @@ async function aiStory(q,Q,vr){let last='';
 let genRunning=false;
 async function genStories(onlyQ){if(genRunning)return;const Q=quads(),vr=voteResults();if(!Q||!vr.ns||!vr.bh)return;genRunning=true;
  const order=[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh];
- for(const q of order){if(onlyQ&&q!==onlyQ)continue;const cur=S.meta&&S.meta.stories&&S.meta.stories[q];if(!onlyQ&&cur&&(cur.status==='ok'||cur.status==='writing'))continue;
-  await B.set('meta/stories/'+q,{status:'writing'});
-  try{const res=await aiStory(q,Q,vr);await B.set('meta/stories/'+q,{status:'ok',...res,seed:Math.floor(Math.random()*1e6),role:roleOf(q,vr)})}
+ for(const q of order){if(onlyQ&&q!==onlyQ)continue;const cur=S.meta&&S.meta.stories&&S.meta.stories[q];if(!onlyQ&&cur&&(cur.status==='ok'||(cur.status==='writing'&&Date.now()-(cur.ts||0)<150000)))continue;
+  await B.set('meta/stories/'+q,{status:'writing',ts:Date.now()});
+  try{const res=await aiStory(q,Q[q],vr);await B.set('meta/stories/'+q,{status:'ok',...res,seed:Math.floor(Math.random()*1e6),role:roleOf(q,vr)})}
   catch(e){await B.set('meta/stories/'+q,{status:'error',msg:String(e.message||e).slice(0,200)})}
   await sleep(2500)}
  genRunning=false}
@@ -1715,7 +1715,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
  A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=()=>{b.disabled=true;genStories(b.dataset.regen)});
- if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(x.status!=='ok'&&x.status!=='writing'&&x.status!=='error')}))setTimeout(()=>genStories(),50)}
+ if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(x.status==='writing'&&Date.now()-(x.ts||0)>150000)}))setTimeout(()=>genStories(),50)}
  const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
  $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
  A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
