@@ -1772,8 +1772,8 @@ function filmMusic(role,c,dest){const out=c.createGain();out.gain.value=0;out.co
 const EDGE_VOICES=[/Davis.*Natural/i,/Christopher.*Natural/i,/Guy.*Natural/i,/Andrew.*Natural/i,/Brian.*Natural/i,/Eric.*Natural/i,/Roger.*Natural/i,/Ryan.*Natural/i,/Thomas.*Natural/i];
 function edgeVoice(){const ss=window.speechSynthesis;if(!ss)return null;const v=ss.getVoices();for(const re of EDGE_VOICES){const f=v.find(x=>re.test(x.name)&&/^en/i.test(x.lang));if(f)return f}return null}
 if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
-function narratorLabel(){const ev=edgeVoice();if(ev)return 'Narrator: '+ev.name.replace(/ - .*/,'').replace('Microsoft ','')+' (ready)';if(ttsState==='error')return 'Narrator voice could not load. Films play with subtitles and music.';return null}
-function filmStatusText(){const lab=narratorLabel();const vr=voteResults();const fq=filmQs();const stOf=q=>{const st=storyOf(q);return st&&st.story?(edgeVoice()?'ready':voiceProgress(filmVoiceOf(q))||'starting'):'waiting for the story'};
+function narratorLabel(){const ev=edgeVoice();if(ev)return 'Narrator: '+ev.name.replace(/ - .*/,'').replace('Microsoft ','')+' (ready)';return 'No narrator voice in this browser. Open this page in Microsoft Edge for the narrator voice; here the films play with subtitles and music.'}
+function filmStatusText(){const lab=narratorLabel();const vr=voteResults();const fq=filmQs();const stOf=q=>{const st=storyOf(q);return st&&st.story?'ready':'waiting for the story'};
  return '🎙️ Films (North Star and Black Hole): '+fq.map(q=>qLabel(q,vr)+': '+stOf(q)).join(' · ')+(lab?' · '+lab:'')}
 setInterval(()=>{const el=document.getElementById('filmstat');if(el)el.textContent=filmStatusText()},1000);
 window.__film={get s(){return {ttsState,ttsDl,lines:Object.keys(voiceCache).map(k=>({state:voiceCache[k].state,durs:(voiceCache[k].out||[]).map(o=>+(o.data.length/o.sr).toFixed(1))})),edge:(edgeVoice()||{}).name||null}}};
@@ -1799,10 +1799,6 @@ async function playFilm(q){const st=storyOf(q),Q=quads();if(!st||!st.story||!Q)r
  let mode='none',buffers=null;let sv=edgeVoice();
  if(!sv&&ss&&!ss.getVoices().length){await new Promise(r=>setTimeout(r,800));sv=edgeVoice()}
  if(sv)mode='speech';
- else{const nv=narrate(lines);const skipBtn=ov.querySelector('[data-x=s]');let skip;const skipP=new Promise((_,r)=>{skip=r});skipBtn.onclick=()=>skip(new Error('skipped'));
-  if(nv.state!=='ok'){skipBtn.style.display='';const iv=setInterval(()=>{prepMsg='Preparing the narrator voice: '+voiceProgress(nv)},300);
-   try{const out=await Promise.race([nv.p,skipP]);buffers=out}catch(e){buffers=null}clearInterval(iv);prepMsg='';skipBtn.style.display='none'}else buffers=nv.out;
-  if(buffers&&buffers.length===lines.length&&buffers.every(o=>o.data.length/o.sr>.6)){mode='kokoro';buffers=buffers.map(o=>{const b=c.createBuffer(1,o.data.length,o.sr);b.copyToChannel(o.data instanceof Float32Array?o.data:new Float32Array(o.data),0);return b})}}
  if(stopped)return;
  setSeg('title',null,3.4);await waitT(3.4);if(stopped)return;setSeg('axes',null,4.2);await waitT(4.2);if(stopped)return;
  if(mode!=='none')music.duck(pl.role==='bh'?.11:.08);
@@ -2009,8 +2005,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
  A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{b.disabled=true;const q=b.dataset.regen;await B.set('img/'+q,null);genStories(q)});
- if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50);if(vr.ns&&vr.bh&&!edgeVoice()&&ttsState!=='idle')prepareNarration()}
- if(IS_ADMIN)setTimeout(()=>{if(!edgeVoice())ttsWarm()},2500);
+ if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50)}
  const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
  $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
  A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
