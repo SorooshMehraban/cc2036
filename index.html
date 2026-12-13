@@ -1543,6 +1543,8 @@ async function genStories(onlyQ){if(genRunning)return;const Q=quads(),vr=voteRes
    await B.set('meta/stories/'+q,{status:'ok',...res,seed,role:roleOf(q,vr)})}
   catch(e){await B.set('meta/stories/'+q,{status:'error',msg:String(e.message||e).slice(0,200)})}
   await sleep(15000)}
+ for(const q of order){if(onlyQ&&q!==onlyQ)continue;const st=storyOf(q);if(!st||st.status!=='ok'||!st.prompt||(S.img&&S.img[q])||sceneTried.has(q+st.seed))continue;sceneTried.add(q+st.seed);
+  try{const img=await aiImage(st.prompt+'. Main character: '+LOOK[q]+', adult professional',st.role||roleOf(q,vr),st.seed||1);await B.set('img/'+q,img)}catch(e){}await sleep(15000)}
  for(const q of order){if(onlyQ&&q!==onlyQ)continue;const st=storyOf(q);if(!st||st.status!=='ok'||!st.scenes)continue;
   for(let i=0;i<st.scenes.length;i++){const k=q+'_'+(i+1);if((S.img&&S.img[k])||sceneTried.has(k+st.seed))continue;sceneTried.add(k+st.seed);
    try{const img=await aiImage(st.scenes[i]+'. Main character: '+LOOK[q]+', adult professional',st.role||roleOf(q,vr),(st.seed||1)+i+1);await B.set('img/'+k,img)}catch(e){}
@@ -1809,7 +1811,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
  A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{b.disabled=true;const q=b.dataset.regen;for(const k of [q,q+'_1',q+'_2'])await B.set('img/'+k,null);genStories(q)});
- if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.scenes&&x.scenes.some((_,i)=>!(S.img&&S.img[q+'_'+(i+1)])&&!sceneTried.has(q+'_'+(i+1)+x.seed)))}))setTimeout(()=>genStories(),50)}
+ if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))||(x.status==='ok'&&x.scenes&&x.scenes.some((_,i)=>!(S.img&&S.img[q+'_'+(i+1)])&&!sceneTried.has(q+'_'+(i+1)+x.seed)))}))setTimeout(()=>genStories(),50)}
  const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
  $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
  A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
