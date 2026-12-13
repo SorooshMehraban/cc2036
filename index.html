@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Co-creation 2036 · Dutch capital markets</title>
+<script>
+/* ===== SETUP: paste your Firebase web config between the braces (see README).
+   Leave it as null to run in LOCAL mode (one device, several browser tabs, no internet needed). ===== */
+window.FIREBASE_CONFIG = { apiKey: "AIzaSyC2g8ge-w7g0yiYvFm-3GI_l_S1t8P9Ois", authDomain: "cc2036.firebaseapp.com", databaseURL: "https://cc2036-default-rtdb.europe-west1.firebasedatabase.app", projectId: "cc2036", storageBucket: "cc2036.firebasestorage.app", messagingSenderId: "108963735429", appId: "1:108963735429:web:a776aca32c7f368952c6ec" };
+</script>
+<style>
+:root{--bg:#e9eaec;--card:#fff;--ink:#16181d;--mute:#5f6670;--line:#d5d8dc;--acc:#ff4f00;--acc2:#fff1ea;--d1:#2b6cb0;--d6:#1f9d6b;--ctx:#8a6d1f;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:16px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:#fff}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill.done{color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0 0 6px}
+.mute{color:var(--mute)}.small{font-size:12.5px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:74px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line);border-radius:0;padding:7px 0;width:38px;background:#fff}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--acc);color:#fff;font-weight:700}
+.tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}
+@media(max-width:620px){.tr{grid-template-columns:1fr}#stages{display:none}main{padding:10px}}
+.code{font-weight:700;font-size:12px;padding:2px 7px;border-radius:6px;color:#fff;margin-right:6px}
+.c-D1{background:var(--d1)}.c-D6{background:var(--d6)}.c-ctx{background:var(--ctx)}
+.lab{font-size:12px;color:var(--mute);width:84px;display:inline-block}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -16px -16px;border-radius:0 0 var(--r) var(--r)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.top td{background:var(--acc2)}
+.flag{color:var(--acc);font-weight:700}
+.big{font-size:44px;font-weight:800;line-height:1}
+.chips span{display:inline-block;background:#f2f3f5;border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin:3px;font-size:13px}
+.chips button{border:0;background:none;padding:0 0 0 6px;color:var(--mute)}
+.mx{display:grid;grid-template-columns:28px 1fr 1fr;grid-template-rows:1fr 1fr 28px;gap:10px}
+.mx .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px;color:var(--mute)}
+.yh{font-size:12.5px;color:var(--mute);margin:4px 0 4px 38px}
+.mx .xlab{grid-column:2/4;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.q{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:#fff;min-height:140px}
+.q .tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.q.ns{border:2px solid var(--d6)}.q.bh{border:2px solid #222;background:#f6f6f6}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff}
+.b-ns{background:var(--d6)}.b-bh{background:#222}.b-in{background:var(--d1)}
+ul{margin:6px 0;padding-left:18px}li{margin:2px 0}
+.note{background:#f7f8f9;border-radius:8px;padding:6px 9px;margin:5px 0;font-size:13px}
+.admin{border:2px dashed var(--acc)}
+.qr{display:block;width:220px;height:220px;image-rendering:pixelated}
+.warn{background:#fff7e6;border:1px solid #f3d18a;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13.5px}
+.ok{color:var(--d6);font-weight:600}
+svg text{font-family:inherit}
+.hide{display:none}
+</style>
+<script>/* QR encoder: QRCode for JavaScript, Kazuhiko Arase (MIT), via qrcode-terminal (Apache-2.0) */
+window.QRLib=(function(){var M={'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+},
+'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+}};var C={};function R(n){n=n.replace(/\.js$/,"");if(n==="./index"||n===".")n="./index";if(C[n])return C[n].exports;var m={exports:{}};C[n]=m;M[n](m,m.exports,R);return m.exports}return R("./index")})();</script>
+</head>
+<body>
+<header id="hdr"><b>Co-creation · Dutch capital markets 2036</b><span id="stages" class="row"></span><span id="mode" class="pill"></span></header>
+<main id="app"><div class="card">Loading…</div></main>
+<script type="module">
+const OURS=[{"id": "T1", "name": "AI moves from analysis to execution", "icon": "chip", "cl": "D1", "what": "AI starts to decide how to split an order, when to trade and on which venue.", "ev": "AFM Trend Monitor 2027: AI shifts towards supporting and executing trades; ESMA (2026): ML signals that set order parameters count as algo trading.", "i": 5, "u": 5, "why": "Changes who decides a trade, the core of the trader’s job. Pace is contested: Coalition Greenwich (Jan 2026) saw no AI in execution yet; AFM (Nov 2026) does.", "ref": "AFM, 2026d; ESMA, 2026a; Coalition Greenwich, 2026"}, {"id": "T2", "name": "AI herding", "icon": "herd", "cl": "D1", "what": "Similar models and data make firms trade alike and amplify price swings.", "ev": "Now multi-source: AFM Trend Monitor 2027 (risk map), ECB FSR Nov 2026, Bank of England (2025), Dou et al. (2025) on collusion without communication.", "i": 5, "u": 4, "why": "Upgraded from signal to trend this week. Direction agreed; size in a stress event is unknown.", "ref": "AFM, 2026d; ECB, 2026b; Bank of England, 2025; Dou et al., 2025"}, {"id": "T3", "name": "AI agents and AI-native firms", "icon": "agent", "cl": "D1", "what": "Agents research, code and act with little human input.", "ev": "24% of financial entities can deploy agentic AI now, 57% more by 2030 (CCAF via AFM); almost all agents run on GPT, Claude or Gemini (MIT index via ADC, 2026).", "i": 4, "u": 5, "why": "Strong abroad, weak in NL: 78% of Dutch asset managers have no agent plans. Model concentration adds systemic risk.", "ref": "AFM, 2026a; AFM, 2026d; ADC, 2026"}, {"id": "T4", "name": "Data becomes the moat", "icon": "data", "cl": "ctx", "what": "The edge moves from rentable models to a firm’s own clean data.", "ev": "94% of Dutch asset managers use the same general models; data quality is the top AI challenge (50%). Invest-NL: advantage lies in unique, trusted data.", "i": 4, "u": 3, "why": "Direction clear (data wins); who owns the data pipelines is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "T6", "name": "Towards 24/7 trading", "icon": "clock", "cl": "ctx", "what": "Longer trading hours change shifts and thin night liquidity.", "ev": "London Stock Exchange plans a separate 24/5 market from 2027 (AFM Trend Monitor 2027).", "i": 3, "u": 3, "why": "Work-pattern change for execution roles; adoption by Euronext Amsterdam still open.", "ref": "AFM, 2026d"}, {"id": "T7", "name": "AI cyber threats and single points of failure", "icon": "shield", "cl": "ctx", "what": "Attackers use AI; many firms share the same few IT providers.", "ev": "ECB FSR Nov 2026: cyber risk from frontier AI is “substantial”; only 23% of Dutch asset managers protect against AI-specific attacks.", "i": 5, "u": 3, "why": "Predetermined: present in every scenario. Its size depends on D1 and on vendor concentration.", "ref": "ECB, 2026b; AFM, 2026a"}, {"id": "S1", "name": "Fewer junior analysts", "icon": "junior", "cl": "ctx", "what": "AI does junior research tasks; the first rung of the career ladder shortens.", "ev": "Dutch Innovation Monitor 2026: managers expect a smaller task range and lower employment for juniors; seniors get more complex work.", "i": 4, "u": 3, "why": "The inclusion question of this project: who can still enter the profession in 2036?", "ref": "UvA ACBI & SEO, 2026; DNB, 2026b"}, {"id": "N1", "name": "Green retreat in Dutch finance", "icon": "leaf", "cl": "ctx", "what": "Green products and climate ambition lose ground while climate risk stays underpriced.", "ev": "Pension funds’ energy portfolios still 75% fossil (EGW, 2024); firms aiming for a negligible footprint by 2030 fell to 36% (UvA ACBI, 2026); green-fund tax relief ends.", "i": 3, "u": 4, "why": "The sustainability lens: will savings follow climate goals or drift away from them?", "ref": "Warmerdam et al., 2024; UvA ACBI & SEO, 2026; AFM, 2026d"}, {"id": "S3", "name": "New retail money", "icon": "retail", "cl": "D6", "what": "More savings reach markets through apps, ETFs, heirs and first-time investors.", "ev": "23% of Dutch adults invest themselves (AFM, 2026); retail is in 80.8% of AEX option trades (Optiver, 2026).", "i": 3, "u": 3, "why": "Grows in all scenarios; whether it flows to European or US assets is the D6 question.", "ref": "AFM, 2026c; Optiver, 2026"}, {"id": "S4", "name": "Synthetic information", "icon": "fake", "cl": "ctx", "what": "AI makes false news, fake analyst videos and fraud cheap.", "ev": "OECD AI incidents rose 62% in 2025; two-thirds of 350 Belgian and Dutch firms were hit by AI fraud (ADC, 2026).", "i": 4, "u": 3, "why": "Verification becomes a core analyst skill in every scenario.", "ref": "ADC, 2026; AFM, 2026d"}, {"id": "E1", "name": "Market value concentrates in AI-linked shares", "icon": "bubble", "cl": "D6", "what": "A few AI and tech firms dominate indices and pension portfolios.", "ev": "Top 25 US firms ≈ 50% of US market value; the Magnificent 7 ≈ one-third of the S&P 500 (Ibbotson et al., 2026). CPB and DSTA name “AI fails expectations” as a downside risk.", "i": 5, "u": 4, "why": "Ties Dutch savings to US AI winners; a correction (wildcard W1) would reset D6.", "ref": "Ibbotson et al., 2026; CPB, 2026; DSTA, 2026"}, {"id": "E3", "name": "Energy-driven inflation and rate volatility", "icon": "bolt", "cl": "ctx", "what": "Energy shocks keep inflation and bond yields volatile.", "ev": "CPB (2026): oil $88 in 2026, NL long rate 3.1% → 3.3%; DSTA (2026): average issue yield 3.20% vs 2.88% a year earlier.", "i": 3, "u": 4, "why": "Shapes rates and commodity trading; not specific to AI or to savings allocation.", "ref": "CPB, 2026; DSTA, 2026; DNB, 2026a"}, {"id": "E5", "name": "Capital goes private and abroad", "icon": "out", "cl": "D6", "what": "Growth firms raise late money and exit in the US or private markets.", "ev": "National Investment Institution starts with ≈€6.6bn core capital (Kamerstuk 37 040); the current-account surplus is 7.9% of GDP — savings exported (EC, 2026).", "i": 4, "u": 4, "why": "Core of D6: will Dutch savings fund Dutch and European firms or keep flowing out?", "ref": "Ministers of Finance et al., 2026; European Commission, 2026; Invest-NL et al., 2026"}, {"id": "P1", "name": "Geopolitical fragmentation", "icon": "geo", "cl": "ctx", "what": "Sanctions, tariffs and war shape where money can flow.", "ev": "DNB names it the main risk to financial stability; the Strait of Hormuz closure drove 2026 energy prices (CPB, 2026).", "i": 4, "u": 5, "why": "High score, but it drives D6 rather than standing apart — used as scenario background.", "ref": "DNB, 2026a; CPB, 2026"}, {"id": "P2", "name": "Digital sovereignty", "icon": "cloud", "cl": "ctx", "what": "Markets depend on a few mainly US cloud, data and AI providers.", "ev": "Cabinet AI vision (6 Nov 2026): €120m for EU AI, Pax Silica, an AI safety institute under study; 68% of Dutch asset managers run AI on commercial cloud.", "i": 5, "u": 4, "why": "Touches both axes; it becomes the storyline of Rented Robots.", "ref": "Ministry of Economic Affairs, 2026; AFM, 2026a; AFM & DNB, 2025"}, {"id": "P3", "name": "Savings and Investments Union", "icon": "eu", "cl": "D6", "what": "The EU wants one deeper capital market that keeps savings in Europe.", "ev": "NL second-pillar pension assets exceed 150% of GDP; about half of euro-area fund assets are invested outside the euro area (ECB, 2026a). Member states disagree on central supervision.", "i": 4, "u": 4, "why": "Political direction set, delivery open — a natural pole of D6.", "ref": "ECB, 2026a; Draghi, 2024; Letta, 2024"}, {"id": "R1", "name": "AI governance gap", "icon": "gavel", "cl": "D1", "what": "AI use grows faster than firms’ rules for it.", "ev": "25% of Dutch asset managers have no AI policy, 89% none for agents (AFM, 2026a); AI Act high-risk duties from Aug 2026.", "i": 4, "u": 3, "why": "Drives demand for model-risk and validation roles; how strict supervision becomes is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "R8", "name": "Algo-trading rules stretch to AI", "icon": "code", "cl": "D1", "what": "MiFID algo rules now cover ML signals: testing, controls, accountability.", "ev": "ESMA (Feb 2026) widens what counts as an algorithm; AFM asks for validation reports from Q3 2026.", "i": 4, "u": 2, "why": "Direction is fixed by the rule-makers’ own texts — low uncertainty.", "ref": "ESMA, 2026a; AFM, 2026b"}, {"id": "R4", "name": "Pension reform (Wtp)", "icon": "pig", "cl": "D6", "what": "Dutch pension funds move to the new contract and change hedging and allocation.", "ev": "More than €900bn moves on 1 Jan 2027, incl. ABP (€543bn); pension funds’ Dutch state bond holdings rose from €74bn to €85bn in 2026 (DSTA, 2026).", "i": 5, "u": 2, "why": "Timing is legislated (low uncertainty); where the money then goes is D6.", "ref": "DSTA, 2026; AFM, 2026d"}, {"id": "R7", "name": "The simplification wave", "icon": "cut", "cl": "D1", "what": "The EU and NL ease rules just as AI enters trading.", "ev": "Digital Omnibus would amend the AI Act; Invest-NL expects a lighter “AI Act 2.0”.", "i": 3, "u": 4, "why": "Pulls against R1: if rules loosen while autonomy rises, risk shifts to firms’ own controls.", "ref": "Invest-NL, 2025; AFM, 2026d"}];
+const POLES={"T1": [["AI advises", "Traders still choose order timing and venue; AI only suggests."], ["AI executes", "Models split, time and route most orders; traders set limits and handle exceptions."]], "T2": [["Diverse models", "Firms run different models and data, so price moves stay firm-specific."], ["Herding models", "Shared models trade alike; sudden synchronised moves are common and contrarian judgment is scarce."]], "T3": [["Agents as tools", "AI agents draft research but cannot send orders without a named human."], ["Agents act", "Autonomous agents research and trade; the human role is 'sponsor of record'."]], "T4": [["Shared data", "Common data utilities; the edge comes from judgment, not data ownership."], ["Proprietary data wins", "Firms with their own clean data pull ahead; data roles dominate analyst hiring."]], "T6": [["Exchange hours", "Trading stays within daytime sessions; work patterns stay familiar."], ["Round the clock", "Near-24/7 trading brings shift work and thin night-time liquidity."]], "T7": [["Resilient, many vendors", "Outages stay local; firms can switch providers quickly."], ["Single points of failure", "One cloud or vendor outage can stop trading and settlement market-wide."]], "S1": [["Juniors trained with AI", "Junior analysts still enter and learn by checking AI output."], ["Junior entry disappears", "AI does junior tasks; few new analysts enter, and the expertise pipeline thins."]], "N1": [["Green capital returns", "Savings and research follow climate goals again; ESG skills are valued."], ["Green retreat deepens", "Sustainability fades from portfolios; ESG analyst roles shrink."]], "S3": [["Retail stays small", "Few new retail investors; institutional flow dominates."], ["Retail becomes a major flow", "Apps, ETFs and heirs make retail sentiment a big price factor."]], "S4": [["Verified information", "Trusted sources and verification tools keep analysis credible."], ["Synthetic noise", "Fake reports and videos are cheap; checking authenticity takes much of the analyst's time."]], "E1": [["Broad markets", "Index value is spread across many firms and sectors; diversification works."], ["Few AI giants", "A handful of AI-linked firms dominate indices and Dutch savings."]], "E3": [["Stable energy and rates", "Inflation and yields stay calm; fewer macro shocks to trade."], ["Recurring shocks", "Energy-driven inflation and rate swings recur; rates and commodity desks stay busy."]], "E5": [["Capital stays listed and local", "Dutch and European firms list and raise money at home."], ["Capital goes private and abroad", "Firms raise money privately or in the US; fewer Dutch listings to cover."]], "P1": [["Cooperative world", "Trade and capital flow freely; sanctions are rare."], ["Fragmented blocs", "Sanctions and blocs limit what can be traded and where capital may go."]], "P2": [["European tech stack", "Key cloud, data and AI tools are European and switchable."], ["Dependent on US vendors", "A few non-European vendors run the models, cloud and data."]], "P3": [["Deep EU capital market", "One integrated market keeps European savings in Europe."], ["Fragmented national markets", "Markets stay national; savings look for depth elsewhere."]], "R1": [["Strong AI governance", "Firms validate and explain every model; supervisors check outcomes."], ["Governance gap", "AI use outruns policies; accountability is unclear when models fail."]], "R8": [["AI under algo rules", "ML trading is tested, controlled and explainable under MiFID rules."], ["AI outside the rulebook", "New AI trading forms escape existing algo rules."]], "R4": [["Pension money stays European", "After the transition, pension funds invest more in European assets."], ["Pension money goes global", "After the transition, pension money keeps flowing to US and global assets."]], "R7": [["Rules hold", "AI and market rules stay strict; compliance remains a large job."], ["Rules loosen", "Simplification lowers rules; more risk sits with firms' own controls."]]};
+const TR=OURS.map(t=>({...t,poles:POLES[t.id]}));
+const TBY=Object.fromEntries(TR.map(t=>[t.id,t]));
+const CRIT=['Market integrity and stability','Inclusion: junior roles, retail investors, fair access','Sustainability: climate alignment of capital, AI energy use','European autonomy over data, models and capital',"Value for an asset manager's trading desk"];
+const CRIT_SHORT=['Integrity','Inclusion','Sustainability','EU autonomy','Desk value'];
+const STAGES=[['lobby','Join'],['score','Score'],['results','Axes'],['matrix','Scenarios'],['vote','Vote'],['final','Compare'],['back','Backcast'],['end','Close']];
+const QS=['A','B','C','D'];
+const OUR_MX={x:'D1 · AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'D6 · where Dutch savings are invested',yp:['US / private','Deep European'],
+ q:{A:['Human-in-the-Loop Europe','North Star','Humans own each AI-assisted decision ("decision passport"); pension and retail money deepens EU markets.'],
+    B:['Amsterdam Autopilot','','AI agents execute most flow on deep European venues; juniors disappear; similar models move prices together.'],
+    C:['Slow Lane','','Cautious, human-led desks; savings keep flowing to US and private markets; Amsterdam shrinks to a regional venue.'],
+    D:['Rented Robots','Worst case','US models, cloud and capital run the trade; Dutch desks rent AI and data; European autonomy and oversight erode.']}};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search);
+const CODE=(P.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));r.forEach(x=>s+=a[x%a.length]);return s};
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
+const f1=v=>v==null?'–':v.toFixed(1);
+function pathSet(o,path,val){const k=path.split('/');for(let i=0;i<k.length-1;i++){if(typeof o[k[i]]!=='object'||o[k[i]]===null)o[k[i]]={};o=o[k[i]]}if(val===null)delete o[k[k.length-1]];else o[k[k.length-1]]=val}
+
+/* ---------- storage backends ---------- */
+function Local(code){const key='cc36:'+code;const L=[];
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch(e){return {}}};
+ const emit=()=>{const s=read();L.forEach(f=>f(s))};
+ addEventListener('storage',e=>{if(e.key===key)emit()});
+ return {mode:'local',on(f){L.push(f);f(read())},async set(p,v){const s=read();pathSet(s,p,v);try{localStorage.setItem(key,JSON.stringify(s))}catch(e){alert('Could not save in this browser.')}emit()}};}
+async function Fire(cfg,code){
+ const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+ const D=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
+ const db=D.getDatabase(A.initializeApp(cfg));const root='sessions/'+code;
+ return {mode:'online',on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},async set(p,v){try{await D.set(D.ref(db,root+'/'+p),v)}catch(e){showErr(e)}}};}
+function showErr(e){const m=$('#app');m.insertAdjacentHTML('afterbegin',`<div class="warn">Connection problem: ${esc(e&&e.message||e)}. Check the Firebase config and database rules (README).</div>`)}
+
+/* ---------- state ---------- */
+let B,S={},PID=null,IS_ADMIN=false,lastKey='',adminSel=null,indep=[false,false,false];
+const draft=JSON.parse(ss.get('cc36-draft-'+CODE)||'{}');
+const saveDraft=()=>ss.set('cc36-draft-'+CODE,JSON.stringify(draft));
+
+/* ---------- landing (no session code) ---------- */
+async function landing(){
+ $('#mode').textContent=window.FIREBASE_CONFIG?'online':'local mode';
+ $('#app').innerHTML=`<div class="card"><h1>Co-creation session</h1><p class="mute">Dutch capital markets 2036 · impact and uncertainty of 20 trends, scenario matrix, voting and backcasting.</p>
+ <div class="grid2"><div class="card"><h2>Join a session</h2><p class="small mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
+ <div class="row"><input id="jc" type="text" placeholder="Session code" style="max-width:200px;text-transform:uppercase"><button class="pri" id="jb">Join</button></div></div>
+ <div class="card admin"><h2>Facilitator</h2><p class="small mute">Start a new session. This browser becomes the admin screen.</p><button class="pri" id="nb">Start new session</button></div></div></div>`;
+ $('#jb').onclick=()=>{const c=$('#jc').value.trim().toUpperCase();if(c)location.search='?s='+encodeURIComponent(c)};
+ $('#nb').onclick=async()=>{const code=rid(6),tok=rid(16);ls.set('cc36-admin-'+code,tok);
+  const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);
+  await b.set('meta',{stage:'lobby',created:Date.now(),adminToken:tok});location.search='?s='+code+'&admin=1'};
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+ if(!CODE)return landing();
+ try{B=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,CODE):Local(CODE)}catch(e){$('#app').innerHTML='';showErr(e);return}
+ $('#mode').textContent=B.mode==='online'?'online · '+CODE:'local mode · '+CODE;
+ PID=ss.get('cc36-pid-'+CODE);
+ B.on(st=>{S=st||{};IS_ADMIN=!!(P.get('admin')&&S.meta&&S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);render()});
+}
+
+/* ---------- aggregation ---------- */
+const people=()=>Object.entries(S.people||{});
+const doneOf=k=>Object.entries(S[k]||{}).filter(([p,v])=>v&&v.done);
+function agg(){const subs=doneOf('scores');
+ return TR.map(t=>{const I=[],U=[];subs.forEach(([p,v])=>{const r=v[t.id];if(r&&r.i&&r.u){I.push(r.i);U.push(r.u)}});
+  const mi=mean(I),mu=mean(U);return {t,n:I.length,mi,mu,iu:mi!=null&&mu!=null?mi*mu:null,sd:Math.max(sd(I),sd(U))}})
+ .sort((a,b)=>(b.iu??-1)-(a.iu??-1)||(b.mu??-1)-(a.mu??-1))}
+function tieInfo(rows){if(rows.length<3||rows[1].iu==null||rows[2].iu==null)return null;const r=v=>Math.round(v*100);
+ if(r(rows[1].iu)!==r(rows[2].iu))return null;
+ if(r(rows[1].mu)!==r(rows[2].mu))return {type:'broken',a:rows[1].t.id,b:rows[2].t.id};
+ return {type:'true',ids:rows.filter(x=>x.iu!=null&&r(x.iu)===r(rows[1].iu)).map(x=>x.t.id)}}
+function axes(){const a=S.meta&&S.meta.axes;return a&&TBY[a.x]&&TBY[a.y]?{X:TBY[a.x],Y:TBY[a.y]}:null}
+function quads(){const a=axes();if(!a)return null;const X=a.X.poles,Y=a.Y.poles;
+ const mk=(xi,yi)=>({x:X[xi],y:Y[yi],feat:[X[xi][1],Y[yi][1]]});
+ return {A:mk(0,1),B:mk(1,1),C:mk(0,0),D:mk(1,0)}}
+function nameOptions(q){const seen=new Map();doneOf('quad').forEach(([p,v])=>{const n=(v[q]&&v[q].name||'').trim();if(n&&!seen.has(n.toLowerCase()))seen.set(n.toLowerCase(),n)});return [...seen.values()]}
+function voteResults(){const vs=doneOf('votes');const out={};
+ QS.forEach(q=>{const cnt={};const tot=[];const per=[[],[],[],[],[]];
+  vs.forEach(([p,v])=>{const n=v.names&&v.names[q];if(n)cnt[n]=(cnt[n]||0)+1;const c=v.crit&&v.crit[q];if(c){let s=0,ok=true;for(let i=0;i<5;i++){const x=c['c'+i];if(!x)ok=false;else{s+=x;per[i].push(x)}}if(ok)tot.push(s)}});
+  const max=Math.max(0,...Object.values(cnt));const winners=Object.keys(cnt).filter(k=>cnt[k]===max&&max>0);
+  const pick=S.meta&&S.meta.pick&&S.meta.pick.names&&S.meta.pick.names[q];
+  out[q]={cnt,winners,name:pick&&winners.includes(pick)?pick:(winners.length===1?winners[0]:null),score:mean(tot),per:per.map(mean),n:tot.length}});
+ const sc=QS.filter(q=>out[q].score!=null);const r=v=>Math.round(v*100);
+ const hi=sc.length?Math.max(...sc.map(q=>out[q].score)):null,lo=sc.length?Math.min(...sc.map(q=>out[q].score)):null;
+ const nsC=sc.filter(q=>r(out[q].score)===r(hi)),bhC=sc.filter(q=>r(out[q].score)===r(lo));
+ const pk=(S.meta&&S.meta.pick)||{};
+ return {q:out,nsC,bhC,ns:nsC.length===1?nsC[0]:(nsC.includes(pk.ns)?pk.ns:null),bh:bhC.length===1?bhC[0]:(bhC.includes(pk.bh)?pk.bh:null),n:vs.length}}
+const qLabel=(q,vr)=>vr.q[q].name||('Scenario '+q);
+
+/* ---------- chart ---------- */
+function chart(rows,showOurs,sel){const W=560,H=430,x=v=>60+(v-1)*115,y=v=>380-(v-1)*85;let g='';
+ for(let i=1;i<=5;i++){g+=`<line x1="${x(i)}" y1="40" x2="${x(i)}" y2="380" stroke="#e3e5e8"/><line x1="60" y1="${y(i)}" x2="520" y2="${y(i)}" stroke="#e3e5e8"/><text x="${x(i)}" y="400" text-anchor="middle" font-size="12" fill="#5f6670">${i}</text><text x="48" y="${y(i)+4}" text-anchor="end" font-size="12" fill="#5f6670">${i}</text>`}
+ g+=`<rect x="${x(3.5)}" y="40" width="${x(5)-x(3.5)+10}" height="${y(3.5)-40}" fill="#fff1ea"/><text x="520" y="54" text-anchor="end" font-size="11" fill="#ff4f00">high impact · high uncertainty</text>`;
+ g+=`<text x="290" y="424" text-anchor="middle" font-size="12.5">Impact by 2036 →</text><text x="16" y="210" transform="rotate(-90 16 210)" text-anchor="middle" font-size="12.5">Uncertainty →</text>`;
+ const col={D1:'#2b6cb0',D6:'#1f9d6b',ctx:'#8a6d1f'};const jit=s=>((s.charCodeAt(0)*7+s.charCodeAt(1)*13)%17-8);
+ if(showOurs)TR.forEach(t=>{g+=`<circle cx="${x(t.i)+jit(t.id)}" cy="${y(t.u)+jit(t.id[1]+t.id[0])}" r="8" fill="none" stroke="${col[t.cl]}" stroke-width="1.6" opacity=".7"/>`});
+ rows.forEach(r=>{if(r.mi==null)return;const cx=x(r.mi)+jit(r.t.id)*.6,cy=y(r.mu)+jit(r.t.id[1]+r.t.id[0])*.6,on=sel&&sel.includes(r.t.id);
+  g+=`<circle cx="${cx}" cy="${cy}" r="${on?13:10}" fill="${col[r.t.cl]}" stroke="${on?'#ff4f00':'#fff'}" stroke-width="${on?3:1.5}"/><text x="${cx}" y="${cy+3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${r.t.id}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg>
+ <div class="small mute">Filled = group mean${showOurs?' · hollow = our own scores':''} · colour: <span style="color:#2b6cb0">AI autonomy</span>, <span style="color:#1f9d6b">savings</span>, <span style="color:#8a6d1f">context</span></div>`}
+
+/* ---------- QR ---------- */
+function qrSVG(text){const q=new window.QRLib(-1,0);q.addData(text);q.make();const n=q.getModuleCount(),m=4;let d='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+ return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+
+/* ---------- render ---------- */
+function stageBar(st){$('#stages').innerHTML=STAGES.map(([k,l],i)=>{const cur=STAGES.findIndex(s=>s[0]===st);return `<span class="pill ${k===st?'on':i<cur?'done':''}">${i+1} ${l}</span>`}).join('')}
+function render(){const st=(S.meta&&S.meta.stage)||null;
+ if(!st){$('#app').innerHTML='<div class="card"><h2>Session not found</h2><p class="mute">Check the code, or ask the facilitator for the QR code.</p></div>';return}
+ stageBar(st);
+ if(IS_ADMIN)return renderAdmin(st);
+ renderPart(st)}
+
+/* ===== participant ===== */
+function me(){return PID&&S.people&&S.people[PID]}
+function renderPart(st){
+ const joined=me();
+ const sub=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);
+ const live=['results','final'].includes(st);
+ const key=[st,!!joined,sub('scores'),sub('quad'),sub('votes'),sub('back'),st==='vote'?QS.map(q=>nameOptions(q).length).join('.'):'',live?JSON.stringify([S.scores,S.votes,S.meta]).length:'',JSON.stringify(S.meta&&S.meta.axes||'')].join('|');
+ if(key===lastKey)return;lastKey=key;
+ const A=$('#app');
+ if(!joined){A.innerHTML=`<div class="card"><h1>Welcome</h1><p class="mute">Session ${esc(CODE)}. Your name is only used to compare scores in the session. In the report you appear by role, not by name (Chatham House Rule).</p>
+  <div class="row"><input id="nm" type="text" maxlength="40" placeholder="Your first name" style="max-width:260px"><button class="pri" id="jn">Join</button></div></div>`;
+  $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n)return;PID=PID||rid(10);ss.set('cc36-pid-'+CODE,PID);await B.set('people/'+PID,{name:n.slice(0,40),t:Date.now()})};return}
+ const hi=`<p class="mute small">Signed in as <b>${esc(joined.name)}</b></p>`;
+ const wait=m=>A.innerHTML=`<div class="card">${hi}<h2>${m}</h2><p class="mute">The next step opens on your screen when the facilitator moves on.</p></div>`;
+ if(st==='lobby')return wait("You're in. Waiting for the facilitator…");
+ if(st==='score'){if(sub('scores'))return partScoreDone(hi);return partScore(hi)}
+ if(st==='results'){const rows=agg();A.innerHTML=`<div class="card">${hi}<h2>Group results</h2><p class="mute">The facilitator now proposes the two axes and the group checks that they are independent.</p>${chart(rows,false,S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).map(r=>r.t.id))}</div>`;return}
+ if(st==='matrix'){if(sub('quad'))return wait('Thanks — your scenario notes are in.');return partMatrix(hi)}
+ if(st==='vote'){if(sub('votes'))return wait('Thanks — your vote is in.');return partVote(hi)}
+ if(st==='final'){A.innerHTML=`<div class="card">${hi}<h2>Results</h2><p class="mute">Follow the discussion on the main screen.</p></div>`+finalBlocks(false);return}
+ if(st==='back'){if(sub('back'))return wait('Thanks — your backcasting answers are in.');return partBack(hi)}
+ if(st==='end')A.innerHTML=`<div class="card">${hi}<h1>Thank you!</h1><p>You will receive the session summary and, after 17 January 2027, the final report.</p></div>`}
+
+function partScore(hi){draft.sc=draft.sc||{};const A=$('#app');
+ A.innerHTML=`<div class="card">${hi}<h2>Score 20 trends</h2><p class="small mute">Your own view. Impact = how much it changes traders' and analysts' work, market integrity or Dutch savers by 2036. Uncertainty = how open the outcome is.</p>
+ <table class="small"><tr><th>Score</th><th>Impact</th><th>Uncertainty</th></tr><tr><td>1</td><td>Marginal; affects a niche</td><td>Direction and size are clear</td></tr><tr><td>3</td><td>Changes how a large part of the market works</td><td>Direction clear, size open</td></tr><tr><td>5</td><td>Changes who decides, who earns and who carries risk</td><td>Experts disagree on the direction itself</td></tr></table></div>
+ <div class="card" id="list">${TR.map(t=>`<div class="tr"><div><span class="code c-${t.cl}">${t.id}</span><b>${esc(t.name)}</b><div class="small mute">${esc(t.what)}</div></div>
+ <div>${['i','u'].map(d=>`<div style="margin:3px 0"><span class="lab">${d==='i'?'Impact':'Uncertainty'}</span><span class="seg" data-t="${t.id}" data-d="${d}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.sc[t.id]&&draft.sc[t.id][d]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div></div>`).join('')}
+ <div class="sticky"><span id="cnt" class="small"></span><button class="pri" id="sb">Send scores</button></div></div>`;
+ const upd=()=>{const n=TR.filter(t=>draft.sc[t.id]&&draft.sc[t.id].i&&draft.sc[t.id].u).length;$('#cnt').textContent=n+' of 20 trends complete';$('#sb').disabled=n<20};
+ A.querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=sg.dataset.t,d=sg.dataset.d;draft.sc[t]=draft.sc[t]||{};draft.sc[t][d]=+b.dataset.v;saveDraft();sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+ upd();$('#sb').onclick=async()=>{const v={done:true,t:Date.now()};TR.forEach(t=>v[t.id]={i:draft.sc[t.id].i,u:draft.sc[t.id].u});await B.set('scores/'+PID,v)}}
+function partScoreDone(hi){$('#app').innerHTML=`<div class="card">${hi}<h2>Scores sent ✓</h2><p class="mute">Results stay hidden until everyone has scored and the facilitator reveals them.</p><button id="ed">Change my scores</button></div>`;
+ $('#ed').onclick=()=>B.set('scores/'+PID+'/done',null)}
+
+function mxShell(X,Y,cells){return mxGrid(X.id+' · '+X.name,[X.poles[0][0],X.poles[1][0]],Y.id+' · '+Y.name,[Y.poles[0][0],Y.poles[1][0]],cells)}
+function mxGrid(xn,xp,yn,yp,cells){return `<div class="yh">↑ top row: ${esc(yp[1])}</div><div class="mx"><div class="ylab"><b>${esc(yn)}</b></div>${cells}<div></div><div class="xlab"><span>← ${esc(xp[0])}</span><b>${esc(xn)}</b><span>${esc(xp[1])} →</span></div></div><div class="yh">↓ bottom row: ${esc(yp[0])}</div>`}
+function partMatrix(hi){const a=axes(),Q=quads();draft.q=draft.q||{};if(!a){$('#app').innerHTML=`<div class="card">${hi}<h2>Waiting for the axes…</h2></div>`;return}
+ const cell=q=>{const d=draft.q[q]||{};return `<div class="q"><div class="tag">Scenario ${q} · ${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+ <textarea data-q="${q}" data-f="note" placeholder="What does this future mean for traders and analysts? Good sides, bad sides">${esc(d.note||'')}</textarea>
+ <input type="text" data-q="${q}" data-f="name" maxlength="40" placeholder="Your name for this scenario" value="${esc(d.name||'')}" style="margin-top:6px"></div>`};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Build the four scenarios</h2><p class="small mute">Each box combines one end of each axis. Two features are suggested; add what you think happens and propose a name. Fill at least a name for every box.</p>${mxShell(a.X,a.Y,['A','B','C','D'].map(cell).join(''))}
+ <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pri" id="sq">Send scenario notes</button></div></div>`;
+ $('#app').querySelectorAll('[data-q]').forEach(el=>el.oninput=()=>{const q=el.dataset.q;draft.q[q]=draft.q[q]||{};draft.q[q][el.dataset.f]=el.value;saveDraft()});
+ $('#sq').onclick=async()=>{const miss=QS.filter(q=>!(draft.q[q]&&(draft.q[q].name||'').trim()));if(miss.length){alert('Please propose a name for scenario '+miss.join(', '));return}
+  const v={done:true};QS.forEach(q=>v[q]={note:(draft.q[q].note||'').slice(0,800),name:draft.q[q].name.trim().slice(0,40)});await B.set('quad/'+PID,v)}}
+function partVote(hi){const a=axes(),Q=quads();draft.v=draft.v||{names:{},crit:{}};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Vote</h2><p class="small mute">For each scenario: pick the best name, then score how good this future would be on each criterion (1 = very bad, 5 = very good). The highest total becomes the North Star, the lowest the Black Hole.</p></div>`+
+ QS.map(q=>{const opts=nameOptions(q);return `<div class="card"><div class="tag mute small">Scenario ${q} · ${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div>
+ <h3>Best name</h3>${opts.length?opts.map(o=>`<label class="row" style="margin:4px 0"><input type="radio" name="n${q}" value="${esc(o)}" ${draft.v.names[q]===o?'checked':''}> ${esc(o)}</label>`).join(''):'<p class="small mute">No names proposed.</p>'}
+ <h3 style="margin-top:10px">How good is this future?</h3>${CRIT.map((c,i)=>`<div style="margin:5px 0"><div class="small">${esc(c)}</div><span class="seg" data-q="${q}" data-c="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.v.crit[q]&&draft.v.crit[q]['c'+i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div>`}).join('')+
+ `<div class="card row" style="justify-content:space-between"><span id="vc" class="small"></span><button class="pri" id="vb">Send vote</button></div>`;
+ const upd=()=>{const n=QS.reduce((s,q)=>s+CRIT.filter((c,i)=>draft.v.crit[q]&&draft.v.crit[q]['c'+i]).length,0);const nn=QS.filter(q=>draft.v.names[q]||!nameOptions(q).length).length;$('#vc').textContent=`${n} of 20 criteria scores · ${nn} of 4 names`;$('#vb').disabled=n<20||nn<4};
+ $('#app').querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{draft.v.names[r.name.slice(1)]=r.value;saveDraft();upd()});
+ $('#app').querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=sg.dataset.q;draft.v.crit[q]=draft.v.crit[q]||{};draft.v.crit[q]['c'+sg.dataset.c]=+b.dataset.v;saveDraft();sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+ upd();$('#vb').onclick=async()=>{await B.set('votes/'+PID,{done:true,names:Object.fromEntries(QS.filter(q=>draft.v.names[q]).map(q=>[q,draft.v.names[q]])),crit:draft.v.crit})}}
+function partBack(hi){const vr=voteResults();const ns=vr.ns;draft.b=draft.b||{};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Backcasting from the North Star</h2><p class="mute">${ns?`<b>${esc(qLabel(ns,vr))}</b> in 2036. Work back: what must be true earlier?`:'The North Star is still being confirmed.'}</p>
+ ${[['y2030','By 2030, what must be true?'],['y2027','By 2027, what must be true?'],['sig','Which signal can we already see today?']].map(([k,l])=>`<h3 style="margin-top:10px">${l}</h3><textarea data-k="${k}">${esc(draft.b[k]||'')}</textarea>`).join('')}
+ <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri" id="bb">Send</button></div></div>`;
+ $('#app').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{draft.b[t.dataset.k]=t.value;saveDraft()});
+ $('#bb').onclick=async()=>{if(!['y2030','y2027','sig'].some(k=>(draft.b[k]||'').trim())){alert('Please write at least one answer.');return}
+  await B.set('back/'+PID,{done:true,y2030:(draft.b.y2030||'').slice(0,600),y2027:(draft.b.y2027||'').slice(0,600),sig:(draft.b.sig||'').slice(0,600)})}}
+
+/* ===== shared final blocks ===== */
+function finalBlocks(admin){const a=axes(),Q=quads(),vr=voteResults(),rows=agg();if(!a)return '';
+ const cell=q=>{const cls=vr.ns===q?'ns':vr.bh===q?'bh':'';const badge=vr.ns===q?'<span class="badge b-ns">North Star</span>':vr.bh===q?'<span class="badge b-bh">Black Hole</span>':'<span class="badge b-in">Insight scenario</span>';
+  const r=vr.q[q];return `<div class="q ${cls}">${badge} <b>${esc(qLabel(q,vr))}</b><div class="tag">${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div>
+  <div class="small">Score ${r.score==null?'–':r.score.toFixed(1)} / 25 · ${r.per.map((v,i)=>CRIT_SHORT[i]+' '+f1(v)).join(' · ')}</div></div>`};
+ let tieNote='';if(vr.nsC.length>1&&!vr.ns)tieNote+=`<div class="warn">North Star tie: ${vr.nsC.map(q=>esc(qLabel(q,vr))).join(' / ')}. ${admin?'Ask the group, then pick:':'The facilitator will ask the group.'} ${admin?vr.nsC.map(q=>`<button data-pk="ns" data-v="${q}">${esc(qLabel(q,vr))}</button>`).join(' '):''}</div>`;
+ if(vr.bhC.length>1&&!vr.bh)tieNote+=`<div class="warn">Black Hole tie: ${vr.bhC.map(q=>esc(qLabel(q,vr))).join(' / ')}. ${admin?vr.bhC.map(q=>`<button data-pk="bh" data-v="${q}">${esc(qLabel(q,vr))}</button>`).join(' '):''}</div>`;
+ const ourRows=rows.map(r=>{const d=r.mi==null?null:Math.max(Math.abs(r.mi-r.t.i),Math.abs(r.mu-r.t.u));return `<tr><td><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.name)}</td><td class="n">${f1(r.mi)}</td><td class="n">${f1(r.mu)}</td><td class="n">${r.t.i}</td><td class="n">${r.t.u}</td><td class="n ${d!=null&&d>=1.5?'flag':''}">${d==null?'–':d.toFixed(1)}</td><td class="small">${esc(r.t.why)}<div class="mute">${esc(r.t.ref)}</div></td></tr>`}).join('');
+ const our=q=>`<div class="q ${q==='A'?'ns':q==='D'?'bh':''}">${OUR_MX.q[q][1]?`<span class="badge ${q==='A'?'b-ns':'b-bh'}">${esc(OUR_MX.q[q][1])}</span> `:''}<b>${esc(OUR_MX.q[q][0])}</b><div class="small">${esc(OUR_MX.q[q][2])}</div></div>`;
+ return `<div class="card"><h2>Group matrix</h2>${tieNote}${mxShell(a.X,a.Y,QS.map(cell).join(''))}<p class="small mute">${vr.n} vote(s). North Star = highest mean score on the five criteria, Black Hole = lowest.</p></div>
+ <div class="card"><h2>Group scores vs our own scores</h2><div class="grid2"><div>${chart(rows,true,[a.X.id,a.Y.id])}</div>
+ <div class="small"><h3>Our own axes and why</h3><ul><li><b>D1 AI autonomy in trading decisions</b> = T1, T2, T3, R1, R7, R8 (highest combined scores, T1 = 5×5).</li><li><b>D6 Where Dutch savings are invested</b> = E1, E5, P3, R4, S3: high impact; the uncertainty is in where the money goes, not in the pension transition itself.</li><li>Independence: AI autonomy can rise in a deep European market or a US-anchored one, so D1 and D6 combine freely.</li><li>P1 geopolitics scores high but drives D6 → background. P2 touches both axes → storyline of Rented Robots.</li></ul>
+ <p class="mute">Group axes: <b>${esc(a.X.id)} × ${esc(a.Y.id)}</b>. Our axes: <b>D1 × D6</b>.</p></div></div>
+ <div style="overflow:auto"><table><tr><th>Trend</th><th>Group I</th><th>Group U</th><th>Our I</th><th>Our U</th><th>Max gap</th><th>Our reasoning and sources</th></tr>${ourRows}</table></div><p class="small mute">Gap ≥ 1.5 in orange: discuss why the group and our analysis differ.</p></div>
+ <div class="card"><h2>Our own matrix (D1 × D6)</h2>${mxGrid(OUR_MX.x,OUR_MX.xp,OUR_MX.y,OUR_MX.yp,QS.map(our).join(''))}<p class="small mute">Placement of Slow Lane and Rented Robots is our working assumption.</p></div>`}
+
+/* ===== admin ===== */
+function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.findIndex(s=>s[0]===st);
+ const cnt=k=>doneOf(k).length;
+ const nav=`<div class="card admin"><div class="row" style="justify-content:space-between"><div><b>Facilitator</b> · ${esc(STAGES[idx][1])} · <span class="mute">${ppl.length} joined</span></div>
+ <div class="row"><button id="pv" ${idx===0?'disabled':''}>← Back</button>${STAGES.map(([k,l],i)=>`<button data-st="${k}" class="${k===st?'pri':''}" style="padding:5px 9px;font-size:12.5px">${i+1}</button>`).join('')}<button id="nx" class="pri" ${idx===STAGES.length-1||(st==='results'&&!axes())?'disabled':''}>Next →</button></div></div>
+ <div class="row small" style="margin-top:8px"><button id="ex1">Export JSON</button><button id="ex2">Export CSV</button><a href="?s=${esc(CODE)}" target="_blank">Open participant view in a new tab</a>${B.mode==='local'?'<span class="mute">(local mode: each new tab = one participant)</span>':''}</div></div>`;
+ let body='';
+ if(st==='lobby'){const url=location.origin+location.pathname+'?s='+CODE;
+  body=`<div class="card"><div class="grid2"><div><h1>Join the session</h1><p>Scan the QR code or go to<br><b style="word-break:break-all">${esc(url)}</b></p><p>Session code: <b style="font-size:22px;letter-spacing:.1em">${esc(CODE)}</b></p>${location.protocol==='file:'?'<div class="warn">This page is opened as a local file: phones cannot reach it. Use the hosted (GitHub Pages) address for the QR code.</div>':''}${qrSVG(url)}</div>
+  <div><div class="big">${ppl.length}</div><div class="mute">participants joined</div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${esc(v.name)}<button data-rm="${p}" title="Remove">×</button></span>`).join('')||'<span class="mute">Nobody yet</span>'}</div></div></div></div>`}
+ else if(st==='score'){const subs=doneOf('scores').map(([p])=>p);
+  body=`<div class="card"><h1>Scoring the 20 trends</h1><div class="big">${subs.length} / ${ppl.length}</div><div class="mute">have sent their scores. Results stay hidden until you press Next.</div>
+  <div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${subs.includes(p)?'✓ ':'… '}${esc(v.name)}</span>`).join('')}</div></div>`}
+ else if(st==='results'){const rows=agg();const tie=tieInfo(rows);
+  if(!adminSel||!adminSel.length)adminSel=S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).filter(r=>r.iu!=null).map(r=>r.t.id);
+  const n=cnt('scores');
+  body=`<div class="card"><h1>Results: impact × uncertainty</h1><p class="mute">${n} participant(s) scored. Ranked by mean impact × mean uncertainty; equal products are ranked by higher uncertainty (Cairns &amp; Wright, 2017). ! = scores spread widely (SD ≥ 1.2): discuss first.</p>
+  ${tie&&tie.type==='true'?`<div class="warn"><b>Tie for the second axis:</b> ${tie.ids.join(', ')} have the same score. Ask the group, then tick the one that goes forward.</div>`:''}
+  ${tie&&tie.type==='broken'?`<div class="warn">${tie.a} and ${tie.b} have the same impact × uncertainty; ${tie.a} is ranked higher because its uncertainty is higher.</div>`:''}
+  <div class="grid2"><div>${chart(rows,false,adminSel)}</div><div style="overflow:auto;max-height:470px"><table><tr><th></th><th>Trend</th><th>n</th><th>I</th><th>U</th><th>I×U</th><th></th></tr>
+  ${rows.map((r,i)=>`<tr class="${adminSel.includes(r.t.id)?'top':''}"><td><input type="checkbox" data-ax="${r.t.id}" ${adminSel.includes(r.t.id)?'checked':''}></td><td><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.name)}</td><td class="n">${r.n}</td><td class="n">${f1(r.mi)}</td><td class="n">${f1(r.mu)}</td><td class="n">${r.iu==null?'–':r.iu.toFixed(1)}</td><td class="flag">${r.sd>=1.2?'!':''}</td></tr>`).join('')}</table></div></div></div>
+  <div class="card"><h2>Confirm the two axes</h2><p>Horizontal: <b>${esc(adminSel[0]||'–')}</b> · Vertical: <b>${esc(adminSel[1]||'–')}</b> <button id="sw" ${adminSel.length<2?'disabled':''}>Swap</button></p>
+  ${adminSel.length===2?`<p class="small">${esc(TBY[adminSel[0]].poles[0][0])} ↔ ${esc(TBY[adminSel[0]].poles[1][0])} &nbsp;|&nbsp; ${esc(TBY[adminSel[1]].poles[0][0])} ↔ ${esc(TBY[adminSel[1]].poles[1][0])}</p>`:''}
+  <h3>Independence test — ask the group</h3>${['Can each end of axis 1 occur together with each end of axis 2?','Are the end points plausible and genuinely opposite?','Would the four futures lead an asset manager to different choices?'].map((q,i)=>`<label class="row" style="margin:4px 0"><input type="checkbox" data-in="${i}" ${indep[i]?'checked':''}> ${q}</label>`).join('')}
+  <div class="row" style="margin-top:10px"><button class="pri" id="cf" ${adminSel.length===2&&indep.every(Boolean)?'':'disabled'}>Confirm axes and build scenarios</button>${S.meta.axes?`<span class="ok">Confirmed: ${esc(S.meta.axes.x)} × ${esc(S.meta.axes.y)}</span>`:''}</div></div>`}
+ else if(st==='matrix'){const a=axes(),Q=quads();const qd=doneOf('quad');
+  body=a?`<div class="card"><h1>Four scenarios</h1><p class="mute">${qd.length} / ${ppl.length} participants have sent notes. Entries appear without names.</p>
+  ${mxShell(a.X,a.Y,QS.map(q=>`<div class="q"><div class="tag">Scenario ${q} · ${esc(Q[q].x[0])} + ${esc(Q[q].y[0])}</div><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  ${qd.map(([p,v])=>v[q]?`<div class="note">${v[q].note?esc(v[q].note):'<span class="mute">(no note)</span>'}<div><b>Name: ${esc(v[q].name)}</b></div></div>`:'').join('')}</div>`).join(''))}</div>`:'<div class="card"><h2>Confirm the axes first (step 3).</h2></div>'}
+ else if(st==='vote'){const vd=doneOf('votes').map(([p])=>p);
+  body=`<div class="card"><h1>Voting</h1><div class="big">${vd.length} / ${ppl.length}</div><div class="mute">have voted on names and on the five criteria.</div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${vd.includes(p)?'✓ ':'… '}${esc(v.name)}</span>`).join('')}</div>
+  <h3 style="margin-top:12px">Criteria</h3><ul class="small">${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="small mute">Plausibility is not a criterion: every scenario must already be plausible.</p></div>`}
+ else if(st==='final'){const vr=voteResults();
+  const nameTies=QS.filter(q=>vr.q[q].winners.length>1&&!vr.q[q].name);
+  body=(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
+ else if(st==='back'){const bd=doneOf('back');const vr=voteResults();
+  body=`<div class="card"><h1>Backcasting: ${vr.ns?esc(qLabel(vr.ns,vr)):'North Star'}</h1><p class="mute">${bd.length} / ${ppl.length} answers. From 2036 back to 2030 and 2027, plus signals visible today.</p>
+  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">${[['y2030','2030 — must be true'],['y2027','2027 — must be true'],['sig','Signals today']].map(([k,l])=>`<div><h3>${l}</h3>${bd.map(([p,v])=>v[k]?`<div class="note">${esc(v[k])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div>`).join('')}</div></div>`}
+ else if(st==='end'){body=`<div class="card"><h1>Close</h1><p>Recap the decisions, then export the results (JSON for the record, CSV for the score table). If the auto-delete script is set up (README step 6), a summary is emailed to you and the data is deleted 24 hours after Close.</p></div>`+finalBlocks(true)}
+ A.innerHTML=nav+body;
+ /* handlers */
+ const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
+ $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
+ A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
+ A.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(confirm('Remove this participant?'))B.set('people/'+b.dataset.rm,null)});
+ A.querySelectorAll('[data-ax]').forEach(c=>c.onchange=()=>{const id=c.dataset.ax;if(c.checked){if(adminSel.length>=2)adminSel.shift();adminSel.push(id)}else adminSel=adminSel.filter(x=>x!==id);render()});
+ A.querySelectorAll('[data-in]').forEach(c=>c.onchange=()=>{indep[+c.dataset.in]=c.checked;render()});
+ const sw=$('#sw');if(sw)sw.onclick=()=>{adminSel=[adminSel[1],adminSel[0]];render()};
+ const cf=$('#cf');if(cf)cf.onclick=async()=>{await B.set('meta/axes',{x:adminSel[0],y:adminSel[1]});await go('matrix')};
+ A.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>B.set('meta/pick/'+b.dataset.pk,b.dataset.v));
+ A.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>B.set('meta/pick/names/'+b.dataset.pn,b.dataset.v));
+ $('#ex1').onclick=()=>{const c=JSON.parse(JSON.stringify(S));if(c.meta)delete c.meta.adminToken;dl('cocreation_'+CODE+'.json',JSON.stringify(c,null,2),'application/json')};
+ $('#ex2').onclick=()=>{const L=[['participant','trend','impact','uncertainty']];Object.entries(S.scores||{}).forEach(([p,v])=>{if(!v||!v.done)return;const nm=(S.people&&S.people[p]&&S.people[p].name)||p;TR.forEach(t=>v[t.id]&&L.push([nm,t.id,v[t.id].i,v[t.id].u]))});
+  L.push([]);L.push(['trend','name','n','group_impact','group_uncertainty','IxU','our_impact','our_uncertainty']);agg().forEach(r=>L.push([r.t.id,r.t.name,r.n,f1(r.mi),f1(r.mu),r.iu==null?'':r.iu.toFixed(2),r.t.i,r.t.u]));
+  const vr=voteResults();L.push([]);L.push(['scenario','name','mean_total_of_25',...CRIT_SHORT,'role']);QS.forEach(q=>L.push([q,qLabel(q,vr),vr.q[q].score==null?'':vr.q[q].score.toFixed(2),...vr.q[q].per.map(f1),vr.ns===q?'North Star':vr.bh===q?'Black Hole':'Insight']));
+  dl('cocreation_'+CODE+'.csv',L.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+boot();
+</script>
+</body>
+</html>
