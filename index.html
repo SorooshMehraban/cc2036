@@ -29,7 +29,7 @@ button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:1
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.pulse{animation:pulse 1.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,79,0,.55)}70%{box-shadow:0 0 0 14px rgba(255,79,0,0)}100%{box-shadow:0 0 0 0 rgba(255,79,0,0)}}
-input[type=text],textarea{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+input[type=text],input[type=password],textarea{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
 textarea{min-height:84px;resize:vertical}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -1404,7 +1404,7 @@ function Local(code){const key='cc36:'+code;const L=[];
  const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch(e){return {}}};
  const emit=()=>{const s=read();L.forEach(f=>f(s))};
  addEventListener('storage',e=>{if(e.key===key)emit()});
- return {mode:'local',on(f){L.push(f);f(read())},onConn(f){f(true)},async set(p,v){const s=read();pathSet(s,p,v);try{localStorage.setItem(key,JSON.stringify(s))}catch(e){alert('Could not save in this browser.')}emit()}};}
+ return {mode:'local',async claim(p){if(p!=='12345')throw new Error('wrong-password')},async trialLeft(){return 5},on(f){L.push(f);f(read())},onConn(f){f(true)},async set(p,v){const s=read();pathSet(s,p,v);try{localStorage.setItem(key,JSON.stringify(s))}catch(e){alert('Could not save in this browser.')}emit()}};}
 async function Fire(cfg,code){
  const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
  const D=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
@@ -1414,7 +1414,9 @@ async function Fire(cfg,code){
  const root='sessions/'+code;
  return {mode:'online',user:()=>auth.currentUser,async google(){await U.signInWithPopup(auth,new U.GoogleAuthProvider());return auth.currentUser},
   on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},onConn(f){D.onValue(D.ref(db,'.info/connected'),s=>f(!!s.val()))},
-  async set(p,v){await D.set(D.ref(db,root+'/'+p),v)}};}
+  async set(p,v){await D.set(D.ref(db,root+'/'+p),v)},
+  async trialLeft(){const s=await D.get(D.ref(db,'trial/left'));return s.val()},
+  async claim(pass){const left=(await D.get(D.ref(db,'trial/left'))).val();if(!(left>0))throw new Error('no-places');try{await D.update(D.ref(db),{['trialClaims/'+auth.currentUser.uid]:{pass,t:Date.now()},'trial/left':left-1})}catch(e){throw new Error('wrong-password')}}};}
 const OWNER_EMAIL='mehrbansoroosh@gmail.com';const isOwnerUser=u=>!!(u&&!u.isAnonymous&&u.emailVerified&&u.email===OWNER_EMAIL);
 function adminCheck(){if(!P.get('admin')||!S.meta)return false;if(B.mode==='local')return !!(S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);return isOwnerUser(B.user())}
 function showErr(e){$('#app').insertAdjacentHTML('afterbegin',`<div class="warn">Connection problem: ${esc(e&&e.message||e)}.</div>`)}
@@ -1432,9 +1434,16 @@ function setConn(c){CONN=c;const el=$('#conn');el.classList.remove('hide');el.cl
 async function landing(){
  $('#mode').textContent=window.FIREBASE_CONFIG?'online':'local mode';
  $('#app').innerHTML=`<div class="card hero"><h1>Dutch capital markets 2036</h1><p class="mute">Co-creation session · 20 trends · impact and uncertainty · scenario matrix · stories · backcasting</p></div>
- <div class="grid2"><div class="card"><h2>Join a session</h2><p class="mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
+ <div class="grid3"><div class="card"><h2>Join a session</h2><p class="mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
  <div class="row"><input id="jc" type="text" placeholder="Session code" style="max-width:220px;text-transform:uppercase"><button class="pri" id="jb">Join</button></div></div>
+ <div class="card"><h2>Test it on your own</h2><p class="mute">Go through all 8 steps alone, without a facilitator. Your answers are sent to the organiser.</p>
+ <div class="row"><input id="tn" type="text" maxlength="40" placeholder="Your name and role" style="max-width:220px"><input id="tp" type="password" placeholder="Password" style="max-width:140px"><button class="pri" id="tb">Start test</button></div><div id="tm" class="small mute" style="margin-top:8px"></div></div>
  <div class="card admin"><h2>Facilitator</h2><p class="mute">Start a new session (facilitator Google account only).</p><button class="pri" id="nb">Start new session</button><div id="nbm" class="small mute" style="margin-top:8px"></div></div></div>`;
+ $('#tb').onclick=async()=>{const n=$('#tn').value.trim(),pw=$('#tp').value.trim();if(!n||!pw){$('#tm').textContent='Type your name and the password.';return}
+  const btn=$('#tb');btn.disabled=true;$('#tm').textContent='Starting your test session…';const code=rid(6);
+  try{const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);await b.claim(pw);const uid=b.mode==='online'?b.user().uid:rid(10);if(b.mode!=='online')ss.set('cc36-pid-'+code,uid);
+   await b.set('meta',{stage:'score',created:Date.now(),solo:uid});await b.set('people/'+uid,{name:n.slice(0,40),t:Date.now(),solo:true});location.search='?s='+code}
+  catch(e){btn.disabled=false;$('#tm').textContent=/no-places/.test(e.message)?'All test places are used. Ask the organiser for more.':/wrong-password/.test(e.message)?'Wrong password.':'Could not start: '+(e.message||e)}};
  $('#jb').onclick=()=>{const c=$('#jc').value.trim().toUpperCase();if(c)location.search='?s='+encodeURIComponent(c)};
  $('#nb').onclick=async()=>{const btn=$('#nb');btn.disabled=true;$('#nbm').textContent='Creating the session… this can take up to 15 seconds.';
   const code=rid(6);
@@ -1811,7 +1820,7 @@ async function playFilm(q){const st=storyOf(q),Q=quads();if(!st||!st.story||!Q)r
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-film]');if(b){e.preventDefault();playFilm(b.dataset.film)}});
 
 function storyVisual(q,Q,role,name,score){const st=storyOf(q);const img=S.img&&S.img[q];const svg=scene(q,Q,role,name,score);
- const fb=IS_ADMIN&&(role==='ns'||role==='bh')&&st&&/ok|painting/.test(st.status)&&st.story?`<button class="filmbtn" data-film="${q}">▶ Play the 1-minute film</button>`:'';
+ const fb=(IS_ADMIN||SOLO())&&(role==='ns'||role==='bh')&&st&&/ok|painting/.test(st.status)&&st.story?`<button class="filmbtn" data-film="${q}">▶ Play the 1-minute film</button>`:'';
  const badge=t=>`<div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem">${t}</div>`;
  if(img&&/^data:image\/jpeg;base64,/.test(img))return `<div style="position:relative">${svg}<img src="${img}" alt="${esc(name)}" class="scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${badge(esc(name))}${fb}</div>`;
  return `<div style="position:relative">${svg}${fb}${st&&st.status==='writing'?badge('✨ AI is writing this story…'):st&&st.status==='painting'?badge('🎨 AI is painting this future…'):''}</div>`}
@@ -1828,9 +1837,32 @@ function qrSVG(text){const q=new window.QRLib(-1,0);q.addData(text);q.make();con
 
 /* ---------- render ---------- */
 function stageBar(st){const cur=STAGES.findIndex(s=>s[0]===st);$('#stages').innerHTML=STAGES.map(([k,l],i)=>`<span class="pill ${k===st?'on':i<cur?'done':''}">${i+1} ${l}</span>`).join('')}
+function maybeStories(st){if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50)}}
 function render(){const st=(S.meta&&S.meta.stage)||null;
  if(!st){$('#app').innerHTML='<div class="card"><h2>Session not found</h2><p class="mute">Check the code, or ask the facilitator for the QR code.</p></div>';return}
- stageBar(st);if(IS_ADMIN)return renderAdmin(st);renderPart(st)}
+ stageBar(st);if(IS_ADMIN)return renderAdmin(st);renderPart(st);if(SOLO()){soloControls(st);maybeStories(st)}}
+const SOLO=()=>!!(S.meta&&S.meta.solo&&PID&&S.meta.solo===PID);
+let soloAgree=false;
+async function soloGo(s){lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)}
+async function soloPicks(){const vr=voteResults();const pick={...(S.meta.pick||{})};const sc=QS.filter(q=>vr.q[q].score!=null);if(!sc.length)return;
+ const ns=vr.ns||vr.nsC[0];const rest=sc.filter(q=>q!==ns);const lo=Math.min(...rest.map(q=>vr.q[q].score));const bh=vr.bh&&vr.bh!==ns?vr.bh:rest.find(q=>Math.round(vr.q[q].score*100)===Math.round(lo*100));
+ pick.ns=ns;pick.bh=bh;pick.names=pick.names||{};QS.forEach(q=>{if(!vr.q[q].name&&vr.q[q].winners.length)pick.names[q]=vr.q[q].winners[0]});await B.set('meta/pick',pick)}
+function soloControls(st){const done=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);let h='',act=null;
+ const next={score:['scores','results'],matrix:['quad','vote'],vote:['votes','final'],back:['back','end']}[st];
+ if(next){if(done(next[0])){h=`<button class="pri" id="snx">Continue to the next step →</button>`;act=async()=>{if(st==='vote')await soloPicks();await soloGo(next[1])}}else h=`<span class="mute">Send your answers above, then continue.</span>`}
+ else if(st==='results'){const rows=agg().filter(r=>r.iu!=null).slice(0,6);const d=S.meta.axesDraft||(rows.length>1?{x:rows[0].t.id,y:rows[1].t.id}:null);if(!S.meta.axesDraft&&d)B.set('meta/axesDraft',d);
+  const opt=(sel)=>rows.map(r=>`<option value="${r.t.id}" ${r.t.id===sel?'selected':''}>${esc(r.t.id+' · '+r.t.t)}</option>`).join('');
+  h=d?`<div class="row" style="gap:8px;flex-wrap:wrap">Horizontal axis <select id="sx">${opt(d.x)}</select> Vertical axis <select id="sy">${opt(d.y)}</select></div>
+  <p style="margin:10px 0 4px"><b>${esc(AX_Q)}</b></p><label class="opt"><input type="checkbox" id="sag" ${soloAgree?'checked':''}> Yes, this is a good matrix</label>
+  <button class="pri" id="snx" ${soloAgree&&d.x!==d.y?'':'disabled'}>Confirm the axes and continue →</button>`:'';
+  act=async()=>{await B.set('meta/axes',{x:S.meta.axesDraft.x,y:S.meta.axesDraft.y});soloAgree=false;await soloGo('matrix')}}
+ else if(st==='final'){const n=QS.filter(q=>{const x=storyOf(q);return x&&x.story}).length;h=`<span class="mute small">AI stories ready: ${n} / 4 (they appear in step 7 and 8).</span> <button class="pri" id="snx">Continue to backcasting →</button>`;act=()=>soloGo('back')}
+ else if(st==='end'){h=done('comments')?`<span>✅ Done. Your results are sent to the organiser automatically within about 10 minutes. You can close this page.</span>`:`<span class="mute">Leave your comments above and press Send to finish.</span>`}
+ let el=document.getElementById('solo');if(!el){el=document.createElement('div');el.id='solo';el.className='card admin';$('#app').appendChild(el)}
+ const html=`<h3 style="margin-top:0">🧪 Test on your own · step ${STAGES.findIndex(s=>s[0]===st)+1} of 8</h3>${h}`;if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}
+ const b=document.getElementById('snx');if(b&&act)b.onclick=async()=>{b.disabled=true;try{await act()}catch(e){b.disabled=false;showErr(e)}};
+ const sx=document.getElementById('sx'),sy=document.getElementById('sy'),sag=document.getElementById('sag');
+ if(sx)sx.onchange=sy.onchange=()=>{B.set('meta/axesDraft',{x:sx.value,y:sy.value})};if(sag)sag.onchange=()=>{soloAgree=sag.checked;const bb=document.getElementById('snx');if(bb)bb.disabled=!(soloAgree&&sx.value!==sy.value)}}
 const AX_Q='Is this a good matrix: four clearly different futures for traders and analysts?';
 function pushDraft(){B.set('meta/axesDraft',adminSel&&adminSel.length===2?{x:adminSel[0],y:adminSel[1]}:null)}
 function axPreview(xid,yid){const X=TBY[xid],Y=TBY[yid];if(!X||!Y)return '';const pe=(t,i)=>(t.pe&&t.pe[i])||'';
@@ -1858,10 +1890,10 @@ function renderPart(st){
  const hi=`<p class="mute small">Signed in as <b>${esc(joined.name)}</b></p>`;
  const wait=(k,m)=>{const p=pend[k];A.innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending…':'✅ '+m}</h2>
   <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has received your answers.'}</p>
-  <p class="mute">The next step opens here automatically when the facilitator moves on. You don't need to refresh.</p></div>`};
+  <p class="mute">${SOLO()?'Press Continue below.':'The next step opens here automatically when the facilitator moves on. You don\'t need to refresh.'}</p></div>`};
  if(st==='lobby')return A.innerHTML=`<div class="card">${hi}<h2>✅ You're in</h2><p class="mute">Waiting for the facilitator to start. The next step opens automatically.</p></div>`;
  if(st==='score'){if(sub('scores')||pend.sc==='sending')return partScoreDone(hi);return partScore(hi)}
- if(st==='results'){const rows=agg();const ax=S.meta.axes||S.meta.axesDraft;A.innerHTML=`<div class="card">${hi}<h2>Group results</h2>${chart(rows,{sel:ax?[ax.x,ax.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`+(ax?`<div class="card"><h2>Proposed matrix</h2>${axPreview(ax.x,ax.y)}<div class="okbox" style="margin-top:12px">${S.meta.axes?'✅ The group agreed on these two axes.':esc(AX_Q)+' Discuss on the main screen.'}</div></div>`:'');return}
+ if(st==='results'){const rows=agg();const ax=S.meta.axes||S.meta.axesDraft;A.innerHTML=`<div class="card">${hi}<h2>Group results</h2>${chart(rows,{sel:ax?[ax.x,ax.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`+(ax?`<div class="card"><h2>Proposed matrix</h2>${axPreview(ax.x,ax.y)}${SOLO()?'':`<div class="okbox" style="margin-top:12px">${S.meta.axes?'✅ The group agreed on these two axes.':esc(AX_Q)+' Discuss on the main screen.'}</div>`}</div>`:'');return}
  if(st==='matrix'){if(sub('quad')||pend.q)return wait('q','Your scenario notes are in');return partMatrix(hi)}
  if(st==='vote'){if(sub('votes')||pend.v)return wait('v','Your vote is in');return partVote(hi)}
  if(st==='final'){const ro=S.meta&&S.meta.runoff;let roCard='';
@@ -1886,7 +1918,7 @@ function partScore(hi){draft.sc=draft.sc||{};const A=$('#app');
  upd();$('#sb').onclick=()=>{const v={done:true,t:Date.now()};TR.forEach(t=>v[t.id]={i:draft.sc[t.id].i,u:draft.sc[t.id].u});send('sc','scores/'+PID,v)}}
 function partScoreDone(hi){const p=pend.sc;$('#app').innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending your scores…':'✅ Scores received'}</h2>
  <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has your scores. Results stay hidden until everyone has scored.'}</p>
- <p class="mute">The next step opens automatically when the facilitator moves on.</p>${p==='sending'?'':'<button id="ed">Change my scores</button>'}</div>`;
+ <p class="mute">${SOLO()?'Press Continue below.':'The next step opens automatically when the facilitator moves on.'}</p>${p==='sending'?'':'<button id="ed">Change my scores</button>'}</div>`;
  const ed=$('#ed');if(ed)ed.onclick=()=>{pend.sc=null;B.set('scores/'+PID+'/done',null)}}
 function partMatrix(hi){const a=axes(),Q=quads();draft.q=draft.q||{};if(!a){$('#app').innerHTML=`<div class="card">${hi}<h2>Waiting for the axes…</h2></div>`;return}
  const cell=q=>{const d=draft.q[q]||{};return `<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
@@ -2005,7 +2037,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
  A.innerHTML=nav+body;
  A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{b.disabled=true;const q=b.dataset.regen;await B.set('img/'+q,null);genStories(q)});
- if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50)}
+ maybeStories(st);
  const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
  $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
  A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
