@@ -1699,8 +1699,8 @@ function ttsWorker(){if(ttsW)return ttsW;const code=`let tts;self.onmessage=asyn
 function ttsCall(lines){return new Promise((res,rej)=>{const id=++ttsSeq;ttsCb[id]=d=>d.err?rej(new Error(d.err)):res(d.out);ttsWorker().postMessage({id,lines,voice:VOICE.id,speed:VOICE.speed})})}
 function ttsWarm(){if(ttsState!=='idle')return;ttsState='loading';ttsCall([]).then(()=>{ttsState='ready';if(typeof render==='function'&&IS_ADMIN){lastKey='';render()}}).catch(()=>{ttsState='error'})}
 function narrate(lines){const k=lines.join('|');if(!voiceCache[k]){voiceCache[k]={state:'busy'};voiceCache[k].p=ttsCall(lines).then(o=>{voiceCache[k].state='ok';voiceCache[k].out=o;return o}).catch(e=>{voiceCache[k].state='error';throw e})}return voiceCache[k]}
-function narrationReady(q){const st=storyOf(q);if(!st||st.status!=='ok')return null;const Q=quads();if(!Q)return null;const pl=filmPlan(q,st,Q[q],voteResults());const v=voiceCache[pl.beats.map(b=>b.line).join('|')];return v?v.state:null}
-function prepareNarration(){const Q=quads(),vr=voteResults();if(!Q)return;QS.forEach(q=>{const st=storyOf(q);if(st&&st.status==='ok')narrate(filmPlan(q,st,Q[q],vr).beats.map(b=>b.line)).p.catch(()=>{})})}
+function narrationReady(q){const st=storyOf(q);if(!st||!st.story||!/ok|painting/.test(st.status))return null;const Q=quads();if(!Q)return null;const pl=filmPlan(q,st,Q[q],voteResults());const v=voiceCache[pl.beats.map(b=>b.line).join('|')];return v?v.state:null}
+function prepareNarration(){const Q=quads(),vr=voteResults();if(!Q)return;QS.forEach(q=>{const st=storyOf(q);if(st&&st.story&&/ok|painting/.test(st.status))narrate(filmPlan(q,st,Q[q],vr).beats.map(b=>b.line)).p.catch(()=>{})})}
 /* ---- music ---- */
 function filmMusic(role,c,dest){const out=c.createGain();out.gain.value=0;out.connect(dest);out.gain.linearRampToValueAtTime(role==='bh'?.2:.16,c.currentTime+4);
  const rv=c.createConvolver();const L=c.sampleRate*3,ib=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}rv.buffer=ib;
@@ -1751,7 +1751,7 @@ async function playFilm(q){const st=storyOf(q),Q=quads();if(!st||!st.story||!Q)r
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-film]');if(b){e.preventDefault();playFilm(b.dataset.film)}});
 
 function storyVisual(q,Q,role,name,score){const st=storyOf(q);const img=S.img&&S.img[q];const svg=scene(q,Q,role,name,score);
- const fb=IS_ADMIN&&st&&st.status==='ok'&&st.story?`<button class="filmbtn" data-film="${q}">▶ Play the 1-minute film</button>`:'';
+ const fb=IS_ADMIN&&st&&/ok|painting/.test(st.status)&&st.story?`<button class="filmbtn" data-film="${q}">▶ Play the 1-minute film</button>`:'';
  const badge=t=>`<div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem">${t}</div>`;
  if(img&&/^data:image\/jpeg;base64,/.test(img))return `<div style="position:relative">${svg}<img src="${img}" alt="${esc(name)}" class="scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${badge(esc(name))}${fb}</div>`;
  return `<div style="position:relative">${svg}${fb}${st&&st.status==='writing'?badge('✨ AI is writing this story…'):st&&st.status==='painting'?badge('🎨 AI is painting this future…'):''}</div>`}
