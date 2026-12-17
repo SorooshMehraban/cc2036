@@ -1445,10 +1445,10 @@ function setConn(c){CONN=c;const el=$('#conn');el.classList.remove('hide');el.cl
 /* ---------- landing ---------- */
 async function landing(){
  $('#mode').textContent=window.FIREBASE_CONFIG?'online':'local mode';
- $('#app').innerHTML=`<div class="card hero"><h1>Dutch capital markets 2036</h1><p class="mute">Co-creation session · 20 trends · impact and uncertainty · scenario matrix · stories · backcasting</p></div>
+ $('#app').innerHTML=`<div class="card hero"><h1>Dutch capital markets 2036</h1><p class="mute">Co-creation session · Version 2 · 10 trends · pick the top 3 · scenario matrix · stories and discussion</p></div>
  <div class="grid3"><div class="card"><h2>Join a session</h2><p class="mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
  <div class="row"><input id="jc" type="text" placeholder="Session code" style="max-width:220px;text-transform:uppercase"><button class="pri" id="jb">Join</button></div></div>
- <div class="card"><h2>Test it on your own</h2><p class="mute">Go through all 8 steps alone, without a facilitator. Your answers are sent to the organiser.</p>
+ <div class="card"><h2>Test it on your own</h2><p class="mute">Go through all 7 steps alone, without a facilitator. Your answers are sent to the organiser.</p>
  <div class="row"><input id="tn" type="text" maxlength="40" placeholder="Your name and role" style="max-width:220px"><input id="tp" type="password" placeholder="Password" style="max-width:140px"><button class="pri" id="tb">Start test</button></div><div id="tm" class="small mute" style="margin-top:8px"></div></div>
  <div class="card admin"><h2>Facilitator</h2><p class="mute">Start a new session (facilitator Google account only).</p><button class="pri" id="nb">Start new session</button><div id="nbm" class="small mute" style="margin-top:8px"></div></div></div>`;
  $('#tb').onclick=async()=>{const n=$('#tn').value.trim(),pw=$('#tp').value.trim();if(!n||!pw){$('#tm').textContent='Type your name and the password.';return}
