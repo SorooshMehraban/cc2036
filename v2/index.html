@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Co-creation 2036 · Dutch capital markets</title>
+<script>
+/* ===== SETUP: Firebase web config (README). null = LOCAL mode (one device, several tabs). ===== */
+window.FIREBASE_CONFIG = { apiKey: "AIzaSyC2g8ge-w7g0yiYvFm-3GI_l_S1t8P9Ois", authDomain: "cc2036.firebaseapp.com", databaseURL: "https://cc2036-default-rtdb.europe-west1.firebasedatabase.app", projectId: "cc2036", storageBucket: "cc2036.firebasestorage.app", messagingSenderId: "108963735429", appId: "1:108963735429:web:a776aca32c7f368952c6ec" };
+</script>
+<style>
+:root{--bg:#eef0f3;--card:#fff;--ink:#121418;--mute:#5d6470;--line:#dde1e6;--acc:#ff4f00;--acc2:#fff1ea;--d1:#2563eb;--d6:#0f9f6e;--ctx:#a16207;--ns:#0f9f6e;--bh:#1f1b2e;--r:16px}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='420' viewBox='0 0 1600 420'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23dfe5ee'/%3E%3Cstop offset='1' stop-color='%23eef0f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='420' fill='url(%23g)'/%3E%3Cpolyline points='0,300 80,280 160,295 240,250 320,262 400,210 480,230 560,190 640,205 720,150 800,170 880,120 960,140 1040,95 1120,118 1200,80 1280,100 1360,60 1440,78 1520,40 1600,52' fill='none' stroke='%23ff4f00' stroke-opacity='.18' stroke-width='5'/%3E%3Cg fill='%23c9d1dc'%3E%3Cpath d='M0 420V330h40v-30l20-25 20 25v30h30v-45l25-30 25 30v45h30v-20l18-22 18 22v20h40v-60l28-32 28 32v60h30v-35l20-24 20 24v35h40v-50l25-28 25 28v50h30v-25l18-20 18 20v25h40v-65l30-34 30 34v65h30v-40l22-26 22 26v40h40v-55l26-30 26 30v55h30v-30l20-22 20 22v30h40v-70l30-36 30 36v70h30v-45l24-28 24 28v45h40v-50l26-30 26 30v50h30v-25l18-20 18 20v25h40v-60l28-32 28 32v60h30v-35l20-24 20 24v35h40v-55l26-30 26 30v55h40v-40l22-26 22 26v40h40V420z'/%3E%3C/g%3E%3C/svg%3E") top center/100% 420px no-repeat}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:1.05rem}
+.pill{font-size:.78rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:#fff}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill.done{color:var(--ink)}
+#conn.ok{color:#0f9f6e;border-color:#9fdcc4}#conn.bad{color:#b42318;border-color:#f3b1a8}
+main{max-width:1200px;margin:0 auto;padding:22px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)}
+.hero{background:linear-gradient(135deg,#16213a 0%,#1f3a68 55%,#ff4f00 160%);color:#fff;border:0}
+.hero .mute{color:#d7deea}
+h1{font-size:1.9rem;margin:0 0 8px;line-height:1.2}h2{font-size:1.4rem;margin:0 0 10px}h3{font-size:1.08rem;margin:0 0 6px}
+.mute{color:var(--mute)}.small{font-size:.86rem}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pulse{animation:pulse 1.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,79,0,.55)}70%{box-shadow:0 0 0 14px rgba(255,79,0,0)}100%{box-shadow:0 0 0 0 rgba(255,79,0,0)}}
+input[type=text],input[type=password],textarea{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{border:0;border-right:1px solid var(--line);border-radius:0;padding:9px 0;width:46px;font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--acc);color:#fff}
+.trend{display:grid;grid-template-columns:56px 1fr auto;gap:8px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.trend:first-child{border-top:0}
+.ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#f3f5f8}
+.code{font-weight:700;font-size:.75rem;padding:2px 8px;border-radius:7px;color:#fff;margin-right:6px;vertical-align:2px}
+.c-D1{background:var(--d1)}.c-D6{background:var(--d6)}.c-ctx{background:var(--ctx)}
+.ttl{font-size:1.12rem;font-weight:700}
+.ev{font-size:.85rem;color:#374151;background:#f6f8fb;border-left:3px solid #c7d2e0;padding:6px 10px;border-radius:6px;margin-top:6px}
+.refs{font-size:.78rem;color:var(--mute);font-style:italic;margin-top:4px}
+.lab{font-size:.8rem;color:var(--mute);width:96px;display:inline-block}
+@media(max-width:820px){.trend{grid-template-columns:44px 1fr}.trend .scores{grid-column:1/3}.ico{width:42px;height:42px;font-size:22px}}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -22px -22px;border-radius:0 0 var(--r) var(--r)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:650;text-align:left;padding:10px;border-bottom:2px solid var(--line);background:#fafbfc;position:sticky;top:0}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#fafbfc}
+tr.top td{background:var(--acc2)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar{height:8px;border-radius:99px;background:#eef1f5;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;border-radius:99px}
+.rank{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;background:#eef1f5}
+tr.top .rank{background:var(--acc);color:#fff}
+.flag{color:var(--acc);font-weight:700}
+.big{font-size:3.2rem;font-weight:800;line-height:1}
+.chips span{display:inline-block;background:#f2f4f7;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:4px;font-size:.9rem}
+.chips span.ok{background:#e8f7f0;border-color:#a7e0c8}
+.chips button{border:0;background:none;padding:0 0 0 8px;color:var(--mute)}
+.mx{display:grid;grid-template-columns:30px 1fr 1fr;grid-template-rows:1fr 1fr 30px;gap:12px}
+.mx .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:.85rem;color:var(--mute)}
+.mx .xlab{grid-column:2/4;display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute)}
+.yh{font-size:.85rem;color:var(--mute);margin:4px 0 4px 42px}
+.q{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:#fff;min-height:150px}
+.q .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q.ns{border:2px solid var(--ns);background:#f3fbf7}.q.bh{border:2px solid var(--bh);background:#f4f3f7}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.b-ns{background:var(--ns)}.b-bh{background:var(--bh)}.b-in{background:var(--d1)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.note{background:#f6f8fb;border-radius:10px;padding:8px 11px;margin:6px 0;font-size:.9rem}
+.note b{display:block;margin-top:3px;font-size:.85rem}
+.admin{border:2px dashed var(--acc)}
+.qr{display:block;width:240px;height:240px;image-rendering:pixelated;border-radius:12px;border:8px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.warn{background:#fff7e6;border:1px solid #f3d18a;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+.okbox{background:#e8f7f0;border:1px solid #a7e0c8;border-radius:12px;padding:10px 14px;margin:10px 0}
+.ok{color:var(--ns);font-weight:650}
+svg text{font-family:inherit}
+.hide{display:none}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#121418;color:#fff;font-size:.82rem;line-height:1.35;padding:8px 10px;border-radius:10px;max-width:260px;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.scene{width:100%;border-radius:14px;display:block}
+.story{font-size:.98rem}
+.story blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--acc);background:#fff8f4;border-radius:6px;font-style:italic}
+.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.step .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.vote-q{border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;background:#fff}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.filmbtn{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 16px;font-size:.95rem;cursor:pointer}
+.filmbtn:hover{background:#ff5a00}
+#film{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center}
+#film canvas{width:min(100vw,177.78vh);height:min(56.25vw,100vh);display:block}
+#film .sub{position:absolute;left:50%;transform:translateX(-50%);bottom:max(4vh,calc((100vh - 56.25vw)/2 + 3vh));width:min(86vw,1100px);text-align:center;color:#fff;font-size:clamp(17px,2.3vw,30px);line-height:1.35;text-shadow:0 2px 6px #000,0 0 2px #000;transition:opacity .4s}
+#film .fctl{position:absolute;top:14px;right:14px;display:flex;gap:8px}
+#film .fctl button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 14px;font-size:15px;cursor:pointer}
+.q.pv{min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px}
+.pvh{font-weight:700;font-size:1.02rem}.pvp{color:var(--mute);font-weight:700}
+@media(max-width:600px){#stages .pill:not(.on){display:none}#hdr>b{font-size:.95rem}#mode{display:none}main{padding:12px 10px 60px}.card{padding:16px 14px}.mx{grid-template-columns:22px 1fr 1fr;gap:8px}.mx .q{padding:10px;min-height:0}.mx .q textarea{min-height:90px}.pvh{font-size:.9rem}h1{font-size:1.45rem}h2{font-size:1.2rem}.seg button{width:40px;padding:10px 0}table{font-size:.85rem}}
+@media(max-width:440px){.mx{grid-template-columns:1fr;grid-template-rows:auto}.mx .ylab{display:none}.mx .xlab{grid-column:1;font-size:.75rem}.mx>div:empty{display:none}}
+
+.chips.pick button.pk{border:1px solid #dde1e6;background:#fff;border-radius:999px;padding:8px 12px;margin:4px;cursor:pointer;font-size:.95rem;text-align:left}
+.chips.pick button.pk.on{background:#ff4f00;color:#fff;border-color:#ff4f00}
+.chips.pick button.pk.on .code{background:#fff;color:#ff4f00}
+</style>
+<script>/* QR encoder: QRCode for JavaScript, Kazuhiko Arase (MIT), via qrcode-terminal (Apache-2.0) */
+window.QRLib=(function(){var M={'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+},
+'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+}};var C={};function R(n){n=n.replace(/\.js$/,"");if(n==="./index"||n===".")n="./index";if(C[n])return C[n].exports;var m={exports:{}};C[n]=m;M[n](m,m.exports,R);return m.exports}return R("./index")})();</script>
+</head>
+<body>
+<header id="hdr"><b>Co-creation · Dutch capital markets 2036</b><span id="stages" class="row"></span><span id="mode" class="pill"></span><span id="conn" class="pill hide"></span></header>
+<main id="app"><div class="card">Loading… <span class="mute small">(the first connection can take up to 15 seconds)</span></div></main>
+<div id="tip"></div>
+<script type="module">
+const OURS=[{"id": "T1", "name": "AI moves from analysis to execution", "icon": "chip", "cl": "D1", "what": "AI starts to decide how to split an order, when to trade and on which venue.", "ev": "AFM Trend Monitor 2027: AI shifts towards supporting and executing trades; ESMA (2026): ML signals that set order parameters count as algo trading.", "i": 5, "u": 5, "why": "Changes who decides a trade, the core of the trader’s job. Pace is contested: Coalition Greenwich (Jan 2026) saw no AI in execution yet; AFM (Nov 2026) does.", "ref": "AFM, 2026d; ESMA, 2026a; Coalition Greenwich, 2026"}, {"id": "T2", "name": "AI herding", "icon": "herd", "cl": "D1", "what": "Similar models and data make firms trade alike and amplify price swings.", "ev": "Now multi-source: AFM Trend Monitor 2027 (risk map), ECB FSR Nov 2026, Bank of England (2025), Dou et al. (2025) on collusion without communication.", "i": 5, "u": 4, "why": "Upgraded from signal to trend this week. Direction agreed; size in a stress event is unknown.", "ref": "AFM, 2026d; ECB, 2026b; Bank of England, 2025; Dou et al., 2025"}, {"id": "T3", "name": "AI agents and AI-native firms", "icon": "agent", "cl": "D1", "what": "Agents research, code and act with little human input.", "ev": "24% of financial entities can deploy agentic AI now, 57% more by 2030 (CCAF via AFM); almost all agents run on GPT, Claude or Gemini (MIT index via ADC, 2026).", "i": 4, "u": 5, "why": "Strong abroad, weak in NL: 78% of Dutch asset managers have no agent plans. Model concentration adds systemic risk.", "ref": "AFM, 2026a; AFM, 2026d; ADC, 2026"}, {"id": "T4", "name": "Data becomes the moat", "icon": "data", "cl": "ctx", "what": "The edge moves from rentable models to a firm’s own clean data.", "ev": "94% of Dutch asset managers use the same general models; data quality is the top AI challenge (50%). Invest-NL: advantage lies in unique, trusted data.", "i": 4, "u": 3, "why": "Direction clear (data wins); who owns the data pipelines is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "T6", "name": "Towards 24/7 trading", "icon": "clock", "cl": "ctx", "what": "Longer trading hours change shifts and thin night liquidity.", "ev": "London Stock Exchange plans a separate 24/5 market from 2027 (AFM Trend Monitor 2027).", "i": 3, "u": 3, "why": "Work-pattern change for execution roles; adoption by Euronext Amsterdam still open.", "ref": "AFM, 2026d"}, {"id": "T7", "name": "AI cyber threats and single points of failure", "icon": "shield", "cl": "ctx", "what": "Attackers use AI; many firms share the same few IT providers.", "ev": "ECB FSR Nov 2026: cyber risk from frontier AI is “substantial”; only 23% of Dutch asset managers protect against AI-specific attacks.", "i": 5, "u": 3, "why": "Predetermined: present in every scenario. Its size depends on D1 and on vendor concentration.", "ref": "ECB, 2026b; AFM, 2026a"}, {"id": "S1", "name": "Fewer junior analysts", "icon": "junior", "cl": "ctx", "what": "AI does junior research tasks; the first rung of the career ladder shortens.", "ev": "Dutch Innovation Monitor 2026: managers expect a smaller task range and lower employment for juniors; seniors get more complex work.", "i": 4, "u": 3, "why": "The inclusion question of this project: who can still enter the profession in 2036?", "ref": "UvA ACBI & SEO, 2026; DNB, 2026b"}, {"id": "N1", "name": "Green retreat in Dutch finance", "icon": "leaf", "cl": "ctx", "what": "Green products and climate ambition lose ground while climate risk stays underpriced.", "ev": "Pension funds’ energy portfolios still 75% fossil (EGW, 2024); firms aiming for a negligible footprint by 2030 fell to 36% (UvA ACBI, 2026); green-fund tax relief ends.", "i": 3, "u": 4, "why": "The sustainability lens: will savings follow climate goals or drift away from them?", "ref": "Warmerdam et al., 2024; UvA ACBI & SEO, 2026; AFM, 2026d"}, {"id": "S3", "name": "New retail money", "icon": "retail", "cl": "D6", "what": "More savings reach markets through apps, ETFs, heirs and first-time investors.", "ev": "23% of Dutch adults invest themselves (AFM, 2026); retail is in 80.8% of AEX option trades (Optiver, 2026).", "i": 3, "u": 3, "why": "Grows in all scenarios; whether it flows to European or US assets is the D6 question.", "ref": "AFM, 2026c; Optiver, 2026"}, {"id": "S4", "name": "Synthetic information", "icon": "fake", "cl": "ctx", "what": "AI makes false news, fake analyst videos and fraud cheap.", "ev": "OECD AI incidents rose 62% in 2025; two-thirds of 350 Belgian and Dutch firms were hit by AI fraud (ADC, 2026).", "i": 4, "u": 3, "why": "Verification becomes a core analyst skill in every scenario.", "ref": "ADC, 2026; AFM, 2026d"}, {"id": "E1", "name": "Market value concentrates in AI-linked shares", "icon": "bubble", "cl": "D6", "what": "A few AI and tech firms dominate indices and pension portfolios.", "ev": "Top 25 US firms ≈ 50% of US market value; the Magnificent 7 ≈ one-third of the S&P 500 (Ibbotson et al., 2026). CPB and DSTA name “AI fails expectations” as a downside risk.", "i": 5, "u": 4, "why": "Ties Dutch savings to US AI winners; a correction (wildcard W1) would reset D6.", "ref": "Ibbotson et al., 2026; CPB, 2026; DSTA, 2026"}, {"id": "E3", "name": "Energy-driven inflation and rate volatility", "icon": "bolt", "cl": "ctx", "what": "Energy shocks keep inflation and bond yields volatile.", "ev": "CPB (2026): oil $88 in 2026, NL long rate 3.1% → 3.3%; DSTA (2026): average issue yield 3.20% vs 2.88% a year earlier.", "i": 3, "u": 4, "why": "Shapes rates and commodity trading; not specific to AI or to savings allocation.", "ref": "CPB, 2026; DSTA, 2026; DNB, 2026a"}, {"id": "E5", "name": "Capital goes private and abroad", "icon": "out", "cl": "D6", "what": "Growth firms raise late money and exit in the US or private markets.", "ev": "National Investment Institution starts with ≈€6.6bn core capital (Kamerstuk 37 040); the current-account surplus is 7.9% of GDP — savings exported (EC, 2026).", "i": 4, "u": 4, "why": "Core of D6: will Dutch savings fund Dutch and European firms or keep flowing out?", "ref": "Ministers of Finance et al., 2026; European Commission, 2026; Invest-NL et al., 2026"}, {"id": "P1", "name": "Geopolitical fragmentation", "icon": "geo", "cl": "ctx", "what": "Sanctions, tariffs and war shape where money can flow.", "ev": "DNB names it the main risk to financial stability; the Strait of Hormuz closure drove 2026 energy prices (CPB, 2026).", "i": 4, "u": 5, "why": "High score, but it drives D6 rather than standing apart — used as scenario background.", "ref": "DNB, 2026a; CPB, 2026"}, {"id": "P2", "name": "Digital sovereignty", "icon": "cloud", "cl": "ctx", "what": "Markets depend on a few mainly US cloud, data and AI providers.", "ev": "Cabinet AI vision (6 Nov 2026): €120m for EU AI, Pax Silica, an AI safety institute under study; 68% of Dutch asset managers run AI on commercial cloud.", "i": 5, "u": 4, "why": "Touches both axes; it becomes the storyline of Rented Robots.", "ref": "Ministry of Economic Affairs, 2026; AFM, 2026a; AFM & DNB, 2025"}, {"id": "P3", "name": "Savings and Investments Union", "icon": "eu", "cl": "D6", "what": "The EU wants one deeper capital market that keeps savings in Europe.", "ev": "NL second-pillar pension assets exceed 150% of GDP; about half of euro-area fund assets are invested outside the euro area (ECB, 2026a). Member states disagree on central supervision.", "i": 4, "u": 4, "why": "Political direction set, delivery open — a natural pole of D6.", "ref": "ECB, 2026a; Draghi, 2024; Letta, 2024"}, {"id": "R1", "name": "AI governance gap", "icon": "gavel", "cl": "D1", "what": "AI use grows faster than firms’ rules for it.", "ev": "25% of Dutch asset managers have no AI policy, 89% none for agents (AFM, 2026a); AI Act high-risk duties from Aug 2026.", "i": 4, "u": 3, "why": "Drives demand for model-risk and validation roles; how strict supervision becomes is open.", "ref": "AFM, 2026a; Invest-NL, 2025"}, {"id": "R8", "name": "Algo-trading rules stretch to AI", "icon": "code", "cl": "D1", "what": "MiFID algo rules now cover ML signals: testing, controls, accountability.", "ev": "ESMA (Feb 2026) widens what counts as an algorithm; AFM asks for validation reports from Q3 2026.", "i": 4, "u": 2, "why": "Direction is fixed by the rule-makers’ own texts — low uncertainty.", "ref": "ESMA, 2026a; AFM, 2026b"}, {"id": "R4", "name": "Pension reform (Wtp)", "icon": "pig", "cl": "D6", "what": "Dutch pension funds move to the new contract and change hedging and allocation.", "ev": "More than €900bn moves on 1 Jan 2027, incl. ABP (€543bn); pension funds’ Dutch state bond holdings rose from €74bn to €85bn in 2026 (DSTA, 2026).", "i": 5, "u": 2, "why": "Timing is legislated (low uncertainty); where the money then goes is D6.", "ref": "DSTA, 2026; AFM, 2026d"}, {"id": "R7", "name": "The simplification wave", "icon": "cut", "cl": "D1", "what": "The EU and NL ease rules just as AI enters trading.", "ev": "Digital Omnibus would amend the AI Act; Invest-NL expects a lighter “AI Act 2.0”.", "i": 3, "u": 4, "why": "Pulls against R1: if rules loosen while autonomy rises, risk shifts to firms’ own controls.", "ref": "Invest-NL, 2025; AFM, 2026d"}];const POLES={"T1": [["AI advises", "Traders still choose order timing and venue; AI only suggests."], ["AI executes", "Models split, time and route most orders; traders set limits and handle exceptions."]], "T2": [["Diverse models", "Firms run different models and data, so price moves stay firm-specific."], ["Herding models", "Shared models trade alike; sudden synchronised moves are common and contrarian judgment is scarce."]], "T3": [["Agents as tools", "AI agents draft research but cannot send orders without a named human."], ["Agents act", "Autonomous agents research and trade; the human role is 'sponsor of record'."]], "T4": [["Shared data", "Common data utilities; the edge comes from judgment, not data ownership."], ["Proprietary data wins", "Firms with their own clean data pull ahead; data roles dominate analyst hiring."]], "T6": [["Exchange hours", "Trading stays within daytime sessions; work patterns stay familiar."], ["Round the clock", "Near-24/7 trading brings shift work and thin night-time liquidity."]], "T7": [["Resilient, many vendors", "Outages stay local; firms can switch providers quickly."], ["Single points of failure", "One cloud or vendor outage can stop trading and settlement market-wide."]], "S1": [["Juniors trained with AI", "Junior analysts still enter and learn by checking AI output."], ["Junior entry disappears", "AI does junior tasks; few new analysts enter, and the expertise pipeline thins."]], "N1": [["Green capital returns", "Savings and research follow climate goals again; ESG skills are valued."], ["Green retreat deepens", "Sustainability fades from portfolios; ESG analyst roles shrink."]], "S3": [["Retail stays small", "Few new retail investors; institutional flow dominates."], ["Retail becomes a major flow", "Apps, ETFs and heirs make retail sentiment a big price factor."]], "S4": [["Verified information", "Trusted sources and verification tools keep analysis credible."], ["Synthetic noise", "Fake reports and videos are cheap; checking authenticity takes much of the analyst's time."]], "E1": [["Broad markets", "Index value is spread across many firms and sectors; diversification works."], ["Few AI giants", "A handful of AI-linked firms dominate indices and Dutch savings."]], "E3": [["Stable energy and rates", "Inflation and yields stay calm; fewer macro shocks to trade."], ["Recurring shocks", "Energy-driven inflation and rate swings recur; rates and commodity desks stay busy."]], "E5": [["Capital stays listed and local", "Dutch and European firms list and raise money at home."], ["Capital goes private and abroad", "Firms raise money privately or in the US; fewer Dutch listings to cover."]], "P1": [["Cooperative world", "Trade and capital flow freely; sanctions are rare."], ["Fragmented blocs", "Sanctions and blocs limit what can be traded and where capital may go."]], "P2": [["European tech stack", "Key cloud, data and AI tools are European and switchable."], ["Dependent on US vendors", "A few non-European vendors run the models, cloud and data."]], "P3": [["Deep EU capital market", "One integrated market keeps European savings in Europe."], ["Fragmented national markets", "Markets stay national; savings look for depth elsewhere."]], "R1": [["Strong AI governance", "Firms validate and explain every model; supervisors check outcomes."], ["Governance gap", "AI use outruns policies; accountability is unclear when models fail."]], "R8": [["AI under algo rules", "ML trading is tested, controlled and explainable under MiFID rules."], ["AI outside the rulebook", "New AI trading forms escape existing algo rules."]], "R4": [["Pension money stays European", "After the transition, pension funds invest more in European assets."], ["Pension money goes global", "After the transition, pension money keeps flowing to US and global assets."]], "R7": [["Rules hold", "AI and market rules stay strict; compliance remains a large job."], ["Rules loosen", "Simplification lowers rules; more risk sits with firms' own controls."]]};const TRX={"T1": {"t": "AI takes over trade execution", "e": "🤖", "d": "Today AI mostly helps with analysis. The trend: AI also decides how to split an order, when to trade and on which venue, while the human trader sets limits and handles exceptions.", "pe": ["🧑‍💼", "🤖"]}, "T2": {"t": "AI herding: everyone trades alike", "e": "🐑", "d": "When many firms use similar models and data, they buy and sell at the same moment. Price swings and flash crashes get bigger, without anyone coordinating.", "pe": ["🧭", "🐑"]}, "T3": {"t": "Autonomous AI agents", "e": "🧠", "d": "AI agents research, write code and place orders with little human input, and new 'AI-native' firms are built around them.", "pe": ["🛠️", "🧠"]}, "T4": {"t": "A firm's own data becomes the edge", "e": "🗄️", "d": "Everyone can rent the same AI models. The advantage moves to a firm's own clean, unique data, and to people who can judge data quality.", "pe": ["🤝", "🗄️"]}, "T6": {"t": "Trading around the clock", "e": "🕐", "d": "Exchanges extend trading hours towards 24 hours a day. Shift work grows and night-time trading is thin and riskier.", "pe": ["🌅", "🌙"]}, "T7": {"t": "Cyber attacks and single points of failure", "e": "🛡️", "d": "Attackers use AI, and many firms depend on the same few IT and cloud providers. One outage or attack can stop trading and settlement.", "pe": ["🛡️", "⚠️"]}, "S1": {"t": "Fewer junior analysts", "e": "🎓", "d": "AI does junior research tasks, so fewer starters are hired. The path from junior to expert gets shorter and harder.", "pe": ["🎓", "🚪"]}, "N1": {"t": "Green retreat in Dutch finance", "e": "🌿", "d": "Green savings products and climate targets lose ground, while climate risk in portfolios is still underpriced.", "pe": ["🌳", "🏭"]}, "S3": {"t": "More retail investors", "e": "📱", "d": "More savings reach markets through apps, ETFs, heirs and first-time investors, so retail mood moves prices more.", "pe": ["🏦", "📱"]}, "S4": {"t": "Fake news and synthetic information", "e": "🎭", "d": "AI makes fake news, fake analyst videos and investment fraud cheap. Checking what is real takes more of an analyst's time.", "pe": ["✅", "🎭"]}, "E1": {"t": "A few AI giants dominate the market", "e": "🏙️", "d": "A handful of AI and tech firms make up a large share of stock indices and of Dutch pension portfolios. A correction would hit savers hard.", "pe": ["🏘️", "🏙️"]}, "E3": {"t": "Energy shocks, inflation and rate swings", "e": "⚡", "d": "Energy price shocks keep inflation and bond yields volatile, which matters most for rates and commodity traders.", "pe": ["☀️", "⚡"]}, "E5": {"t": "Capital goes private and abroad", "e": "✈️", "d": "Dutch growth firms raise late-stage money and exit in the US or in private markets, instead of listing in Amsterdam.", "pe": ["🏛️", "✈️"]}, "P1": {"t": "A fragmented, geopolitical world", "e": "🌍", "d": "Sanctions, tariffs and war decide where money may flow and what can be traded.", "pe": ["🤝", "🧱"]}, "P2": {"t": "Dependence on US tech (digital sovereignty)", "e": "☁️", "d": "Markets run on a few mainly US cloud, data and AI providers. The Netherlands and the EU want European alternatives.", "pe": ["🔐", "☁️"]}, "P3": {"t": "One European capital market (SIU)", "e": "🌉", "d": "The EU wants one deep capital market that keeps European savings invested in Europe instead of abroad.", "pe": ["🌉", "🧩"]}, "R1": {"t": "AI rules lag behind AI use", "e": "⚖️", "d": "Firms use AI faster than they write policies, test models and decide who is responsible when a model fails.", "pe": ["✅", "❓"]}, "R8": {"t": "Algo-trading rules now cover AI", "e": "📜", "d": "EU rules for trading algorithms now also apply to machine-learning signals: testing, controls and a named person accountable.", "pe": ["📏", "🌀"]}, "R4": {"t": "Dutch pension reform (Wtp)", "e": "🐷", "d": "Pension funds move to the new pension contract (over €900bn on 1 Jan 2027). They change how they hedge and where they invest.", "pe": ["🏠", "🌐"]}, "R7": {"t": "The deregulation wave", "e": "✂️", "d": "The EU and the Netherlands simplify rules, such as the AI Act, just as AI enters trading. More risk sits with firms' own controls.", "pe": ["📚", "✂️"]}};
+const V2_IDS=['T1','T2','T3','T4','S4','E5','P3','R1','P2','S1'];
+const TR=OURS.filter(t=>V2_IDS.includes(t.id)).map(t=>({...t,...TRX[t.id],poles:POLES[t.id]}));
+const TBY=Object.fromEntries(TR.map(t=>[t.id,t]));
+const CRIT=['Market integrity and stability','Inclusion: junior roles, retail investors, fair access','Sustainability: climate alignment of capital, AI energy use','European autonomy over data, models and capital',"Impact on traders' and analysts' work: jobs, skills, income"];
+const CRIT_SHORT=['Integrity','Inclusion','Sustainability','EU autonomy','Traders & analysts'];
+const STAGES=[['lobby','Join'],['score','Pick'],['results','Axes'],['matrix','Scenarios'],['vote','Vote'],['final','Compare'],['end','Stories']];
+const DISC_Q=['What are the challenges of these scenarios?','What impact will they have?','Which opportunities do they create?','Which risks do they create?','Is this the best scenario we reached together?'];
+const NOTE_OPTS=['Traders become AI supervisors: they set limits and sign off decisions.','Fewer jobs: routine analysis and execution are automated away.','New roles grow: data, model risk and AI governance.','Market risk rises: faster moves, herding and cyber incidents.','Savers win: cheaper access and more capital stays in Europe.'];
+const MY_MX=[
+ {t:'Matrix 1 · AI autonomy × where Dutch savings go',x:'AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'Where Dutch savings are invested',yp:['US / private','Deep European'],q:{A:['Human-in-the-Loop Europe','North Star','Humans own each AI-assisted decision; pension and retail money deepens EU markets.'],B:['Amsterdam Autopilot','','AI agents run most flow on deep European venues; juniors disappear.'],C:['Slow Lane','','Cautious, human-led desks; savings keep flowing to US and private markets.'],D:['Rented Robots','Worst case','US models, cloud and capital run the trade; Dutch desks rent AI and data.']}},
+ {t:'Matrix 2 · AI autonomy × who owns the data',x:'AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'Market data access',yp:['A few firms own the data','Data shared and open'],q:{A:['Open Desk','North Star','People decide; shared EU data spaces give every desk the same raw material.'],B:['Data Commons Autopilot','','AI trades on common data; the edge moves to speed and model quality.'],C:['Gatekept Desks','','A few data owners set the terms; smaller desks fall behind.'],D:['Data Monopoly','Worst case','AI giants with their own data run execution and research.']}},
+ {t:'Matrix 3 · Data quality × where Dutch savings go',x:'Quality of market data',xp:['Trusted, verified data','Polluted, synthetic data'],y:'Where Dutch savings are invested',yp:['US / private','Deep European'],q:{A:['Verified Europe','North Star','Checked data and deep EU markets: prices people can trust.'],B:['Noisy Union','','Deep EU markets, but fake news and synthetic data move prices.'],C:['Clean but Abroad','','Good data, but Dutch savings work in US and private markets.'],D:['Fog Market','Worst case','Polluted data and capital abroad: nobody trusts the price.']}},
+ {t:'Matrix 4 · AI autonomy × speed of the rules',x:'AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'AI rules and supervision',yp:['Rules lag behind AI','Rules keep pace'],q:{A:['Supervised Craft','North Star','People decide, with clear rules on how AI may support them.'],B:['Licensed Autopilot','','AI executes, under tested and supervised algo rules.'],C:['Old Rules, Old Desks','','Little AI and slow rules: the market loses ground.'],D:['Unchecked Machines','Worst case','AI trades faster than supervisors can follow.']}}];
+const QS=['A','B','C','D'];
+const OUR_MX={x:'D1 · AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'D6 · where Dutch savings are invested',yp:['US / private','Deep European'],
+ q:{A:['Human-in-the-Loop Europe','North Star','Humans own each AI-assisted decision ("decision passport"); pension and retail money deepens EU markets.'],
+    B:['Amsterdam Autopilot','','AI agents execute most flow on deep European venues; juniors disappear; similar models move prices together.'],
+    C:['Slow Lane','','Cautious, human-led desks; savings keep flowing to US and private markets; Amsterdam shrinks to a regional venue.'],
+    D:['Rented Robots','Worst case','US models, cloud and capital run the trade; Dutch desks rent AI and data; European autonomy and oversight erode.']}};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search);
+const CODE=(P.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';crypto.getRandomValues(new Uint8Array(n)).forEach(x=>s+=a[x%a.length]);return s};
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
+const f1=v=>v==null?'–':v.toFixed(1);
+function pathSet(o,path,val){const k=path.split('/');for(let i=0;i<k.length-1;i++){if(typeof o[k[i]]!=='object'||o[k[i]]===null)o[k[i]]={};o=o[k[i]]}if(val===null)delete o[k[k.length-1]];else o[k[k.length-1]]=val}
+const tipAttr=t=>`data-tip="${esc(t)}"`;
+
+/* ---------- tooltip (mouse + touch) ---------- */
+const tip=$('#tip');
+function showTip(el,x,y){tip.innerHTML=el.getAttribute('data-tip').split('\n').map((l,i)=>i?esc(l):`<b>${esc(l)}</b>`).join('<br>');tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,x+14)+'px';tip.style.top=Math.max(8,y-h-10)+'px'}
+document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)showTip(el,e.clientX,e.clientY);else tip.style.display='none'});
+document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const t=e.touches[0];showTip(el,t.clientX,t.clientY)}else tip.style.display='none'},{passive:true});
+
+/* ---------- backends ---------- */
+function Local(code){const key='cc36:'+code;const L=[];
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch(e){return {}}};
+ const emit=()=>{const s=read();L.forEach(f=>f(s))};
+ addEventListener('storage',e=>{if(e.key===key)emit()});
+ return {mode:'local',async claim(p){if(p!=='12345')throw new Error('wrong-password')},async trialLeft(){return 5},on(f){L.push(f);f(read())},onConn(f){f(true)},async set(p,v){const s=read();pathSet(s,p,v);try{localStorage.setItem(key,JSON.stringify(s))}catch(e){alert('Could not save in this browser.')}emit()}};}
+async function Fire(cfg,code){
+ const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+ const D=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
+ const U=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+ const app=A.initializeApp(cfg);D.forceLongPolling();const db=D.getDatabase(app);const auth=U.getAuth(app);
+ await auth.authStateReady();if(!auth.currentUser)await U.signInAnonymously(auth);
+ const root='sessions/'+code;
+ return {mode:'online',user:()=>auth.currentUser,async google(){await U.signInWithPopup(auth,new U.GoogleAuthProvider());return auth.currentUser},
+  on(f){D.onValue(D.ref(db,root),s=>f(s.val()||{}),e=>showErr(e))},onConn(f){D.onValue(D.ref(db,'.info/connected'),s=>f(!!s.val()))},
+  async set(p,v){await D.set(D.ref(db,root+'/'+p),v)},
+  async trialLeft(){const s=await D.get(D.ref(db,'trial/left'));return s.val()},
+  async claim(pass){const left=(await D.get(D.ref(db,'trial/left'))).val();if(!(left>0))throw new Error('no-places');try{await D.update(D.ref(db),{['trialClaims/'+auth.currentUser.uid]:{pass,t:Date.now()},'trial/left':left-1})}catch(e){throw new Error('wrong-password')}}};}
+const OWNER_EMAIL='mehrbansoroosh@gmail.com';const isOwnerUser=u=>!!(u&&!u.isAnonymous&&u.emailVerified&&u.email===OWNER_EMAIL);
+function adminCheck(){if(!P.get('admin')||!S.meta)return false;if(B.mode==='local')return !!(S.meta.adminToken&&ls.get('cc36-admin-'+CODE)===S.meta.adminToken);return isOwnerUser(B.user())}
+function showErr(e){$('#app').insertAdjacentHTML('afterbegin',`<div class="warn">Connection problem: ${esc(e&&e.message||e)}.</div>`)}
+
+/* ---------- state ---------- */
+let B,S={},PID=null,IS_ADMIN=false,lastKey='',adminSel=null,indep=[false,false,false],CONN=false;
+const pend={};
+const draft=JSON.parse(ss.get('cc36-draft-'+CODE)||'{}');
+const saveDraft=()=>ss.set('cc36-draft-'+CODE,JSON.stringify(draft));
+async function send(kind,path,val){pend[kind]='sending';lastKey='';render();
+ try{await B.set(path,val);pend[kind]='ok'}catch(e){pend[kind]='err';showErr(e)}lastKey='';render()}
+function setConn(c){CONN=c;const el=$('#conn');el.classList.remove('hide');el.className='pill '+(c?'ok':'bad');el.textContent=c?'● connected':'● reconnecting…'}
+
+/* ---------- landing ---------- */
+async function landing(){
+ $('#mode').textContent=window.FIREBASE_CONFIG?'online':'local mode';
+ $('#app').innerHTML=`<div class="card hero"><h1>Dutch capital markets 2036</h1><p class="mute">Co-creation session · 20 trends · impact and uncertainty · scenario matrix · stories · backcasting</p></div>
+ <div class="grid3"><div class="card"><h2>Join a session</h2><p class="mute">Scan the QR code on the facilitator's screen, or type the session code.</p>
+ <div class="row"><input id="jc" type="text" placeholder="Session code" style="max-width:220px;text-transform:uppercase"><button class="pri" id="jb">Join</button></div></div>
+ <div class="card"><h2>Test it on your own</h2><p class="mute">Go through all 8 steps alone, without a facilitator. Your answers are sent to the organiser.</p>
+ <div class="row"><input id="tn" type="text" maxlength="40" placeholder="Your name and role" style="max-width:220px"><input id="tp" type="password" placeholder="Password" style="max-width:140px"><button class="pri" id="tb">Start test</button></div><div id="tm" class="small mute" style="margin-top:8px"></div></div>
+ <div class="card admin"><h2>Facilitator</h2><p class="mute">Start a new session (facilitator Google account only).</p><button class="pri" id="nb">Start new session</button><div id="nbm" class="small mute" style="margin-top:8px"></div></div></div>`;
+ $('#tb').onclick=async()=>{const n=$('#tn').value.trim(),pw=$('#tp').value.trim();if(!n||!pw){$('#tm').textContent='Type your name and the password.';return}
+  const btn=$('#tb');btn.disabled=true;$('#tm').textContent='Starting your test session…';const code=rid(6);
+  try{const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);await b.claim(pw);const uid=b.mode==='online'?b.user().uid:rid(10);if(b.mode!=='online')ss.set('cc36-pid-'+code,uid);
+   await b.set('meta',{stage:'score',created:Date.now(),solo:uid});await b.set('people/'+uid,{name:n.slice(0,40),t:Date.now(),solo:true});location.search='?s='+code}
+  catch(e){btn.disabled=false;$('#tm').textContent=/no-places/.test(e.message)?'All test places are used. Ask the organiser for more.':/wrong-password/.test(e.message)?'Wrong password.':'Could not start: '+(e.message||e)}};
+ $('#jb').onclick=()=>{const c=$('#jc').value.trim().toUpperCase();if(c)location.search='?s='+encodeURIComponent(c)};
+ $('#nb').onclick=async()=>{const btn=$('#nb');btn.disabled=true;$('#nbm').textContent='Creating the session… this can take up to 15 seconds.';
+  const code=rid(6);
+  try{const b=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,code):Local(code);let meta={stage:'lobby',created:Date.now()};
+   if(b.mode==='local'){const tok=rid(16);ls.set('cc36-admin-'+code,tok);meta.adminToken=tok}
+   else{let u=b.user();if(!isOwnerUser(u)){$('#nbm').textContent='Sign in with the facilitator Google account…';u=await b.google()}if(!isOwnerUser(u))throw new Error('permission denied');meta.owner=u.uid}
+   await b.set('meta',meta);location.search='?s='+code+'&admin=1'}
+  catch(e){btn.disabled=false;$('#nbm').textContent=/permission|denied/i.test(e.message||'')?'Only the facilitator account can start a session.':'Could not create the session: '+(e.message||e)}};
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+ if(!CODE)return landing();
+ try{B=window.FIREBASE_CONFIG?await Fire(window.FIREBASE_CONFIG,CODE):Local(CODE)}catch(e){$('#app').innerHTML='';showErr(e);return}
+ $('#mode').textContent=(B.mode==='online'?'session ':'local · ')+CODE;
+ B.onConn(setConn);
+ PID=B.mode==='online'?B.user().uid:ss.get('cc36-pid-'+CODE);
+ B.on(st=>{S=st||{};IS_ADMIN=adminCheck();if(P.get('admin')&&!IS_ADMIN&&B.mode==='online'&&S.meta)return adminGate();render()});
+}
+function adminGate(){stageBar(S.meta.stage||'lobby');const u=B.user();$('#app').innerHTML=`<div class="card admin"><h2>Facilitator sign-in</h2><p class="mute">${u&&!u.isAnonymous?'This Google account is not the facilitator account.':'Sign in with the facilitator Google account to run this session.'}</p><button class="pri" id="gs">Sign in with Google</button> <a href="?s=${esc(CODE)}">Join as participant instead</a></div>`;
+ $('#gs').onclick=async()=>{try{await B.google();PID=B.user().uid;IS_ADMIN=adminCheck();lastKey='';IS_ADMIN?render():adminGate()}catch(e){showErr(e)}}
+}
+
+/* ---------- aggregation ---------- */
+const people=()=>Object.entries(S.people||{});
+const doneOf=k=>Object.entries(S[k]||{}).filter(([p,v])=>v&&v.done);
+function agg(){const subs=doneOf('scores');
+ return TR.map(t=>{const I=[],U=[];subs.forEach(([p,v])=>{const r=v[t.id];if(r&&r.i&&r.u){I.push(r.i);U.push(r.u)}});
+  const mi=mean(I),mu=mean(U);return {t,n:I.length,mi,mu,iu:mi!=null&&mu!=null?mi*mu:null,sd:Math.max(sd(I),sd(U))}})
+ .sort((a,b)=>(b.iu??-1)-(a.iu??-1)||(b.mu??-1)-(a.mu??-1))}
+function tieInfo(rows){if(rows.length<3||rows[1].iu==null||rows[2].iu==null)return null;const r=v=>Math.round(v*100);
+ if(r(rows[1].iu)!==r(rows[2].iu))return null;
+ if(r(rows[1].mu)!==r(rows[2].mu))return {type:'broken',a:rows[1].t.id,b:rows[2].t.id};
+ return {type:'true',ids:rows.filter(x=>x.iu!=null&&r(x.iu)===r(rows[1].iu)).map(x=>x.t.id)}}
+function axes(){const a=S.meta&&S.meta.axes;return a&&TBY[a.x]&&TBY[a.y]?{X:TBY[a.x],Y:TBY[a.y]}:null}
+function quads(){const a=axes();if(!a)return null;const X=a.X,Y=a.Y;
+ const mk=(xi,yi)=>({x:X.poles[xi],y:Y.poles[yi],xe:X.pe[xi],ye:Y.pe[yi],feat:[X.poles[xi][1],Y.poles[yi][1]],xi,yi});
+ return {A:mk(0,1),B:mk(1,1),C:mk(0,0),D:mk(1,0)}}
+function notesOf(q){return doneOf('quad').map(([p,v])=>v[q]).filter(Boolean)}
+function nameOptions(q){const seen=new Map();notesOf(q).forEach(v=>{const n=(v.name||'').trim();if(n&&!seen.has(n.toLowerCase()))seen.set(n.toLowerCase(),n)});return [...seen.values()]}
+function voteResults(){const vs=doneOf('votes');const out={};
+ QS.forEach(q=>{const cnt={};const tot=[];const per=[[],[],[],[],[]];
+  notesOf(q).forEach(v=>{const n=(v.name||'').trim();if(n)cnt[n]=(cnt[n]||0)+1});vs.forEach(([p,v])=>{const c=v.crit&&v.crit[q];if(c){let s=0,ok=true;for(let i=0;i<5;i++){const x=c['c'+i];if(!x)ok=false;else{s+=x;per[i].push(x)}}if(ok)tot.push(s)}});
+  const max=Math.max(0,...Object.values(cnt));const winners=Object.keys(cnt).filter(k=>cnt[k]===max&&max>0);
+  const pick=S.meta&&S.meta.pick&&S.meta.pick.names&&S.meta.pick.names[q];
+  out[q]={cnt,winners,name:pick&&winners.includes(pick)?pick:(winners.length?winners.slice().sort()[0]:null),score:mean(tot),per:per.map(mean),n:tot.length}});
+ const sc=QS.filter(q=>out[q].score!=null);const r=v=>Math.round(v*100);
+ const pk=(S.meta&&S.meta.pick)||{};
+ const hi=sc.length?Math.max(...sc.map(q=>out[q].score)):null;
+ const nsC=sc.filter(q=>r(out[q].score)===r(hi));const ns=nsC.length===1?nsC[0]:(nsC.includes(pk.ns)?pk.ns:null);
+ const rest=sc.filter(q=>q!==ns);const lo=rest.length?Math.min(...rest.map(q=>out[q].score)):null;
+ const bhC=ns?rest.filter(q=>r(out[q].score)===r(lo)):[];const bh=bhC.length===1?bhC[0]:(bhC.includes(pk.bh)?pk.bh:null);
+ return {q:out,nsC,bhC,ns,bh,n:vs.length}}
+function runoffCount(kind,opts){const v=(S.runoff&&S.runoff[kind])||{};const c={};opts.forEach(o=>c[o]=0);Object.values(v).forEach(q=>{if(q in c)c[q]++});return {c,n:Object.keys(v).length}}
+const qLabel=(q,vr)=>vr.q[q].name||('Scenario '+q);
+const roleOf=(q,vr)=>vr.ns===q?'ns':vr.bh===q?'bh':'in';
+
+/* ---------- visuals ---------- */
+const COL={D1:'#2563eb',D6:'#0f9f6e',ctx:'#a16207'};
+function bar(v,max,col){return `<div class="bar"><i style="width:${v==null?0:Math.round(v/max*100)}%;background:${col}"></i></div>`}
+function chart(rows,opts={}){const {ours=false,sel=[],top=6,only=false}=opts;const W=600,H=460,x=v=>64+(v-1)*120,y=v=>400-(v-1)*88;let g='';
+ for(let i=1;i<=5;i++){g+=`<line x1="${x(i)}" y1="44" x2="${x(i)}" y2="400" stroke="#e7eaee"/><line x1="64" y1="${y(i)}" x2="544" y2="${y(i)}" stroke="#e7eaee"/><text x="${x(i)}" y="422" text-anchor="middle" font-size="13" fill="#5d6470">${i}</text><text x="50" y="${y(i)+4}" text-anchor="end" font-size="13" fill="#5d6470">${i}</text>`}
+ g+=`<rect x="${x(3.5)}" y="44" width="${x(5)-x(3.5)+12}" height="${y(3.5)-44}" rx="10" fill="#fff1ea"/><text x="556" y="60" text-anchor="end" font-size="12" fill="#ff4f00" font-weight="600">critical uncertainties</text>`;
+ g+=`<text x="304" y="452" text-anchor="middle" font-size="13.5" font-weight="600">Impact by 2036 →</text><text x="16" y="222" transform="rotate(-90 16 222)" text-anchor="middle" font-size="13.5" font-weight="600">Uncertainty →</text>`;
+ const topIds=rows.filter(r=>r.mi!=null).slice(0,top).map(r=>r.t.id);
+ const jit=s=>((s.charCodeAt(0)*7+s.charCodeAt(1)*13)%13-6);
+ rows.forEach(r=>{if(r.mi==null)return;const isTop=topIds.includes(r.t.id),on=sel.includes(r.t.id);if(only&&!isTop&&!on)return;
+  const cx=x(r.mi)+jit(r.t.id)*.7,cy=y(r.mu)+jit(r.t.id[1]+r.t.id[0])*.7;
+  const tt=`${r.t.id} · ${r.t.t}\nGroup: impact ${f1(r.mi)}, uncertainty ${f1(r.mu)} (n=${r.n})\nOurs: impact ${r.t.i}, uncertainty ${r.t.u}`;
+  if(ours&&isTop){g+=`<line x1="${cx}" y1="${cy}" x2="${x(r.t.i)}" y2="${y(r.t.u)}" stroke="${COL[r.t.cl]}" stroke-dasharray="3 3" opacity=".6"/><circle cx="${x(r.t.i)}" cy="${y(r.t.u)}" r="9" fill="#fff" stroke="${COL[r.t.cl]}" stroke-width="2" ${tipAttr(tt)}/>`}
+  if(isTop||on)g+=`<g ${tipAttr(tt)} style="cursor:help"><circle cx="${cx}" cy="${cy}" r="${on?17:15}" fill="${COL[r.t.cl]}" stroke="${on?'#ff4f00':'#fff'}" stroke-width="${on?3.5:2}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${r.t.id}</text></g>`;
+  else g+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${COL[r.t.cl]}" opacity=".35" ${tipAttr(tt)} style="cursor:help"/>`});
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg>
+ <div class="small mute">${only?'Filled = group, white = ours, dashed line = gap. Hover for details.':`Big circles = top ${top} by impact × uncertainty; small dots = the other trends. ${ours?'White circles = our own scores (dashed line = gap). ':''}Hover or tap a circle for its name and scores.`}</div>`}
+function scene(q,Q,role,name,score){const pal={ns:['#0b3d33','#19a37a','#ffd27a'],bh:['#0d0b17','#3a2b5e','#8b5cf6'],in:['#14284b','#2f6db3','#ffb38a']}[role];
+ const up=score==null?0:(score-13)/12;const pts=[];for(let i=0;i<=10;i++){pts.push(`${40+i*52},${210-i*up*9+Math.sin(i*1.7+q.charCodeAt(0))*12}`)}
+ return `<svg class="scene" viewBox="0 0 600 300" role="img" aria-label="${esc(name)}"><defs><linearGradient id="sky${q}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>
+ <rect width="600" height="300" fill="url(#sky${q})"/><circle cx="500" cy="70" r="34" fill="${pal[2]}" opacity="${role==='bh'?.35:.85}"/>
+ <polyline points="${pts.join(' ')}" fill="none" stroke="${pal[2]}" stroke-width="4" stroke-linejoin="round" opacity=".9"/>
+ <path d="M0 300V250h30v-18l14-16 14 16v18h24v-30l18-20 18 20v30h26v-14l12-14 12 14v14h28v-40l20-22 20 22v40h24v-24l14-16 14 16v24h28v-34l18-20 18 20v34h26v-18l12-14 12 14v18h30v-46l22-24 22 24v46h26v-28l16-18 16 18v28h30v-36l18-20 18 20v36h30v-20l14-14 14 14v20h30V300z" fill="#000" opacity=".35"/>
+ <text x="150" y="150" font-size="92" text-anchor="middle">${Q.xe}</text><text x="300" y="150" font-size="44" text-anchor="middle" fill="#fff" opacity=".85">+</text><text x="450" y="160" font-size="92" text-anchor="middle">${Q.ye}</text>
+ <text x="24" y="40" font-size="22" font-weight="800" fill="#fff">${esc(name)}</text><text x="24" y="64" font-size="14" fill="#fff" opacity=".85">${esc(Q.x[0])} + ${esc(Q.y[0])}</text></svg>`}
+
+
+/* ---------- AI stories and images (Pollinations, free, no account) ---------- */
+const STYLE={ns:'hopeful warm morning light, soft greens and gold',bh:'dark ominous night, cold purple and grey haze',in:'overcast daylight, cool blue tones'};
+const BASE_STYLE='cinematic editorial illustration, Amsterdam in 2036, canal houses and a modern trading floor, people at work, highly detailed, no text, no letters, no logos';
+const imgUrl=(p,role,seed)=>'https://image.pollinations.ai/prompt/'+encodeURIComponent(p+', '+BASE_STYLE+', '+STYLE[role])+'?width=1024&height=576&nologo=true&model=flux&seed='+seed+'&referrer=cc2036';
+const sleep=t=>new Promise(r=>setTimeout(r,t));
+const STORY_SYS="You are a foresight storyteller for a co-creation workshop about traders and analysts in Dutch capital markets in 2036. Write a short, vivid, plausible scenario story. Storytelling rules: one named protagonist who is a trader or analyst in Amsterdam; one concrete moment in their working day; sensory detail; a tension or dilemma that comes from the scenario drivers; a turning point; a closing image that sums up this future. Show, don't tell. Every element must follow from the two drivers and the participants' notes; do not contradict them. Do not invent statistics, real companies or real people. British English, present tense, 180-230 words, 3 short paragraphs. Return ONLY JSON: {\"title\":\"...\",\"story\":\"...\",\"image_prompt\":\"one English sentence describing a cinematic editorial illustration of the key scene of the story, no text, no logos, no real people\",\"film\":[{\"line\":\"one or two short narration sentences\",\"scene\":\"one scene type\",\"key\":\"max 4 words shown on screen\",\"icon\":\"one emoji that shows the main object or action of this line\"}]}. The film array is the same story retold as a one-minute voice-over for a warm, calm, deep documentary narrator: 6 to 8 beats, 100-120 words in total, third person, present tense, short sentences, ending on the closing image. Pick for each beat the scene that shows what the line says: city (Amsterdam skyline), commute (travelling to work along a canal), desk (the protagonist at the trading desk), client (a client call or message; add \"msg\", the client's words, max 8 words), team (colleagues on the trading floor), ai (AI models at work), data (data feeds, shared or private), money (where Dutch savings flow), market (prices and liquidity), regulator (the supervisor or rules), change (how the work differs from 2026; add \"then\" and \"now\", max 6 words each), dilemma (the protagonist's choice; add \"a\" and \"b\", the two options, max 4 words each). Start with city or commute and end with city. Use dilemma once.";
+const CAST={A:'Sanne, a senior equity trader',B:'Yusuf, a junior quantitative analyst',C:'Lotte, a rates and bond trader',D:'Mehmet, a sell-side research analyst'};
+const LOOK={A:'a Dutch woman in her late forties, senior equity trader, smart business clothes',B:'a man in his late twenties, junior quantitative analyst, smart casual clothes',C:'a woman in her late thirties, bond trader, business clothes',D:'a man in his forties with a short beard, research analyst, shirt and blazer'};
+function storyInput(q,Q,vr){const role=roleOf(q,vr);const r=vr.q[q];const a=axes();const notes=notesOf(q).map(v=>v.note).filter(Boolean).map(n=>n.slice(0,300)).slice(0,10);
+ const per=r.per.map((v,i)=>[v,i]).filter(x=>x[0]!=null).sort((x,y)=>y[0]-x[0]);
+ const OPEN={A:'Open with a sound or a line of dialogue.',B:'Open in the middle of an incident.',C:'Open with a small personal detail outside the office.',D:'Open with a client conversation.'};
+ return `Protagonist: ${CAST[q]} (use exactly this person; no other protagonist names). ${OPEN[q]} Do not start with a clock time.\nScenario name: ${qLabel(q,vr)} (${role==='ns'?'North Star: the future the group prefers':role==='bh'?'Black Hole: the future the group fears most':'Insight scenario: a possible future between the two extremes'}).
+Axis 1 (${a.X.t}): this future has "${Q.x[0]}" — ${Q.x[1]}
+Axis 2 (${a.Y.t}): this future has "${Q.y[0]}" — ${Q.y[1]}
+Participants' notes about this future: ${notes.length?notes.map(n=>'"'+n+'"').join(' '):'(none)'}
+${r.score!=null?`Group score ${r.score.toFixed(1)}/25; strongest on ${CRIT[per[0][1]]}, weakest on ${CRIT[per[per.length-1][1]]}.`:''}`}
+function parseStory(txt,q,Q,vr){let t=String(txt||'').replace(/```json|```/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');
+ try{const j=JSON.parse(t.slice(a,b+1));if(j.story)return {title:String(j.title||qLabel(q,vr)).slice(0,120),story:String(j.story).slice(0,3000),prompt:String(j.image_prompt||'').slice(0,400)||(Q.x[0]+' and '+Q.y[0]+' on a trading floor'),film:(Array.isArray(j.film)?j.film:[]).filter(x=>x&&x.line).slice(0,10).map(x=>({line:String(x.line).slice(0,300),scene:String(x.scene||''),key:String(x.key||'').slice(0,32),then:String(x.then||'').slice(0,60),now:String(x.now||'').slice(0,60),a:String(x.a||'').slice(0,30),b:String(x.b||'').slice(0,30),icon:String(x.icon||'').slice(0,8),msg:String(x.msg||'').slice(0,60)}))}}catch(e){}
+ return {title:qLabel(q,vr),story:t.slice(0,3000),prompt:Q.x[0]+' and '+Q.y[0]+' on an Amsterdam trading floor'}}
+async function aiStory(q,Q,vr){let last='';
+ for(let i=0;i<6;i++){if(i)await sleep(/40[29]/.test(last)?20000*i:6000*i);
+  try{const r=await fetch('https://text.pollinations.ai/openai?referrer=cc2036',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:STORY_SYS},{role:'user',content:storyInput(q,Q,vr)}],response_format:{type:'json_object'}})});
+   if(!r.ok){last='HTTP '+r.status;continue}const j=await r.json();const c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c){last='empty answer';continue}return parseStory(c,q,Q,vr)}catch(e){last=e.message||String(e)}}
+ throw new Error(last||'AI service did not answer')}
+async function aiImage(prompt,role,seed){let last='';
+ for(let i=0;i<6;i++){if(i)await sleep(/40[29]/.test(last)?20000*i:6000*i);
+  try{const r=await fetch(imgUrl(prompt,role,seed));if(!r.ok){last='HTTP '+r.status;continue}const bl=await r.blob();const bm=await createImageBitmap(bl);
+   const W=960,H=Math.round(bm.height*W/bm.width);const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(bm,0,0,W,H);return c.toDataURL('image/jpeg',.72)}catch(e){last=e.message||String(e)}}
+ throw new Error(last||'image service did not answer')}
+let genRunning=false;
+async function genStories(onlyQ){if(genRunning)return;const Q=quads(),vr=voteResults();if(!Q||!vr.ns||!vr.bh)return;genRunning=true;
+ const order=[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh];
+ for(const q of order){if(onlyQ&&q!==onlyQ)continue;const cur=S.meta&&S.meta.stories&&S.meta.stories[q];if(!onlyQ&&cur&&(cur.status==='ok'||(/writing|painting/.test(cur.status)&&Date.now()-(cur.ts||0)<300000)))continue;
+  await B.set('meta/stories/'+q,{status:'writing',ts:Date.now()});
+  try{const res=await aiStory(q,Q[q],vr);const seed=Math.floor(Math.random()*1e6);await B.set('meta/stories/'+q,{status:'ok',...res,seed,role:roleOf(q,vr)})}
+  catch(e){await B.set('meta/stories/'+q,{status:'error',msg:String(e.message||e).slice(0,200)})}
+  await sleep(4000)}
+ for(const q of order){if(onlyQ&&q!==onlyQ)continue;const st=storyOf(q);if(!st||st.status!=='ok'||!st.prompt||(S.img&&S.img[q])||sceneTried.has(q+st.seed))continue;sceneTried.add(q+st.seed);
+  try{const img=await aiImage(st.prompt+'. Main character: '+LOOK[q]+', adult professional',st.role||roleOf(q,vr),st.seed||1);await B.set('img/'+q,img)}catch(e){}await sleep(15000)}
+ genRunning=false}
+const sceneTried=new Set();
+function storyOf(q){return S.meta&&S.meta.stories&&S.meta.stories[q]}
+/* ---------- 1-minute motion-graphics film: vector animation + AI narrator (Kokoro, free, in-browser) + generated music ---------- */
+const FW=1280,FH=720,SCN=['city','commute','desk','client','team','ai','data','money','market','regulator','change','dilemma'];
+const VOICE={id:'am_michael',speed:.9,rate:.94};
+const PAL={ns:{b1:'#06283d',b2:'#0e5e6f',ac:'#3ddc97',wa:'#ffd166',hi:'#e8fff6',dim:'#7fa9a0'},in:{b1:'#10163a',b2:'#2b3a7a',ac:'#7fb0ff',wa:'#f4a261',hi:'#eef3ff',dim:'#8d97c4'},bh:{b1:'#0d0410',b2:'#3a0c26',ac:'#ff4d6d',wa:'#b388ff',hi:'#ffe8ee',dim:'#9a7287'}};
+const LOOKS={A:{skin:'#e8b894',hair:'#7a5c45',long:true,suit:'#2d3a5a',beard:false},B:{skin:'#c98e62',hair:'#1d1a18',long:false,suit:'#3b4252',beard:false},C:{skin:'#f0c9a5',hair:'#b5651d',long:true,suit:'#4a3b5a',beard:false},D:{skin:'#a86f4b',hair:'#2a2420',long:false,suit:'#263247',beard:true}};
+const E={io:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,out:t=>1-Math.pow(1-t,3),back:t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pr=(t,a,b)=>cl((t-a)/(b-a));
+function rng(s){s=(s%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function tx(g,s,x,y,font,col,al='center',a=1){if(!s)return;g.save();g.globalAlpha*=a;g.font=font;g.fillStyle=col;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y);g.restore()}
+function wrap(g,s,maxW){const w=String(s||'').split(/\s+/),out=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(g.measureText(t).width>maxW&&cur){out.push(cur);cur=x}else cur=t}if(cur)out.push(cur);return out}
+function bgGrad(g,P,t){const gr=g.createLinearGradient(0,0,0,FH);gr.addColorStop(0,P.b1);gr.addColorStop(1,P.b2);g.fillStyle=gr;g.fillRect(0,0,FW,FH);
+ const r=rng(7);g.save();for(let i=0;i<46;i++){const x=(r()*FW+t*(8+r()*14))%FW,y=(r()*FH+Math.sin(t*.6+i)*6);g.globalAlpha=.08+.12*r();g.fillStyle=P.hi;g.beginPath();g.arc(x,y,1+2*r(),0,7);g.fill()}g.restore()}
+function iconPop(g,P,ic,lt){if(!ic)return;const a=E.back(pr(lt,.35,1.05));if(a<=0)return;g.save();g.translate(1160,90);g.scale(a,a);g.rotate(Math.sin(lt*1.5)*.06);g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(0,0,56,0,7);g.fill();g.strokeStyle=P.ac;g.lineWidth=3;g.stroke();tx(g,ic,0,3,'60px system-ui','#fff');g.restore()}
+function keyText(g,P,s,lt){if(!s)return;const a=E.out(pr(lt,.15,.8));g.save();g.font='800 46px system-ui,sans-serif';const w=g.measureText(s).width;
+ g.globalAlpha=a;g.fillStyle='rgba(0,0,0,.35)';rr(g,FW/2-w/2-26,48,w+52,72,36);g.fill();g.fillStyle=P.ac;g.fillRect(FW/2-w/2,112,w*E.io(pr(lt,.4,1.2)),4);
+ tx(g,s,FW/2,85+(1-a)*18,'800 46px system-ui,sans-serif','#fff');g.restore()}
+/* ---- characters ---- */
+function personBack(g,x,y,s,L,t,typing=1){g.save();g.translate(x,y);g.scale(s,s);
+ g.fillStyle='#161a26';rr(g,-78,18,156,170,30);g.fill();
+ g.fillStyle=L.skin;for(const sd of[-1,1]){const k=Math.sin(t*9+(sd>0?1.7:0))*6*typing;g.save();g.translate(sd*70,70);g.rotate(sd*-.9);rr(g,-11,-60+k,22,80,11);g.fill();g.restore()}
+ g.fillStyle=L.suit;g.beginPath();g.moveTo(-88,150);g.quadraticCurveTo(-90,24,0,14);g.quadraticCurveTo(90,24,88,150);g.closePath();g.fill();
+ g.fillStyle=L.skin;rr(g,-15,-18,30,36,8);g.fill();const hb=Math.sin(t*1.1)*4;
+ g.beginPath();g.ellipse(hb,-58,40,46,0,0,7);g.fill();g.fillStyle=L.hair;
+ if(L.long){g.beginPath();g.ellipse(hb,-62,44,48,0,0,7);g.fill();rr(g,hb-44,-62,88,78,30);g.fill()}else{g.beginPath();g.ellipse(hb,-64,41,40,0,0,7);g.fill()}
+ g.restore()}
+function personFront(g,x,y,s,L,t,worried=0){g.save();g.translate(x,y);g.scale(s,s);
+ g.fillStyle=L.suit;g.beginPath();g.moveTo(-120,190);g.quadraticCurveTo(-118,60,0,48);g.quadraticCurveTo(118,60,120,190);g.closePath();g.fill();
+ g.fillStyle='#e9edf5';g.beginPath();g.moveTo(-26,52);g.lineTo(0,100);g.lineTo(26,52);g.closePath();g.fill();
+ g.fillStyle=L.skin;rr(g,-17,10,34,44,10);g.fill();
+ if(L.long){g.fillStyle=L.hair;rr(g,-66,-84,132,170,52);g.fill()}
+ g.fillStyle=L.skin;g.beginPath();g.ellipse(0,-30,48,58,0,0,7);g.fill();
+ g.fillStyle=L.hair;g.beginPath();g.ellipse(0,-66,52,30,0,Math.PI,Math.PI*2);g.fill();g.beginPath();g.ellipse(L.long?-14:0,-74,L.long?56:50,L.long?28:22,L.long?-.35:-.15,0,7);g.fill();if(L.long){g.fillStyle='#ffd166';for(const sd of[-1,1]){g.beginPath();g.arc(sd*49,-14,5,0,7);g.fill()}}
+ const look=Math.sin(t*.9)*6,bl=(t%3.6)<.12?.15:1;g.fillStyle='#1b1b22';
+ for(const sd of[-1,1]){g.beginPath();g.ellipse(sd*18+look,-30,5,6*bl,0,0,7);g.fill();g.save();g.strokeStyle=L.hair;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(sd*10+look,-44-(worried?sd*-3:0));g.lineTo(sd*28+look,-46+(worried?sd*-3:0)*-1);g.stroke();g.restore()}
+ g.strokeStyle='#7a3f35';g.lineWidth=3.5;g.lineCap='round';g.beginPath();if(worried){g.moveTo(-12,2);g.quadraticCurveTo(0,-4,12,2)}else{g.moveTo(-12,-2);g.quadraticCurveTo(0,6,12,-2)}g.stroke();
+ if(L.beard){g.fillStyle=L.hair;g.globalAlpha=.85;g.beginPath();g.ellipse(0,0,40,30,0,0,Math.PI);g.fill();g.globalAlpha=1;g.strokeStyle=L.skin;g.lineWidth=3;g.beginPath();g.moveTo(-10,4);g.quadraticCurveTo(0,8,10,4);g.stroke()}
+ g.restore()}
+function miniPerson(g,x,y,s,L,t,col){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=col||L.suit;rr(g,-26,-10,52,70,18);g.fill();g.fillStyle=L.skin;g.beginPath();g.arc(0,-34,20,0,7);g.fill();g.fillStyle=L.hair;g.beginPath();g.arc(0,-40,20,Math.PI,0);g.fill();if(L.long){rr(g,-21,-42,10,34,5);g.fill();rr(g,11,-42,10,34,5);g.fill()}g.restore()}
+/* ---- scenery ---- */
+function skyline(g,P,t,y0,alpha=1,lit=1){const r=rng(11);g.save();g.globalAlpha=alpha;let x=-40-((t*10)%160);
+ while(x<FW+80){const w=70+r()*50,h=150+r()*130,ty=r();const c=r()<.5?'#1c2238':'#232a44';g.fillStyle=c;g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0-h);
+  if(ty<.33){const st=w/5;for(let i=0;i<5;i++){const yy=y0-h-(i<3?i:4-i)*16;g.lineTo(x+i*st,yy);g.lineTo(x+(i+1)*st,yy)}}else if(ty<.66){g.quadraticCurveTo(x+w/2,y0-h-70,x+w,y0-h)}else{g.lineTo(x+w/2,y0-h-46);g.lineTo(x+w,y0-h)}
+  g.lineTo(x+w,y0);g.closePath();g.fill();
+  for(let wy=y0-h+24;wy<y0-20;wy+=34)for(let wx=x+12;wx<x+w-18;wx+=22){const on=Math.sin(wx*3.1+wy*1.7+Math.floor(t*.7+wx))>.15;g.fillStyle=on&&lit?P.wa:'#2d3554';g.globalAlpha=alpha*(on?.85:.6);g.fillRect(wx,wy,11,16)}g.globalAlpha=alpha;x+=w+4}
+ g.restore()}
+function water(g,P,t,y0){g.fillStyle='#0a1020';g.fillRect(0,y0,FW,FH-y0);g.save();g.strokeStyle=P.wa;for(let i=0;i<26;i++){const y=y0+12+i*9,o=Math.sin(t*1.3+i)*30;g.globalAlpha=.12+.1*Math.sin(t+i);g.lineWidth=2;g.beginPath();g.moveTo(200+o+i*13%400,y);g.lineTo(380+o+i*13%400,y);g.moveTo(760-o+i*7%300,y);g.lineTo(900-o+i*7%300,y);g.stroke()}g.restore()}
+/* ---- scenes: (g,P,lt,d,o) ---- */
+const SC={
+ city(g,P,lt,d,o){bgGrad(g,P,lt);const rise=E.out(pr(lt,0,Math.min(6,d)));
+  if(o.role==='bh'){g.fillStyle='#ff4d6d';g.globalAlpha=.85;g.beginPath();g.arc(980,250-rise*60,58,0,7);g.fill();g.globalAlpha=1}else{const gr=g.createRadialGradient(960,430-rise*150,10,960,430-rise*150,220);gr.addColorStop(0,o.role==='ns'?'#fff3c4':'#ffd6a5');gr.addColorStop(.25,o.role==='ns'?P.wa:'#f4a261');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(600,100,720,620)}
+  skyline(g,P,lt,520,1);water(g,P,lt,520);
+  for(let i=0;i<4;i++){const x=(lt*70+i*340)%(FW+200)-100,y=180+i*40+Math.sin(lt*2+i)*8;g.fillStyle='#cfd8ff';g.globalAlpha=.8;g.fillRect(x-14,y,28,4);g.fillStyle=o.role==='bh'?'#ff4d6d':P.ac;g.globalAlpha=(lt*3+i)%1<.5?1:.2;g.beginPath();g.arc(x,y+8,3,0,7);g.fill();g.globalAlpha=1}
+  keyText(g,P,o.key,lt)},
+ desk(g,P,lt,d,o){const gr=g.createLinearGradient(0,0,0,FH);gr.addColorStop(0,'#141a2e');gr.addColorStop(1,'#0b0f1c');g.fillStyle=gr;g.fillRect(0,0,FW,FH);
+  g.save();g.globalAlpha=.5;rr(g,90,40,1100,300,14);g.clip();g.fillStyle=P.b2;g.fillRect(90,40,1100,300);skyline(g,P,lt*.4,340,.9,1);g.restore();
+  const mons=[[150,300,330,210],[505,270,400,250],[930,300,330,210]];
+  mons.forEach(([x,y,w,h],i)=>{g.fillStyle='#05070d';rr(g,x-8,y-8,w+16,h+16,10);g.fill();g.fillStyle='#0c1426';rr(g,x,y,w,h,6);g.fill();g.fillStyle='#05070d';g.fillRect(x+w/2-10,y+h+8,20,40);
+   g.save();rr(g,x,y,w,h,6);g.clip();
+   if(i===0){g.strokeStyle=P.ac;g.lineWidth=3;g.beginPath();for(let k=0;k<=40;k++){const px=x+k*w/40,v=Math.sin((k+lt*6)*.45)*22+Math.sin((k+lt*6)*.13)*30+(o.role==='bh'?(k>28?(k-28)*6*Math.min(1,lt/3):0):-k*.8);k?g.lineTo(px,y+h/2+v):g.moveTo(px,y+h/2+v)}g.stroke();tx(g,'PRICE',x+14,y+18,'700 13px system-ui',P.dim,'left')}
+   if(i===1){tx(g,'AI ASSIST',x+16,y+20,'800 14px system-ui',P.ac,'left');for(let r=0;r<4;r++){const a=pr(lt,.3+r*.5,.6+r*.5);g.globalAlpha=a;g.fillStyle=r===1?'rgba(255,255,255,.12)':'rgba(255,255,255,.05)';rr(g,x+14,y+40+r*46,w-28,36,8);g.fill();g.fillStyle=r%2?'#ff6b6b':P.ac;g.fillRect(x+24,y+52+r*46,10,12);g.fillStyle='#c8d0e6';g.fillRect(x+44,y+54+r*46,(w-150)*(.4+.5*((r*37)%10)/10),8);g.globalAlpha=1}
+    if(o.key2){g.fillStyle=P.ac;g.globalAlpha=.9;rr(g,x+w-190,y+8,176,24,12);g.fill();tx(g,o.key2,x+w-102,y+20,'800 12px system-ui','#06121a');g.globalAlpha=1}}
+   if(i===2){tx(g,'ORDER BOOK',x+14,y+18,'700 13px system-ui',P.dim,'left');for(let r=0;r<8;r++){const v=.3+.6*Math.abs(Math.sin(lt*1.7+r*1.3));g.fillStyle=r<4?'rgba(61,220,151,.75)':'rgba(255,99,120,.75)';g.fillRect(x+w/2-(r<4?v*(w/2-20):0),y+40+r*20,v*(w/2-20),14)}}
+   g.restore()});
+  g.fillStyle='#1d2335';g.fillRect(0,560,FW,160);g.fillStyle='#2a3149';g.fillRect(0,556,FW,10);
+  const tk='  EUR/USD ▲  ·  IDX 10Y ▼  ·  LIQUIDITY ●  ·  VOL ▲  ·  SPREAD ▼  ·  ';g.save();g.font='700 16px system-ui';g.fillStyle=P.wa;g.globalAlpha=.85;const tw=g.measureText(tk).width;for(let k=0;k<3;k++)g.fillText(tk,505-((lt*60)%tw)+k*tw,548);g.restore();
+  personBack(g,640,668,1.1,o.look,lt,1);keyText(g,P,o.key,lt)},
+ ai(g,P,lt,d,o){bgGrad(g,P,lt);const cx=FW/2,cy=380,r=rng(3),N=16,nodes=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2+lt*.08,R=i%2?300:210;nodes.push([cx+Math.cos(a)*R*1.35,cy+Math.sin(a)*R*.8])}
+  g.lineWidth=1.5;nodes.forEach(([x,y],i)=>{g.strokeStyle=P.ac;g.globalAlpha=.25;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();const p=((lt*.6+i*.137)%1),gate=o.human&&p>.55&&((lt+i*.3)%3)<1.6;const pp=gate?.55:p;g.globalAlpha=1;g.fillStyle=gate?'#ffd166':P.ac;g.beginPath();g.arc(cx+(x-cx)*pp,cy+(y-cy)*pp,5,0,7);g.fill();
+   g.fillStyle='#0b1020';g.beginPath();g.arc(x,y,16,0,7);g.fill();tx(g,i%3?'▲':'▼',x,y+1,'700 15px system-ui',i%3?P.ac:'#ff6b78')});g.globalAlpha=1;
+  for(let k=0;k<3;k++){g.strokeStyle=P.ac;g.lineWidth=6-k*1.5;g.globalAlpha=.8-k*.2;g.beginPath();g.arc(cx,cy,70+k*26,lt*(1.2-k*.5)+k,lt*(1.2-k*.5)+k+Math.PI*1.3);g.stroke()}
+  const pulse=1+Math.sin(lt*3)*.06;g.globalAlpha=1;g.fillStyle=P.b1;g.beginPath();g.arc(cx,cy,58*pulse,0,7);g.fill();g.strokeStyle=P.ac;g.lineWidth=3;g.stroke();tx(g,'AI',cx,cy+2,'900 40px system-ui',P.ac);
+  if(o.human){const hx=1150,hy=250;g.strokeStyle='#ffd166';g.lineWidth=4;g.setLineDash([10,8]);g.beginPath();g.ellipse(cx,cy,300*1.35*.6,300*.8*.6,0,0,7);g.stroke();g.setLineDash([]);miniPerson(g,hx,hy,1.6,o.look,lt);tx(g,'human check',hx,hy+80,'700 18px system-ui','#ffd166')}
+  keyText(g,P,o.key,lt)},
+ money(g,P,lt,d,o){bgGrad(g,P,lt);const hubs={nl:[FW/2,450],eu:[300,250],us:[980,250]};
+  const share=o.flow==='eu'?.8:o.flow==='us'?.2:.5;const r=rng(5);
+  for(let i=0;i<60;i++){const toEU=r()<share,[sx,sy]=hubs.nl,[ex,ey]=toEU?hubs.eu:hubs.us,p=(lt*.35+r())%1,mx=(sx+ex)/2+(toEU?-80:80),my=Math.min(sy,ey)-60,
+   x=(1-p)*(1-p)*sx+2*(1-p)*p*mx+p*p*ex,y=(1-p)*(1-p)*sy+2*(1-p)*p*my+p*p*ey;g.globalAlpha=Math.sin(p*Math.PI);g.fillStyle='#ffd166';g.beginPath();g.arc(x,y,9,0,7);g.fill();tx(g,'€',x,y+1,'800 11px system-ui','#7a5200')}g.globalAlpha=1;
+  const hub=(x,y,R,label,col,draw)=>{g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle=col;g.lineWidth=4;g.stroke();draw();tx(g,label,x,y+R+28,'800 20px system-ui','#fff')};
+  hub(...hubs.eu,90,'EUROPE','#4d7dff',()=>{for(let i=0;i<12;i++){const a=i/12*Math.PI*2+lt*.2;tx(g,'★',hubs.eu[0]+Math.cos(a)*52,hubs.eu[1]+Math.sin(a)*52,'700 18px system-ui','#ffd166')}});
+  hub(...hubs.us,90,'US & PRIVATE','#ff8a5b',()=>tx(g,'$',hubs.us[0],hubs.us[1]+4,'900 70px system-ui','#ff8a5b'));
+  hub(...hubs.nl,74,'DUTCH SAVINGS','#ff9f1c',()=>tx(g,'NL',hubs.nl[0],hubs.nl[1]+3,'900 42px system-ui','#ff9f1c'));
+  const bw=300,eu=share;g.fillStyle='#4d7dff';rr(g,FW/2-bw/2,120,bw*eu*E.out(pr(lt,.3,2)),16,8);g.fill();g.fillStyle='rgba(255,255,255,.15)';rr(g,FW/2-bw/2,120,bw,16,8);g.fill();
+  keyText(g,P,o.key,lt)},
+ market(g,P,lt,d,o){bgGrad(g,P,lt);const x0=120,x1=1160,y0=170,y1=560,N=42,shown=Math.floor(N*E.io(pr(lt,0,Math.max(2,d*.8))));const r=rng(9);let v=380;
+  g.strokeStyle='rgba(255,255,255,.08)';for(let i=0;i<6;i++){g.beginPath();g.moveTo(x0,y0+i*78);g.lineTo(x1,y0+i*78);g.stroke()}
+  for(let i=0;i<shown;i++){const vol=o.role==='bh'?(i>26?34:16):o.role==='ns'?16:20;let dv=(r()-.5)*vol*2+(o.role==='ns'?-2.2:o.role==='bh'?(i>26?12:-1.5):-.4);const o1=v,c1=cl(v+dv,y0+10,y1-10);const x=x0+i*(x1-x0)/N;
+   g.strokeStyle=c1<o1?P.ac:'#ff6b78';g.fillStyle=g.strokeStyle;g.lineWidth=2;g.beginPath();g.moveTo(x+9,Math.min(o1,c1)-8);g.lineTo(x+9,Math.max(o1,c1)+8);g.stroke();g.fillRect(x+3,Math.min(o1,c1),14,Math.max(8,Math.abs(c1-o1)));v=c1}
+  if(o.role==='bh'&&shown>28){g.save();for(let k=0;k<40;k++){const ax=(k*97+lt*160)%FW,ay=200+(k*53)%320;g.globalAlpha=.6;tx(g,'➜',ax,ay,'700 22px system-ui','#ff6b78')}g.restore();g.fillStyle='rgba(255,40,80,'+(.12+.1*Math.sin(lt*8))+')';g.fillRect(0,0,FW,FH)}
+  if(o.human&&shown>20){const hx=x0+22*(x1-x0)/N;g.strokeStyle='#ffd166';g.lineWidth=3;g.setLineDash([8,8]);g.beginPath();g.moveTo(hx,y0);g.lineTo(hx,y1);g.stroke();g.setLineDash([]);tx(g,'⏸ human review',hx,y0-18,'700 18px system-ui','#ffd166')}
+  keyText(g,P,o.key,lt)},
+ change(g,P,lt,d,o){const sp=FW/2+(1-E.out(pr(lt,0,1.2)))*FW/2;
+  g.fillStyle='#2b2622';g.fillRect(0,0,FW,FH);const r=rng(4);for(let i=0;i<9;i++){g.fillStyle='#e9dfcf';g.globalAlpha=.7;g.save();g.translate(150+r()*360,360+r()*160);g.rotate((r()-.5)*.5);g.fillRect(-40,-28,80,56);g.restore()}g.globalAlpha=1;
+  g.fillStyle='#3a332d';g.fillRect(80,520,520,16);miniPerson(g,340,450,2,o.look,lt,'#5a5048');g.fillStyle='#1b1b1b';rr(g,390,330,20,44,6);g.fill();
+  tx(g,'2026',320,170,'900 80px system-ui','#cbbfae');tx(g,o.then||'People do the work by hand',320,250,'600 24px system-ui','#e9dfcf');
+  g.save();g.beginPath();g.rect(sp,0,FW-sp,FH);g.clip();bgGrad(g,P,lt);miniPerson(g,960,450,2,o.look,lt);
+  g.strokeStyle=P.ac;g.lineWidth=2;g.fillStyle='rgba(61,220,255,.08)';rr(g,1020,300,200,140,12);g.fill();g.stroke();for(let k=0;k<4;k++){g.fillStyle=P.ac;g.globalAlpha=.5+.5*Math.sin(lt*3+k);g.fillRect(1040,320+k*28,60+((k*53+lt*40)%110),10)}g.globalAlpha=1;
+  tx(g,'2036',960,170,'900 80px system-ui','#fff');tx(g,o.now||'AI does the routine work',960,250,'600 24px system-ui',P.hi);g.restore();
+  g.fillStyle=P.ac;g.fillRect(sp-3,0,6,FH)},
+ dilemma(g,P,lt,d,o){bgGrad(g,P,lt);personFront(g,330,430,2,o.look,lt,1);
+  const opts=[o.a||'Trust the model',o.b||'Pause and check'];const hov=Math.floor(lt/1.4)%2;
+  opts.forEach((s,i)=>{const a=E.back(pr(lt,.3+i*.35,1+i*.35));const x=760+(1-a)*200,y=270+i*150;g.globalAlpha=cl(a);g.fillStyle=i===hov?P.ac:'rgba(255,255,255,.1)';rr(g,x,y,420,110,20);g.fill();g.strokeStyle=P.ac;g.lineWidth=3;g.stroke();
+   tx(g,(i?'B':'A'),x+50,y+55,'900 40px system-ui',i===hov?'#06121a':P.ac);tx(g,s,x+235,y+55,'800 28px system-ui',i===hov?'#06121a':'#fff')});g.globalAlpha=1;
+  const cx=1160,cy=250,f=(lt%d)/d;g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=10;g.beginPath();g.arc(cx,cy,40,0,7);g.stroke();g.strokeStyle='#ffd166';g.beginPath();g.arc(cx,cy,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-f));g.stroke();tx(g,'⏱',cx,cy+2,'700 30px system-ui','#fff');
+  keyText(g,P,o.key,lt)},
+ commute(g,P,lt,d,o){bgGrad(g,P,lt);const gr=g.createRadialGradient(1000,260,10,1000,260,260);gr.addColorStop(0,o.role==='bh'?'rgba(255,77,109,.5)':'rgba(255,209,102,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(600,0,680,560);
+  skyline(g,P,lt*.5,470,1);g.fillStyle='#3b4766';g.fillRect(0,470,FW,26);water(g,P,lt,496);
+  g.strokeStyle='#596690';g.lineWidth=14;g.beginPath();g.arc(640,640,220,Math.PI*1.08,Math.PI*1.92);g.stroke();
+  const x=((lt*130)%(FW+300))-150,y=448,wr=(lt*8);g.save();g.translate(x,y);g.strokeStyle='#e9edf5';g.lineWidth=4;
+  for(const wx of[-34,34]){g.beginPath();g.arc(wx,0,22,0,7);g.stroke();g.beginPath();g.moveTo(wx,0);g.lineTo(wx+Math.cos(wr)*20,Math.sin(wr)*20);g.stroke()}
+  g.beginPath();g.moveTo(-34,0);g.lineTo(-6,-30);g.lineTo(26,-30);g.lineTo(34,0);g.moveTo(-6,-30);g.lineTo(2,0);g.moveTo(26,-30);g.lineTo(30,-42);g.stroke();
+  miniPerson(g,4,-74,.95,o.look,lt);g.fillStyle=P.ac;g.globalAlpha=.9;g.beginPath();g.moveTo(-14,-60);g.quadraticCurveTo(-60,-60+Math.sin(lt*6)*8,-80,-52);g.lineTo(-14,-52);g.fill();g.restore();g.globalAlpha=1;
+  keyText(g,P,o.key,lt)},
+ client(g,P,lt,d,o){bgGrad(g,P,lt);personFront(g,330,440,1.7,o.look,lt,0);
+  const px=760,py=150,pw=380,ph=430;g.fillStyle='#0b0f1c';rr(g,px,py,pw,ph,36);g.fill();g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=3;g.stroke();g.fillStyle='#131a2e';rr(g,px+14,py+40,pw-28,ph-60,20);g.fill();
+  tx(g,'CLIENT',px+pw/2,py+22,'800 14px system-ui',P.dim);const msgs=[o.msg||o.key||'Can you execute this today?','Timing matters. What do you see?'];
+  msgs.forEach((m,i)=>{const a=E.back(pr(lt,.4+i*1.2,1+i*1.2));if(a<=0)return;g.save();g.globalAlpha=cl(a);g.font='600 22px system-ui';const ls=wrap(g,m,pw-170).slice(0,3);const bh=ls.length*30+24,by=py+70+i*140;
+   g.fillStyle=i?'#2b3656':P.ac;rr(g,px+30+(i?60:0),by,pw-120,bh,18);g.fill();ls.forEach((l,k)=>tx(g,l,px+46+(i?60:0),by+26+k*30,'600 22px system-ui',i?'#fff':'#06121a','left'));g.restore()});
+  if(lt>2.6){const dots=Math.floor(lt*3)%4;tx(g,'typing'+'.'.repeat(dots),px+60,py+ph-48,'500 18px system-ui',P.dim,'left')}keyText(g,P,o.key,lt)},
+ team(g,P,lt,d,o){const gr=g.createLinearGradient(0,0,0,FH);gr.addColorStop(0,'#141a2e');gr.addColorStop(1,'#0b0f1c');g.fillStyle=gr;g.fillRect(0,0,FW,FH);
+  const L2=[LOOKS.B,o.look,LOOKS.C,LOOKS.D];[230,500,780,1050].forEach((x,i)=>{g.fillStyle='#05070d';rr(g,x-90,250,180,110,8);g.fill();g.fillStyle='#0c1426';rr(g,x-82,258,164,94,6);g.fill();
+   g.strokeStyle=i===1?P.ac:'#6f7fae';g.lineWidth=2.5;g.beginPath();for(let k=0;k<=20;k++){const yy=305+Math.sin(k*.6+lt*3+i)*14;k?g.lineTo(x-78+k*7.8,yy):g.moveTo(x-78,yy)}g.stroke();
+   miniPerson(g,x,470,1.6,L2[i],lt,i===1?undefined:'#3a4363');if(((lt*.8+i*.7)%3)<1.2){g.fillStyle='rgba(255,255,255,.9)';rr(g,x+20,360,70,34,14);g.fill();tx(g,i%2?'✓':'?',x+55,377,'800 20px system-ui','#14213D')}});
+  g.fillStyle='#1d2335';g.fillRect(0,540,FW,180);keyText(g,P,o.key,lt)},
+ data(g,P,lt,d,o){bgGrad(g,P,lt);const priv=o.dataMode==='private';const sx=180,sy=380;
+  g.fillStyle='rgba(0,0,0,.35)';rr(g,sx-90,sy-90,180,180,24);g.fill();g.strokeStyle=P.ac;g.lineWidth=3;g.stroke();tx(g,'DATA',sx,sy,'900 34px system-ui',P.ac);
+  const tg=priv?[[960,380]]:[[900,200],[1000,380],[900,560]];
+  tg.forEach(([x,y],j)=>{for(let k=0;k<14;k++){const p=((lt*.5+k/14+j*.13)%1);const xx=sx+(x-sx)*p,yy=sy+(y-sy)*p;g.globalAlpha=Math.sin(p*Math.PI);tx(g,String((k*7+j*3)%10),xx,yy,'700 18px monospace',P.hi)}g.globalAlpha=1;
+   g.fillStyle='#05070d';rr(g,x-70,y-48,140,96,10);g.fill();g.strokeStyle=P.ac;g.lineWidth=2;g.stroke();g.beginPath();for(let k=0;k<=12;k++){const yy=y+Math.sin(k*.8+lt*3+j)*16;k?g.lineTo(x-60+k*10,yy):g.moveTo(x-60,yy)}g.stroke()});
+  if(priv){const x=960,y=380,a=E.back(pr(lt,.6,1.3));g.save();g.translate(x,y);g.scale(a,a);g.fillStyle='#ffd166';rr(g,-34,-6,68,54,10);g.fill();g.strokeStyle='#ffd166';g.lineWidth=10;g.beginPath();g.arc(0,-6,24,Math.PI,0);g.stroke();g.restore();tx(g,'PRIVATE FEED',960,470,'800 20px system-ui','#ffd166')}
+  else tx(g,'SHARED, VERIFIED',1000,140,'800 20px system-ui',P.ac);
+  keyText(g,P,o.key,lt)},
+ regulator(g,P,lt,d,o){bgGrad(g,P,lt);const a=E.out(pr(lt,0,1));const bx=380,by=520;g.globalAlpha=a;g.fillStyle='#d9dfef';
+  g.beginPath();g.moveTo(bx-200,by-300);g.lineTo(bx,by-390);g.lineTo(bx+200,by-300);g.closePath();g.fill();g.fillRect(bx-210,by-300,420,22);for(let i=0;i<6;i++)g.fillRect(bx-180+i*70,by-270,30,250);g.fillRect(bx-220,by-24,440,24);
+  tx(g,'SUPERVISOR',bx,by-335,'900 22px system-ui','#14213D');g.globalAlpha=1;
+  const sx=900,sy=330,pul=1+Math.sin(lt*3)*.05;g.save();g.translate(sx,sy);g.scale(pul,pul);g.fillStyle=P.ac;g.beginPath();g.moveTo(0,-110);g.lineTo(95,-70);g.quadraticCurveTo(95,60,0,120);g.quadraticCurveTo(-95,60,-95,-70);g.closePath();g.fill();
+  g.strokeStyle='#06121a';g.lineWidth=14;g.lineCap='round';g.beginPath();g.moveTo(-38,4);g.lineTo(-8,34);g.lineTo(44,-26);g.stroke();g.restore();
+  for(let i=0;i<3;i++){const p=pr(lt,.8+i*.5,1.4+i*.5);g.globalAlpha=p;g.fillStyle='rgba(255,255,255,.1)';rr(g,1040,170+i*90,190,64,12);g.fill();tx(g,'✓',1068,202+i*90,'900 26px system-ui',P.ac);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(1094,196+i*90,110*p,10)}g.globalAlpha=1;
+  keyText(g,P,o.key,lt)},
+ title(g,P,lt,d,o){bgGrad(g,P,lt);skyline(g,P,lt,720,.35,0);const words=String(o.title||'').split(' ');
+  tx(g,o.label,FW/2,250,'800 24px system-ui',P.ac,'center',E.out(pr(lt,0,.6)));g.save();g.font='900 72px system-ui,sans-serif';const tw=g.measureText(o.title).width;let x=FW/2-tw/2;
+  words.forEach((w,i)=>{const a=E.back(pr(lt,.3+i*.18,.9+i*.18));const ww=g.measureText(w+' ').width;g.globalAlpha=cl(a);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(w,x,350+(1-a)*40);x+=ww});g.restore();
+  g.fillStyle=P.ac;g.fillRect(FW/2-tw/2,404,tw*E.io(pr(lt,.8,2)),5);tx(g,'Amsterdam · 2036 · '+o.name,FW/2,450,'500 26px system-ui','#c9d1e6','center',pr(lt,1.2,2))},
+ axes(g,P,lt,d,o){bgGrad(g,P,lt);const m=E.io(pr(lt,1.2,2.6));const lx=360+m*170,rx=920-m*170;
+  [[lx,o.xe,o.xn],[rx,o.ye,o.yn]].forEach(([x,e,n],i)=>{const a=E.back(pr(lt,i*.3,.8+i*.3));g.globalAlpha=cl(a);g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.arc(x,320,110*a,0,7);g.fill();g.strokeStyle=P.ac;g.lineWidth=4;g.stroke();tx(g,e,x,322,'90px system-ui','#fff');
+   g.globalAlpha=cl(a)*(1-m*.6);g.font='700 24px system-ui';wrap(g,n,300).slice(0,2).forEach((l,k)=>tx(g,l,x,470+k*30,'700 24px system-ui','#fff'))});g.globalAlpha=1;
+  tx(g,'+',FW/2,322,'900 60px system-ui',P.ac,'center',pr(lt,.6,1)*(1-m));tx(g,o.name,FW/2,540,'900 54px system-ui','#fff','center',pr(lt,2.4,3.2));tx(g,o.label,FW/2,600,'800 20px system-ui',P.ac,'center',pr(lt,2.6,3.4))},
+ end(g,P,lt,d,o){bgGrad(g,P,lt);skyline(g,P,lt,720,.5,o.role!=='bh');tx(g,o.name,FW/2,300,'900 60px system-ui','#fff','center',pr(lt,0,.8));
+  tx(g,"Story, animation, narrator voice and music generated by AI from the group's input.",FW/2,380,'500 22px system-ui','#c9d1e6','center',pr(lt,.6,1.4));tx(g,'A possible future to discuss, not a forecast.',FW/2,418,'500 22px system-ui','#c9d1e6','center',pr(lt,.8,1.6))}};
+function guessScene(l,i,n){const s=' '+l.toLowerCase()+' ';if(i===n-1)return 'city';
+ if(/bicycle|bike|cycl|walks|commute|train|tram|canal|bridge/.test(s))return 'commute';if(i===0)return 'city';
+ if(/client|call|phone|message|email|asks /.test(s))return 'client';
+ if(/afm|supervis|regulat|rule|compliance|audit/.test(s))return 'regulator';
+ if(/ data|feed|signal|information/.test(s))return 'data';
+ if(/colleague|team|desk next|everyone on the floor/.test(s))return 'team';
+ if(/2026|used to|no longer|years ago|anymore|ten years|a decade/.test(s))return 'change';
+ if(/pension|saving|capital|fund|invest|dollar|abroad|american| us /.test(s))return 'money';
+ if(/ ai |model|algorithm|machine|agent|automat/.test(s))return 'ai';
+ if(/ price|spread|volume|liquidity|crash|sell|buy|market/.test(s))return 'market';
+ if(/should|could|whether|choose|decide|pause| or /.test(s))return 'dilemma';return 'desk'}
+function filmPlan(q,st,Q,vr){const role=st.role||roleOf(q,vr);const look=LOOKS[q]||LOOKS.A;const poles=(Q.x[0]+' '+Q.x[1]+' '+Q.y[0]+' '+Q.y[1]).toLowerCase();
+ const human=/human|people decide|advis|suggest|keep the decision/.test(poles)&&!/ai (decides|executes|takes over)|autopilot/.test(Q.x[0].toLowerCase()+' '+Q.y[0].toLowerCase());
+ const dataMode=/proprietary|private|own data/.test(poles)&&!/shared data|verified/.test(poles)?'private':'shared';
+ const flow=/europe|european|eu /.test(poles)&&!/(us |abroad|outside|private)/.test(poles)?'eu':/(us |abroad|outside|private)/.test(poles)&&!/europe|european/.test(poles)?'us':'mix';
+ let beats=Array.isArray(st.film)&&st.film.length>=4?st.film.filter(b=>b&&b.line):null;
+ if(!beats){const lines=filmScript(st);beats=lines.map((l,i)=>({line:l,scene:guessScene(l,i,lines.length)}))}
+ beats=beats.map((b,i)=>({...b,scene:SCN.includes(b.scene)?b.scene:guessScene(b.line,i,beats.length)}));
+ const keyFor=s=>({city:'Amsterdam, 2036',commute:'On the way in',client:'The client',team:'The trading floor',data:'The data',regulator:'The supervisor',desk:'On the desk',ai:Q.x[0].length<26?Q.x[0]:'The machines',money:'Where the savings go',market:'The market',change:'2026 → 2036',dilemma:'The decision'})[s];
+ return {role,look,human,flow,dataMode,name:qLabel(q,vr),title:st.title||qLabel(q,vr),label:role==='ns'?'NORTH STAR':role==='bh'?'BLACK HOLE':'INSIGHT SCENARIO',xe:Q.xe,ye:Q.ye,xn:Q.x[0],yn:Q.y[0],
+  beats:beats.map(b=>({...b,key:String(b.key||keyFor(b.scene)).slice(0,32),key2:b.scene==='desk'?(Q.y[0]||'').slice(0,30):''}))}}
+function filmScript(st){let t=(st.narration&&st.narration.split(/\s+/).length>50)?st.narration:'';
+ if(!t){const ss=(st.story||'').replace(/\n+/g,' ').match(/[^.!?]+[.!?]+["'’”]?/g)||[];let w=0;const out=[];for(const x of ss){out.push(x.trim());w+=x.split(/\s+/).length;if(w>=115)break}t=out.join(' ')}
+ return (t.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+["'’”]?/g)||[t]).map(x=>x.trim()).filter(Boolean)}
+/* ---- narrator voice: Kokoro-82M in a Web Worker (free, runs in the browser; model cached after first download) ---- */
+let ttsW=null,ttsSeq=0;const ttsCb={},voiceCache={};let ttsState='idle',ttsDl=0;const ttsLine={};
+function ttsWorker(){if(ttsW)return ttsW;const code=`let tts,q=Promise.resolve();const files={};
+async function load(){if(tts)return tts;const m=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1/+esm');tts=await m.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p&&p.file&&p.total){files[p.file]=[p.loaded||0,p.total];let l=0,t=0;for(const k in files){l+=files[k][0];t+=files[k][1]}self.postMessage({type:'dl',pct:Math.round(100*l/t)})}}});return tts}
+self.onmessage=e=>{const {id,lines,voice,speed}=e.data;q=q.then(async()=>{try{const t=await load();const out=[];for(let i=0;i<(lines||[]).length;i++){const a=await t.generate(lines[i],{voice,speed});out.push({data:a.audio,sr:a.sampling_rate});self.postMessage({type:'line',id,i:i+1,n:lines.length})}self.postMessage({id,out},out.map(o=>o.data.buffer))}catch(err){self.postMessage({id,err:String(err&&err.message||err)})}})}`;
+ ttsW=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'});
+ ttsW.onmessage=e=>{const d=e.data;if(d.type==='dl'){ttsDl=d.pct;return}if(d.type==='line'){ttsLine[d.id]=[d.i,d.n];return}const c=ttsCb[d.id];delete ttsCb[d.id];if(c)c(d)};
+ ttsW.onerror=e=>{ttsState='error';Object.values(ttsCb).forEach(c=>c({err:'worker failed'}))};return ttsW}
+function ttsCall(lines){const id=++ttsSeq;const p=new Promise((res,rej)=>{ttsCb[id]=d=>d.err?rej(new Error(d.err)):res(d.out);ttsWorker().postMessage({id,lines,voice:VOICE.id,speed:VOICE.speed})});p.tid=id;return p}
+function ttsWarm(){if(ttsState!=='idle')return;ttsState='loading';ttsCall([]).then(()=>{ttsState='ready';if(typeof render==='function'&&IS_ADMIN){lastKey='';render()}}).catch(()=>{ttsState='error';if(IS_ADMIN){lastKey='';render()}})}
+function narrate(lines){const k=lines.join('|');if(!voiceCache[k]){const p=ttsCall(lines);voiceCache[k]={state:'busy',tid:p.tid};voiceCache[k].p=p.then(o=>{voiceCache[k].state='ok';voiceCache[k].out=o;if(IS_ADMIN){lastKey='';render()}return o}).catch(e=>{voiceCache[k].state='error';throw e})}return voiceCache[k]}
+function voiceProgress(v){if(!v)return '';if(v.state==='ok')return 'ready';if(v.state==='error')return 'failed';const l=ttsLine[v.tid];return ttsDl<100?`downloading voice ${ttsDl}%`:l?`recording ${l[0]}/${l[1]}`:'starting'}
+function filmQs(){const vr=voteResults();return [vr.ns,vr.bh].filter(Boolean)}
+function filmVoiceOf(q){const st=storyOf(q),Q=quads();if(!st||!st.story||!/ok|painting/.test(st.status)||!Q)return null;return voiceCache[filmPlan(q,st,Q[q],voteResults()).beats.map(b=>b.line).join('|')]||null}
+function narrationReady(q){const v=filmVoiceOf(q);return v?v.state:null}
+function prepareNarration(){const Q=quads(),vr=voteResults();if(!Q)return;filmQs().forEach(q=>{const st=storyOf(q);if(st&&st.story&&/ok|painting/.test(st.status))narrate(filmPlan(q,st,Q[q],vr).beats.map(b=>b.line)).p.catch(()=>{})})}
+/* ---- music ---- */
+function filmMusic(role,c,dest){const out=c.createGain();out.gain.value=0;out.connect(dest);out.gain.linearRampToValueAtTime(role==='bh'?.2:.16,c.currentTime+4);
+ const rv=c.createConvolver();const L=c.sampleRate*3,ib=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}rv.buffer=ib;
+ const wet=c.createGain();wet.gain.value=.55;rv.connect(wet);wet.connect(out);
+ const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=role==='bh'?520:role==='ns'?1400:900;lp.connect(out);lp.connect(rv);
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ const P={ns:[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,55,62]],in:[[50,57,60,65],[46,53,62,65],[48,55,62,67],[45,52,60,64]],bh:[[36,43,51,55],[32,39,48,51],[34,41,49,53],[35,42,50,53]]}[role==='ns'?'ns':role==='bh'?'bh':'in'];
+ const CH=8;let n=0,next=c.currentTime+.1;
+ function pad(ch,t){for(const m of ch)for(const [type,det,g] of [['sawtooth',-7,.035],['triangle',6,.06]]){const o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.value=hz(m);o.detune.value=det;
+   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+2.5);e.gain.setValueAtTime(g,t+CH-1);e.gain.linearRampToValueAtTime(0,t+CH+2.5);o.connect(e);e.connect(lp);o.start(t);o.stop(t+CH+3)}}
+ function bell(m,t,g){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.value=hz(m);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(e);e.connect(out);e.connect(rv);o.start(t);o.stop(t+2.3)}
+ function pulse(t){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(38,t+.4);e.gain.setValueAtTime(.32,t);e.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(e);e.connect(out);o.start(t);o.stop(t+1)}
+ function step(){const t=next,ch=P[n%P.length];pad(ch,t);
+  if(role==='bh'){for(let b=0;b<CH;b+=1.6)pulse(t+b)}else{const top=ch.map(m=>m+12);for(let b=0;b<CH;b+=role==='ns'?1:2)bell(top[(b*3+n)%top.length]+(b%4===3?12:0),t+b+.5,role==='ns'?.05:.035)}n++;next+=CH}
+ return {tick(){while(next<c.currentTime+2)step()},duck(v){out.gain.setTargetAtTime(v,c.currentTime,.4)},fade(){out.gain.setTargetAtTime(0,c.currentTime,.8)}}}
+/* ---- player: scene advances when each line has been spoken ---- */
+const EDGE_VOICES=[/Davis.*Natural/i,/Christopher.*Natural/i,/Guy.*Natural/i,/Andrew.*Natural/i,/Brian.*Natural/i,/Eric.*Natural/i,/Roger.*Natural/i,/Ryan.*Natural/i,/Thomas.*Natural/i];
+function edgeVoice(){const ss=window.speechSynthesis;if(!ss)return null;const v=ss.getVoices();for(const re of EDGE_VOICES){const f=v.find(x=>re.test(x.name)&&/^en/i.test(x.lang));if(f)return f}return null}
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+function narratorLabel(){const ev=edgeVoice();if(ev)return 'Narrator: '+ev.name.replace(/ - .*/,'').replace('Microsoft ','')+' (ready)';return 'No narrator voice in this browser. Open this page in Microsoft Edge for the narrator voice; here the films play with subtitles and music.'}
+function filmStatusText(){const lab=narratorLabel();const vr=voteResults();const fq=filmQs();const stOf=q=>{const st=storyOf(q);return st&&st.story?'ready':'waiting for the story'};
+ return '🎙️ Films (North Star and Black Hole): '+fq.map(q=>qLabel(q,vr)+': '+stOf(q)).join(' · ')+(lab?' · '+lab:'')}
+setInterval(()=>{const el=document.getElementById('filmstat');if(el)el.textContent=filmStatusText()},1000);
+window.__film={get s(){return {ttsState,ttsDl,lines:Object.keys(voiceCache).map(k=>({state:voiceCache[k].state,durs:(voiceCache[k].out||[]).map(o=>+(o.data.length/o.sr).toFixed(1))})),edge:(edgeVoice()||{}).name||null}}};
+async function playFilm(q){const st=storyOf(q),Q=quads();if(!st||!st.story||!Q)return;const vr=voteResults();const pl=filmPlan(q,st,Q[q],vr);const P=PAL[pl.role==='ns'?'ns':pl.role==='bh'?'bh':'in'];
+ const ov=document.createElement('div');ov.id='film';ov.innerHTML='<canvas width="1280" height="720"></canvas><div class="fctl"><button data-x="s" style="display:none">Play without voice</button><button data-x="p">❚❚ Pause</button><button data-x="c">✕ Close</button></div>';document.body.appendChild(ov);
+ try{ov.requestFullscreen&&await ov.requestFullscreen()}catch(e){}
+ const g=ov.querySelector('canvas').getContext('2d');const AC=window.AudioContext||window.webkitAudioContext;const c=new AC();const master=c.createGain();master.connect(c.destination);const music=filmMusic(pl.role,c,master);
+ let stopped=false,raf=0,cur={s:'title',t0:0,d:99,o:pl},prev=null,prevT=-9,sub='',prepMsg='';const clock=()=>c.currentTime;const ss=window.speechSynthesis;
+ const setSeg=(s,b,d)=>{if(b&&cur.b&&cur.s===s&&s!=='dilemma'){cur.b=b;cur.o={...pl,...b,role:pl.role};cur.d+=d;return}prev=cur;prevT=clock();cur={s,b,t0:clock(),d,o:{...pl,...(b||{}),role:pl.role}}};
+ const waitT=sec=>new Promise(r=>{const end=clock()+sec;const iv=setInterval(()=>{if(stopped||clock()>=end){clearInterval(iv);r()}},80)});
+ const close=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);try{ss&&ss.cancel()}catch(e){}try{music.fade()}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},900);try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}ov.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',onKey);
+ ov.querySelector('[data-x=c]').onclick=close;
+ ov.querySelector('[data-x=p]').onclick=e=>{if(c.state==='running'){c.suspend();try{ss&&ss.pause()}catch(x){}e.target.textContent='▶ Play'}else{c.resume();try{ss&&ss.resume()}catch(x){}e.target.textContent='❚❚ Pause'}};
+ function frame(){if(stopped)return;raf=requestAnimationFrame(frame);music.tick();const T=clock();g.save();
+  SC[cur.s](g,P,T-cur.t0,cur.d,cur.o);if(cur.b)iconPop(g,P,(cur.b.icon||'').slice(0,4),T-cur.t0);
+  if(prev&&T-prevT<.6){g.save();g.beginPath();g.rect(0,0,FW*(1-E.io((T-prevT)/.6)),FH);g.clip();SC[prev.s](g,P,T-prev.t0,prev.d,prev.o);g.restore()}
+  if(prepMsg)tx(g,prepMsg,FW/2,650,'500 20px system-ui','#c9d1e6','center',.6+.4*Math.sin(T*3));
+  if(sub){g.font='600 30px system-ui,sans-serif';const ls=wrap(g,sub,1080).slice(0,3);const h=ls.length*40+28;g.fillStyle='rgba(0,0,0,.55)';rr(g,80,FH-40-h,FW-160,h,14);g.fill();ls.forEach((l,k)=>tx(g,l,FW/2,FH-40-h+34+k*40,'600 30px system-ui','#fff'))}
+  g.restore()}
+ raf=requestAnimationFrame(frame);
+ const lines=pl.beats.map(b=>b.line);const est=l=>Math.max(2.6,l.split(/\s+/).length/2.4+.4);
+ let mode='none',buffers=null;let sv=edgeVoice();
+ if(!sv&&ss&&!ss.getVoices().length){await new Promise(r=>setTimeout(r,800));sv=edgeVoice()}
+ if(sv)mode='speech';
+ if(stopped)return;
+ setSeg('title',null,3.4);await waitT(3.4);if(stopped)return;setSeg('axes',null,4.2);await waitT(4.2);if(stopped)return;
+ if(mode!=='none')music.duck(pl.role==='bh'?.11:.08);
+ const speak=(i)=>new Promise(r=>{const l=lines[i];let done=false;const fin=()=>{if(!done){done=true;r()}};
+  if(mode==='speech'){const u=new SpeechSynthesisUtterance(l);u.voice=sv;u.lang=sv.lang;u.rate=.9;u.pitch=.92;u.onend=fin;u.onerror=fin;setTimeout(fin,(est(l)*2+6)*1000);ss.speak(u)}
+  else if(mode==='kokoro'){const src=c.createBufferSource();src.buffer=buffers[i];src.playbackRate.value=VOICE.rate;src.connect(master);src.onended=fin;src.start()}
+  else waitT(est(l)).then(fin)});
+ for(let i=0;i<pl.beats.length&&!stopped;i++){const b=pl.beats[i];setSeg(b.scene,b,est(b.line));sub=b.line;await speak(i);await waitT(.35)}
+ if(stopped)return;sub='';setSeg('end',null,5.5);await waitT(5.5);close()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-film]');if(b){e.preventDefault();playFilm(b.dataset.film)}});
+
+function storyVisual(q,Q,role,name,score){const st=storyOf(q);const img=S.img&&S.img[q];const svg=scene(q,Q,role,name,score);
+ const fb=(IS_ADMIN||SOLO())&&(role==='ns'||role==='bh')&&st&&/ok|painting/.test(st.status)&&st.story?`<button class="filmbtn" data-film="${q}">▶ Play the 1-minute film</button>`:'';
+ const badge=t=>`<div style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem">${t}</div>`;
+ if(img&&/^data:image\/jpeg;base64,/.test(img))return `<div style="position:relative">${svg}<img src="${img}" alt="${esc(name)}" class="scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${badge(esc(name))}${fb}</div>`;
+ return `<div style="position:relative">${svg}${fb}${st&&st.status==='writing'?badge('✨ AI is writing this story…'):st&&st.status==='painting'?badge('🎨 AI is painting this future…'):''}</div>`}
+function storyBody(q,Q,vr){const st=storyOf(q);const r=vr.q[q];const notes=notesOf(q).map(v=>v.note).filter(Boolean);
+ const head=st&&(st.status==='ok'||st.status==='painting')&&st.story?`<h2 style="margin:8px 0">${esc(st.title)}</h2>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="small mute">✨ Generated by AI from the group's input.</p>`
+  :st&&st.status==='error'?`<div class="warn">The AI service did not answer (${esc(st.msg)}). The group's own notes are shown below.</div>`
+  :`<p class="mute">✨ The AI is writing this story from the group's input…</p>`;
+ return `${head}<details style="margin-top:6px"><summary class="small">What the group wrote and scored (${notes.length} notes)</summary><p class="small"><b>${esc(Q.x[0])}:</b> ${esc(Q.x[1])} <b>${esc(Q.y[0])}:</b> ${esc(Q.y[1])}</p>${notes.map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}${r.score!=null?`<p class="small">Group score <b>${r.score.toFixed(1)} / 25</b>.</p>`:''}</details>`}
+
+/* ---------- QR ---------- */
+function qrSVG(text){const q=new window.QRLib(-1,0);q.addData(text);q.make();const n=q.getModuleCount(),m=4;let d='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+ return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+
+/* ---------- render ---------- */
+function stageBar(st){const cur=STAGES.findIndex(s=>s[0]===st);$('#stages').innerHTML=STAGES.map(([k,l],i)=>`<span class="pill ${k===st?'on':i<cur?'done':''}">${i+1} ${l}</span>`).join('')}
+function maybeStories(st){if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50)}}
+function render(){const st=(S.meta&&S.meta.stage)||null;
+ if(!st){$('#app').innerHTML='<div class="card"><h2>Session not found</h2><p class="mute">Check the code, or ask the facilitator for the QR code.</p></div>';return}
+ stageBar(st);if(IS_ADMIN)return renderAdmin(st);renderPart(st);if(SOLO()){soloControls(st);maybeStories(st)}}
+const SOLO=()=>!!(S.meta&&S.meta.solo&&PID&&S.meta.solo===PID);
+let soloAgree=false;
+async function soloGo(s){lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)}
+async function soloPicks(){const vr=voteResults();const pick={...(S.meta.pick||{})};const sc=QS.filter(q=>vr.q[q].score!=null);if(!sc.length)return;
+ const ns=vr.ns||vr.nsC[0];const rest=sc.filter(q=>q!==ns);const lo=Math.min(...rest.map(q=>vr.q[q].score));const bh=vr.bh&&vr.bh!==ns?vr.bh:rest.find(q=>Math.round(vr.q[q].score*100)===Math.round(lo*100));
+ pick.ns=ns;pick.bh=bh;pick.names=pick.names||{};QS.forEach(q=>{if(!vr.q[q].name&&vr.q[q].winners.length)pick.names[q]=vr.q[q].winners[0]});await B.set('meta/pick',pick)}
+function soloControls(st){const done=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);let h='',act=null;
+ const next={score:['scores','results'],matrix:['quad','vote'],vote:['votes','final'],back:['back','end']}[st];
+ if(next){if(done(next[0])){h=`<button class="pri" id="snx">Continue to the next step →</button>`;act=async()=>{if(st==='vote')await soloPicks();await soloGo(next[1])}}else h=`<span class="mute">Send your answers above, then continue.</span>`}
+ else if(st==='results'){const rows=agg().filter(r=>r.iu!=null).slice(0,6);const d=S.meta.axesDraft||(rows.length>1?{x:rows[0].t.id,y:rows[1].t.id}:null);if(!S.meta.axesDraft&&d)B.set('meta/axesDraft',d);
+  const opt=(sel)=>rows.map(r=>`<option value="${r.t.id}" ${r.t.id===sel?'selected':''}>${esc(r.t.id+' · '+r.t.t)}</option>`).join('');
+  h=d?`<div class="row" style="gap:8px;flex-wrap:wrap">Horizontal axis <select id="sx">${opt(d.x)}</select> Vertical axis <select id="sy">${opt(d.y)}</select></div>
+  <p style="margin:10px 0 4px"><b>${esc(AX_Q)}</b></p><label class="opt"><input type="checkbox" id="sag" ${soloAgree?'checked':''}> Yes, this is a good matrix</label>
+  <button class="pri" id="snx" ${soloAgree&&d.x!==d.y?'':'disabled'}>Confirm the axes and continue →</button>`:'';
+  act=async()=>{await B.set('meta/axes',{x:S.meta.axesDraft.x,y:S.meta.axesDraft.y});soloAgree=false;await soloGo('matrix')}}
+ else if(st==='final'){const n=QS.filter(q=>{const x=storyOf(q);return x&&x.story}).length;h=`<span class="mute small">AI stories ready: ${n} / 4.</span> <button class="pri" id="snx">Continue to the stories →</button>`;act=()=>soloGo('end')}
+ else if(st==='end'){const n=QS.filter(q=>{const x=storyOf(q);return x&&x.status==='ok'}).length;h=(n<4?`<div class="warn">⏳ Please keep this page open: the AI is still writing the stories (${n} / 4 ready).</div>`:'')+(done('comments')?`<span>✅ Done. Your results are sent to the organiser automatically within about 10 minutes.${n<4?'':' You can close this page.'}</span>`:`<span class="mute">Leave your comments above and press Send to finish.</span>`)}
+ let el=document.getElementById('solo');if(!el){el=document.createElement('div');el.id='solo';el.className='card admin';$('#app').appendChild(el)}
+ const html=`<h3 style="margin-top:0">🧪 Test on your own · step ${STAGES.findIndex(s=>s[0]===st)+1} of ${STAGES.length}</h3>${h}`;if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}
+ const b=document.getElementById('snx');if(b&&act)b.onclick=async()=>{b.disabled=true;try{await act()}catch(e){b.disabled=false;showErr(e)}};
+ const sx=document.getElementById('sx'),sy=document.getElementById('sy'),sag=document.getElementById('sag');
+ if(sx)sx.onchange=sy.onchange=()=>{B.set('meta/axesDraft',{x:sx.value,y:sy.value})};if(sag)sag.onchange=()=>{soloAgree=sag.checked;const bb=document.getElementById('snx');if(bb)bb.disabled=!(soloAgree&&sx.value!==sy.value)}}
+const AX_Q='Is this a good matrix: four clearly different futures for traders and analysts?';
+function pushDraft(){B.set('meta/axesDraft',adminSel&&adminSel.length===2?{x:adminSel[0],y:adminSel[1]}:null)}
+function axPreview(xid,yid){const X=TBY[xid],Y=TBY[yid];if(!X||!Y)return '';const pe=(t,i)=>(t.pe&&t.pe[i])||'';
+ const cell=(xi,yi)=>`<div class="q pv"><div class="pvh">${pe(X,xi)} ${esc(X.poles[xi][0])}</div><div class="pvp">+</div><div class="pvh">${pe(Y,yi)} ${esc(Y.poles[yi][0])}</div></div>`;
+ return mxShell(X,Y,[cell(0,1),cell(1,1),cell(0,0),cell(1,0)].join(''))}
+function mxShell(X,Y,cells){return mxGrid(X.id+' · '+X.t,[X.poles[0][0],X.poles[1][0]],Y.id+' · '+Y.t,[Y.poles[0][0],Y.poles[1][0]],cells)}
+function mxGrid(xn,xp,yn,yp,cells){return `<div class="yh">↑ top row: <b>${esc(yp[1])}</b></div><div class="mx"><div class="ylab"><b>${esc(yn)}</b></div>${cells}<div></div><div class="xlab"><span>← <b>${esc(xp[0])}</b></span><b>${esc(xn)}</b><span><b>${esc(xp[1])}</b> →</span></div></div><div class="yh">↓ bottom row: <b>${esc(yp[0])}</b></div>`}
+function storyText(q,Q,vr){const r=vr.q[q];const notes=notesOf(q).map(v=>v.note).filter(Boolean).slice(0,3);
+ const per=r.per.map((v,i)=>[v,i]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0]);
+ return `<p><b>Amsterdam, 2036.</b> ${esc(Q.x[0])}: ${esc(Q.x[1])} ${esc(Q.y[0])}: ${esc(Q.y[1])}</p>
+ ${notes.length?`<p class="small mute">What the group wrote about this future:</p>${notes.map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}`:''}
+ ${r.score!=null?`<p>The group scored this future <b>${r.score.toFixed(1)} / 25</b>${per.length?`: strongest on <b>${CRIT_SHORT[per[0][1]].toLowerCase()}</b> (${f1(per[0][0])}), weakest on <b>${CRIT_SHORT[per[per.length-1][1]].toLowerCase()}</b> (${f1(per[per.length-1][0])}).`:'.'}</p>`:''}`}
+
+/* ===== participant ===== */
+function me(){return PID&&S.people&&S.people[PID]}
+let pvStage=null;
+function renderPart(st){if(st!==pvStage){partView=null;pvStage=st}
+ const joined=me();const sub=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);
+ const live=['results','final','vote'].includes(st);const stKey=['back','end'].includes(st)?JSON.stringify(S.meta&&S.meta.stories||'').length+'/'+JSON.stringify(S.meta&&S.meta.pick||'')+'/'+Object.keys(S.img||{}).join(''):'';
+ const key=[st,partView,!!joined,sub('scores'),sub('quad'),sub('votes'),sub('back'),sub('comments'),JSON.stringify(pend),live?JSON.stringify([S.scores,S.votes,S.quad,S.meta,S.runoff]).length:'',stKey,JSON.stringify(S.meta&&S.meta.axes||'')].join('|');
+ if(key===lastKey)return;lastKey=key;
+ const A=$('#app');
+ if(!joined){A.innerHTML=`<div class="card hero"><h1>Welcome 👋</h1><p class="mute">Session ${esc(CODE)} · Dutch capital markets 2036. Your name is only used during the session (Chatham House Rule).</p></div>
+  <div class="card"><div class="row"><input id="nm" type="text" maxlength="40" placeholder="Your first name" style="max-width:300px"><button class="pri" id="jn">Join</button></div></div>`;
+  $('#jn').onclick=async()=>{const n=$('#nm').value.trim();if(!n)return;PID=PID||rid(10);if(B.mode!=='online')ss.set('cc36-pid-'+CODE,PID);$('#jn').disabled=true;await B.set('people/'+PID,{name:n.slice(0,40),t:Date.now()})};return}
+ const hi=`<p class="mute small">Signed in as <b>${esc(joined.name)}</b></p>`;
+ const wait=(k,m)=>{const p=pend[k];A.innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending…':'✅ '+m}</h2>
+  <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has received your answers.'}</p>
+  <p class="mute">${SOLO()?'Press Continue below.':'The next step opens here automatically when the facilitator moves on. You don\'t need to refresh.'}</p></div>`};
+ if(st==='lobby')return A.innerHTML=`<div class="card">${hi}<h2>✅ You're in</h2><p class="mute">Waiting for the facilitator to start. The next step opens automatically.</p></div>`;
+ if(st==='score'){if(sub('scores')||pend.sc==='sending')return partScoreDone(hi);return partScore(hi)}
+ if(st==='results'){const rows=agg();const ax=S.meta.axes||S.meta.axesDraft;A.innerHTML=`<div class="card">${hi}<h2>Group results</h2>${chart(rows,{sel:ax?[ax.x,ax.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`+(ax?`<div class="card"><h2>Proposed matrix</h2>${axPreview(ax.x,ax.y)}${SOLO()?'':`<div class="okbox" style="margin-top:12px">${S.meta.axes?'✅ The group agreed on these two axes.':esc(AX_Q)+' Discuss on the main screen.'}</div>`}</div>`:'');return}
+ if(st==='matrix'){if(sub('quad')||pend.q)return wait('q','Your scenario notes are in');return partMatrix(hi)}
+ if(st==='vote'){if(sub('votes')||pend.v)return wait('v','Your vote is in');return partVote(hi)}
+ if((st==='final'||st==='end')&&partView&&partView!==st){if(partView==='end'&&voteResults().ns)return partStories(hi);if(partView==='final'){A.innerHTML=viewTabs('final')+`<div class="card">${hi}<h2>Results</h2></div>`+finalBlocks(false);bindTabs();return}}
+ if(st==='final'){const ro=S.meta&&S.meta.runoff;let roCard='';
+  if(ro){const vr=voteResults();const mine=S.runoff&&S.runoff[ro.kind]&&S.runoff[ro.kind][PID];const lbl=ro.kind==='ns'?'North Star (the future we want)':'Black Hole (the future we fear most)';
+   roCard=mine?`<div class="card okbox">✅ Your tie-break vote is in: <b>${esc(qLabel(mine,vr))}</b>. Waiting for the others.</div>`
+   :`<div class="card admin"><h2>Tie-break vote</h2><p>These scenarios have the same score. Which one should be our <b>${lbl}</b>?</p>${ro.opts.map(q=>`<label class="opt"><input type="radio" name="ro" value="${q}" ${draft.ro===q?'checked':''}> <b>${esc(qLabel(q,vr))}</b> <span class="small mute">· ${esc(quads()[q].x[0])} + ${esc(quads()[q].y[0])}</span></label>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri" id="rob">Send tie-break vote</button></div></div>`}
+  A.innerHTML=viewTabs('final')+roCard+`<div class="card">${hi}<h2>Results</h2><p class="mute">${SOLO()?'Your scenario matrix and scores, next to our own analysis.':'Follow the discussion on the main screen.'}</p></div>`+finalBlocks(false);
+  bindTabs();A.querySelectorAll('input[name=ro]').forEach(r=>r.onchange=()=>{draft.ro=r.value;saveDraft()});
+  const rob=$('#rob');if(rob)rob.onclick=async()=>{if(!draft.ro){alert('Pick one scenario first.');return}rob.disabled=true;await B.set('runoff/'+ro.kind+'/'+PID,draft.ro)};return}
+ if(st==='back'){if(sub('back')||pend.b)return wait('b','Your backcasting answers are in');return partBack(hi)}
+ if(st==='end'){if(sub('comments')||pend.c){if(pend.c==='sending')return wait('c','');A.innerHTML=`<div class="card hero"><h1>Thank you! 🙏</h1><p class="mute">You will receive a short summary of the session.</p></div>`+discCard();return}return partStories(hi)}}
+
+function trendCard(t,inner){return `<div class="trend"><div class="ico">${t.e}</div><div><div><span class="code c-${t.cl}">${t.id}</span><span class="ttl">${esc(t.t)}</span></div><div style="margin-top:4px">${esc(t.d)}</div><details class="small" style="margin-top:4px"><summary class="mute">Evidence and sources</summary><div class="ev">${esc(t.ev)}</div><div class="refs">${esc(t.ref)}</div></details></div>${inner?`<div class="scores">${inner}</div>`:''}</div>`}
+function partScore(hi){draft.pk=draft.pk||{i:[],u:[]};const A=$('#app');
+ const box=(d,lab,txt)=>`<div class="card"><h2>${lab}</h2><p class="mute">${txt}</p><div class="chips pick" data-d="${d}">${TR.map(t=>`<button data-t="${t.id}" class="pk ${draft.pk[d].includes(t.id)?'on':''}"><span class="code c-${t.cl}">${t.id}</span> ${t.e} ${esc(t.t)}</button>`).join('')}</div></div>`;
+ A.innerHTML=`<div class="card">${hi}<h2>Step 2 · Pick the top 3</h2><p class="mute">Ten trends. Pick the <b>3 with the most impact</b> and the <b>3 with the most uncertainty</b>. No scores needed. Two trends are about data.</p>
+ <details class="small"><summary class="mute">Read the ten trends</summary>${TR.map(t=>trendCard(t,'')).join('')}</details></div>`+
+ box('i','① Most impact by 2036','Which 3 trends change the work of traders and analysts most?')+box('u','② Most uncertainty','Which 3 trends have the most open outcome, where even experts disagree?')+
+ `<div class="card sticky"><span id="cnt" class="small"></span><button class="pri" id="sb">Send my picks</button></div>`;
+ const upd=()=>{$('#cnt').textContent=`Impact ${draft.pk.i.length}/3 · Uncertainty ${draft.pk.u.length}/3`;$('#sb').disabled=draft.pk.i.length!==3||draft.pk.u.length!==3};
+ A.querySelectorAll('.pick').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=g.dataset.d,id=b.dataset.t;const L=draft.pk[d];
+  if(L.includes(id))L.splice(L.indexOf(id),1);else{if(L.length>=3){alert('You already picked 3. Tap one to remove it first.');return}L.push(id)}
+  saveDraft();b.classList.toggle('on',L.includes(id));upd()});
+ upd();$('#sb').onclick=()=>{const v={done:true,t:Date.now()};TR.forEach(t=>v[t.id]={i:draft.pk.i.includes(t.id)?5:1,u:draft.pk.u.includes(t.id)?5:1});send('sc','scores/'+PID,v)}}
+function partScoreDone(hi){const p=pend.sc;$('#app').innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending your picks…':'✅ Picks received'}</h2>
+ <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has your scores. Results stay hidden until everyone has scored.'}</p>
+ <p class="mute">${SOLO()?'Press Continue below.':'The next step opens automatically when the facilitator moves on.'}</p>${p==='sending'?'':'<button id="ed">Change my picks</button>'}</div>`;
+ const ed=$('#ed');if(ed)ed.onclick=()=>{pend.sc=null;B.set('scores/'+PID+'/done',null)}}
+function nameChoices(q,a,Q){const L=[];const d16=a.X.cl==='D1'&&a.Y.cl==='D6';if(d16)L.push(OUR_MX.q[q][0]);
+ const x=Q[q].x[0],y=Q[q].y[0];L.push(`${x} + ${y}`,`${y} meets ${x}`,`2036: ${x}, ${y}`,`The ${x} / ${y} market`,`Amsterdam ${q}: ${x} & ${y}`);return [...new Set(L)].slice(0,5)}
+function partMatrix(hi){const a=axes(),Q=quads();draft.q=draft.q||{};if(!a){$('#app').innerHTML=`<div class="card">${hi}<h2>Waiting for the axes…</h2></div>`;return}
+ const cell=q=>{const d=draft.q[q]||{};const nm=nameChoices(q,a,Q);return `<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+ <p class="small" style="margin:8px 0 4px"><b>What does it mean for traders and analysts?</b> Pick one.</p>${NOTE_OPTS.map((o,k)=>`<label class="opt small"><input type="radio" name="nt${q}" data-q="${q}" data-f="note" value="${esc(o)}" ${d.note===o?'checked':''}> ${esc(o)}</label>`).join('')}
+ <p class="small" style="margin:10px 0 4px"><b>Name</b> Pick one.</p>${nm.map(o=>`<label class="opt small"><input type="radio" name="nm${q}" data-q="${q}" data-f="name" value="${esc(o)}" ${d.name===o?'checked':''}> ${esc(o)}</label>`).join('')}</div>`};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 4 · Build the four scenarios</h2><p class="mute">For each future, pick what it means for traders and analysts, and pick a name. The most-picked name becomes the scenario's name.</p>${mxShell(a.X,a.Y,QS.map(cell).join(''))}
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><span id="qc" class="small mute" style="margin-right:10px"></span><button class="pri" id="sq">Send my choices</button></div></div>`;
+ const upd=()=>{const n=QS.filter(q=>draft.q[q]&&draft.q[q].note&&draft.q[q].name).length;$('#qc').textContent=n+' of 4 scenarios complete';$('#sq').disabled=n<4};
+ $('#app').querySelectorAll('input[type=radio][data-q]').forEach(el=>el.onchange=()=>{const q=el.dataset.q;draft.q[q]=draft.q[q]||{};draft.q[q][el.dataset.f]=el.value;saveDraft();upd()});
+ upd();$('#sq').onclick=()=>{const v={done:true};QS.forEach(q=>v[q]={note:(draft.q[q].note||'').slice(0,800),name:draft.q[q].name.trim().slice(0,60)});send('q','quad/'+PID,v)}}
+function partVote(hi){const Q=quads();draft.v=draft.v||{names:{},crit:{}};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">Score each future (1 = very bad, 5 = very good). Highest total = <b>North Star</b>, lowest = <b>Black Hole</b>.</p></div>`+
+ QS.map(q=>{const opts=nameOptions(q);const notes=notesOf(q);return `<div class="vote-q"><div class="tag mute small">SCENARIO ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3>
+ <div class="grid2"><div><p class="small mute" style="margin:6px 0">What everyone wrote (${notes.length}):</p>${notes.map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Picked name: ${esc(v.name)}</b></div>`).join('')||'<p class="mute small">–</p>'}</div>
+ <div><h3>How good is this future?</h3>${CRIT.map((c,i)=>`<div style="margin:8px 0"><div class="small">${esc(c)}</div><span class="seg" data-q="${q}" data-c="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.v.crit[q]&&draft.v.crit[q]['c'+i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div></div></div>`}).join('')+
+ `<div class="card row" style="justify-content:space-between;position:sticky;bottom:0"><span id="vc" class="small"></span><button class="pri" id="vb">Send vote</button></div>`;
+ const upd=()=>{const n=QS.reduce((s,q)=>s+CRIT.filter((c,i)=>draft.v.crit[q]&&draft.v.crit[q]['c'+i]).length,0);$('#vc').textContent=`${n} of 20 scores`;$('#vb').disabled=n<20};
+ $('#app').querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{draft.v.names[r.name.slice(1)]=r.value;saveDraft();upd()});
+ $('#app').querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=sg.dataset.q;draft.v.crit[q]=draft.v.crit[q]||{};draft.v.crit[q]['c'+sg.dataset.c]=+b.dataset.v;saveDraft();sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+ upd();$('#vb').onclick=()=>send('v','votes/'+PID,{done:true,names:Object.fromEntries(QS.filter(q=>draft.v.names[q]).map(q=>[q,draft.v.names[q]])),crit:draft.v.crit})}
+function backIntro(){const vr=voteResults(),Q=quads();const ns=vr.ns;if(!ns||!Q)return '<div class="warn">The North Star is not decided yet. The facilitator first resolves the tie in step 6.</div>';
+ const st=storyOf(ns);
+ return `<div class="okbox" style="font-size:1.05rem">🌟 Our North Star for 2036 is <b>${esc(qLabel(ns,vr))}</b>: ${Q[ns].xe} <b>${esc(Q[ns].x[0])}</b> + ${Q[ns].ye} <b>${esc(Q[ns].y[0])}</b>. All answers below are about this future.</div>
+ <div class="grid2"><div>${storyVisual(ns,Q[ns],'ns',qLabel(ns,vr),vr.q[ns].score)}</div><div><span class="badge b-ns">North Star</span><h2 style="margin-top:6px">${esc(qLabel(ns,vr))}</h2><ul><li>${esc(Q[ns].x[1])}</li><li>${esc(Q[ns].y[1])}</li></ul>
+ ${st&&st.story?`<details><summary>Read the story of this future</summary><h3 style="margin-top:8px">${esc(st.title)}</h3>${st.story.split(/\n+/).filter(Boolean).map(p=>`<p class="small">${esc(p)}</p>`).join('')}</details>`:''}
+ <details><summary>What the group wrote about it</summary>${notesOf(ns).map(v=>v.note).filter(Boolean).map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}</details>
+ <p class="small mute">Group score ${f1(vr.q[ns].score)} / 25</p></div></div>`}
+function partBack(hi){draft.b=draft.b||{};
+ const QQ=[['y2030','2030','What must already be true in 2030?','Rules, technology, how firms work, where savings go.','e.g. Every AI trading model has a named human owner and a kill switch'],
+  ['y2027','2027','What has to start in 2027?','Who must start what: AFM, an exchange, a firm, the government, you?','e.g. AFM pilots a "decision passport" for AI-assisted trades'],
+  ['sig','Today','Which signal do you already see today?','A rule, a news item, a company or a habit.','e.g. ESMA now treats ML trading signals as algorithms']];
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 7 · Backcasting: from 2036 back to today</h2><p class="mute">Start from the future we want and work backwards.</p>${backIntro()}</div>
+ <div class="card">${QQ.map(([k,yr,q,ex,ph],i)=>`<div class="step"><div class="num">${i+1}</div><div style="flex:1"><h3>${yr} · ${q}</h3><p class="small mute" style="margin:0 0 6px">${ex}</p><textarea data-k="${k}" placeholder="${esc(ph)}">${esc(draft.b[k]||'')}</textarea></div></div>`).join('')}
+ <div class="row" style="justify-content:flex-end"><button class="pri" id="bb">Send</button></div></div>`;
+ $('#app').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{draft.b[t.dataset.k]=t.value;saveDraft()});
+ $('#bb').onclick=()=>{if(!['y2030','y2027','sig'].some(k=>(draft.b[k]||'').trim())){alert('Please write at least one answer.');return}
+  send('b','back/'+PID,{done:true,y2030:(draft.b.y2030||'').slice(0,600),y2027:(draft.b.y2027||'').slice(0,600),sig:(draft.b.sig||'').slice(0,600)})}}
+function partStories(hi){const Q=quads(),vr=voteResults();draft.c=draft.c||{};if(!Q){$('#app').innerHTML=`<div class="card">${hi}<h2>Thank you!</h2></div>`;return}
+ const order=[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean);QS.forEach(q=>{if(!order.includes(q))order.push(q)});
+ $('#app').innerHTML=viewTabs('end')+`<div class="card">${hi}<h2>Step 7 · Four stories of 2036</h2><p class="mute">AI turned the group's work into four stories. Read them, then we talk about the questions below. A written comment is optional.</p></div>`+
+ order.map(q=>{const role=roleOf(q,vr);return `<div class="card"><div class="grid2"><div>${storyVisual(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}</div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyBody(q,Q[q],vr)}
+ <textarea data-c="${q}" placeholder="Your comment on this story" style="margin-top:10px">${esc(draft.c[q]||'')}</textarea></div></div></div>`}).join('')+
+ discCard()+`<div class="card row" style="justify-content:flex-end"><button class="pri" id="cb">Send comments (optional)</button></div>`;bindTabs();
+ $('#app').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{draft.c[t.dataset.c]=t.value;saveDraft()});
+ $('#cb').onclick=()=>{const v={done:true};QS.forEach(q=>v[q]=(draft.c[q]||'').slice(0,600));send('c','comments/'+PID,v)}}
+
+let partView=null;
+function viewTabs(cur){const st=S.meta&&S.meta.stage;if(!['final','end'].includes(st))return '';const v=partView||cur;
+ return `<div class="card row" style="gap:8px"><span class="small mute">Look around:</span><button data-pv="final" class="${v==='final'?'pri':''}">6 Compare</button><button data-pv="end" class="${v==='end'?'pri':''}">7 Stories</button></div>`}
+function bindTabs(){document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{partView=b.dataset.pv;lastKey='';render()})}
+function discCard(){return `<div class="card admin"><h2>Let's talk</h2><p class="mute">Answer out loud. No typing needed.</p><ol style="font-size:1.1rem">${DISC_Q.map(q=>`<li style="margin:8px 0">${esc(q)}</li>`).join('')}</ol></div>`}
+/* ===== shared compare blocks ===== */
+function finalBlocks(admin){const a=axes(),Q=quads(),vr=voteResults(),rows=agg();if(!a)return '';
+ const cell=q=>{const role=roleOf(q,vr);const r=vr.q[q];return `<div class="q ${role==='in'?'':role}"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span> <b style="font-size:1.05rem">${esc(qLabel(q,vr))}</b><div class="tag" style="margin:4px 0 8px">${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</div>
+  <div class="row" style="gap:6px"><span class="big" style="font-size:2rem">${r.score==null?'–':r.score.toFixed(1)}</span><span class="mute small">/ 25</span></div>
+  ${r.per.map((v,i)=>`<div class="row small" style="gap:8px;margin:3px 0"><span style="width:96px">${CRIT_SHORT[i]}</span><div style="flex:1">${bar(v,5,role==='bh'?'#6b5ca5':role==='ns'?'#0f9f6e':'#2563eb')}</div><span style="width:28px;text-align:right">${f1(v)}</span></div>`).join('')}</div>`};
+ let tieNote='';const ro=S.meta&&S.meta.runoff;
+ const tieBox=(kind,C)=>{const lbl=kind==='ns'?'North Star':'Black Hole';const open=ro&&ro.kind===kind;
+  if(!admin)return `<div class="warn"><b>Tie for the ${lbl}:</b> ${C.map(q=>esc(qLabel(q,vr))).join(' / ')} have the same score. ${open?'A tie-break vote is open at the top of your screen.':'The facilitator will start a tie-break vote.'}</div>`;
+  if(!open)return `<div class="warn"><b>Tie for the ${lbl}:</b> ${C.map(q=>esc(qLabel(q,vr))).join(' / ')} have the same score (${f1(vr.q[C[0]].score)}). <button class="pri" data-ro="${kind}">Start tie-break vote</button> <span class="small mute">or decide yourself:</span> ${C.map(q=>`<button data-pk="${kind}" data-v="${q}">${esc(qLabel(q,vr))}</button>`).join(' ')}</div>`;
+  const rc=runoffCount(kind,ro.opts);return `<div class="warn"><b>Tie-break vote for the ${lbl}</b> — ${rc.n} / ${people().length} voted.<div style="margin:8px 0">${ro.opts.map(q=>`<div class="row small" style="gap:8px;margin:4px 0"><span style="width:180px">${esc(qLabel(q,vr))}</span><div style="flex:1">${bar(rc.c[q],Math.max(1,people().length),'#ff4f00')}</div><b>${rc.c[q]}</b></div>`).join('')}</div><button class="pri" data-roclose="${kind}">Close tie-break vote</button></div>`};
+ if(vr.nsC.length>1&&!vr.ns)tieNote+=tieBox('ns',vr.nsC);
+ else if(vr.bhC.length>1&&!vr.bh)tieNote+=tieBox('bh',vr.bhC);
+ const top=rows.filter(r=>r.mi!=null).slice(0,5);
+ const ourRows=top.map((r,i)=>{const d=Math.max(Math.abs(r.mi-r.t.i),Math.abs(r.mu-r.t.u));return `<tr><td><span class="rank">${i+1}</span></td><td ${tipAttr(r.t.t+'\n'+r.t.why)}><span style="font-size:1.3rem;margin-right:6px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span><b>${esc(r.t.t)}</b></td>
+  <td style="min-width:150px"><div class="small">Group ${f1(r.mi)} · Ours ${r.t.i}</div>${bar(r.mi,5,'#ff4f00')}${bar(r.t.i,5,'#9aa4b2')}</td>
+  <td style="min-width:150px"><div class="small">Group ${f1(r.mu)} · Ours ${r.t.u}</div>${bar(r.mu,5,'#2563eb')}${bar(r.t.u,5,'#9aa4b2')}</td>
+  <td class="n ${d>=1.5?'flag':''}">${d.toFixed(1)}</td></tr>`}).join('');
+ const our=q=>`<div class="q ${q==='A'?'ns':q==='D'?'bh':''}">${OUR_MX.q[q][1]?`<span class="badge ${q==='A'?'b-ns':'b-bh'}">${esc(OUR_MX.q[q][1])}</span> `:''}<b>${esc(OUR_MX.q[q][0])}</b><div class="small" style="margin-top:4px">${esc(OUR_MX.q[q][2])}</div></div>`;
+ return `<div class="card"><h2>Group matrix</h2>${tieNote}${mxShell(a.X,a.Y,QS.map(cell).join(''))}<p class="small mute">${vr.n} votes.</p></div>
+ <div class="card"><h2>Top 5 trends: group vs our analysis</h2><div class="grid2"><div>${chart(rows,{ours:true,sel:[a.X.id,a.Y.id],top:5,only:true})}</div>
+ <div><div style="background:#f6f8fb;border-radius:10px;padding:10px 12px">Group axes: <b>${esc(a.X.id)} × ${esc(a.Y.id)}</b> · My main axes: <b>D1 × D6</b></div>
+ <div style="overflow:auto;margin-top:12px"><table><tr><th>#</th><th>Trend</th><th>Impact</th><th>Uncertainty</th><th>Gap</th></tr>${ourRows}</table></div><p class="small mute">Orange = group, grey = ours. Orange gap: discuss.</p></div></div></div>
+ <div class="card"><h2>My four matrices</h2><p class="mute">Compare the group's matrix with the four I built from my trend research. Matrices 2 and 3 have data on one axis.</p>${MY_MX.map(m=>{const c=q=>`<div class="q ${q==='A'?'ns':q==='D'?'bh':''}">${m.q[q][1]?`<span class="badge ${q==='A'?'b-ns':'b-bh'}">${esc(m.q[q][1])}</span> `:''}<b>${esc(m.q[q][0])}</b><div class="small" style="margin-top:4px">${esc(m.q[q][2])}</div></div>`;return `<h3 style="margin-top:18px">${esc(m.t)}</h3>${mxGrid(m.x,m.xp,m.y,m.yp,QS.map(c).join(''))}`}).join('')}</div>`}
+
+/* ===== admin ===== */
+function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.findIndex(s=>s[0]===st);
+ const stageKey={score:'scores',matrix:'quad',vote:'votes',back:'back',end:'comments'}[st];
+ const nd=stageKey?doneOf(stageKey).length:0;const allDone=stageKey&&ppl.length>0&&nd>=ppl.length;
+ const vrA=voteResults();const unresolved=vrA.n>0&&(!vrA.ns||!vrA.bh);
+ const nav=`<div class="card admin"><div class="row" style="justify-content:space-between"><div><b>Facilitator</b> · step ${idx+1} ${esc(STAGES[idx][1])} · <span class="mute">${ppl.length} joined</span></div>
+ <div class="row"><button id="pv" ${idx===0?'disabled':''}>← Back</button>${STAGES.map(([k,l],i)=>`<button data-st="${k}" class="${k===st?'pri':''}" style="padding:6px 10px;font-size:.85rem" title="${l}">${i+1}</button>`).join('')}<button id="nx" class="pri ${allDone&&idx<STAGES.length-1?'pulse':''}" ${idx===STAGES.length-1||(st==='results'&&!axes())||(st==='final'&&unresolved)?'disabled':''}>Next →</button></div></div>
+ ${allDone&&idx<STAGES.length-1?'<div class="okbox" style="margin-top:10px">✅ Everyone is done. Press <b>Next →</b> to open the next step on all screens.</div>':''}
+ ${st==='results'&&!axes()?'<div class="warn" style="margin-top:10px">Confirm the two axes below to unlock Next.</div>':''}
+ ${st==='final'&&unresolved?'<div class="warn" style="margin-top:10px">Resolve the tie below (North Star / Black Hole) to unlock Next.</div>':''}
+ <div class="row small" style="margin-top:10px"><button id="ex1">Export JSON</button><button id="ex2">Export CSV</button><a href="?s=${esc(CODE)}" target="_blank">Open participant view in a new tab</a>${B.mode==='local'?'<span class="mute">(local mode: each new tab = one participant)</span>':''}</div></div>`;
+ const progress=(k,label)=>{const d=doneOf(k).map(([p])=>p);return `<div class="row" style="gap:18px"><div class="big">${d.length} / ${ppl.length}</div><div class="mute">${label}</div></div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span class="${d.includes(p)?'ok':''}">${d.includes(p)?'✓ ':'… '}${esc(v.name)}</span>`).join('')}</div>`};
+ let body='';
+ if(st==='lobby'){const url=location.origin+location.pathname+'?s='+CODE;
+  body=`<div class="card hero"><h1>Join the session</h1><p class="mute">Scan the QR code with your phone camera, or go to <b style="color:#fff">${esc(url)}</b></p></div>
+  <div class="card"><div class="grid2"><div>${qrSVG(url)}<p style="margin-top:12px">Session code: <b style="font-size:1.6rem;letter-spacing:.12em">${esc(CODE)}</b></p>${location.protocol==='file:'?'<div class="warn">Opened as a local file: phones cannot reach it.</div>':''}</div>
+  <div><div class="big">${ppl.length}</div><div class="mute">participants joined</div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${esc(v.name)}<button data-rm="${p}" title="Remove">×</button></span>`).join('')||'<span class="mute">Nobody yet</span>'}</div></div></div></div>`}
+ else if(st==='score')body=`<div class="card"><h1>Step 2 · Picking the top 3 for impact and uncertainty</h1>${progress('scores','have sent their picks. Results stay hidden until you press Next.')}</div>`;
+ else if(st==='results'){const rows=agg();const tie=tieInfo(rows);
+  if(!adminSel||!adminSel.length)adminSel=S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).filter(r=>r.iu!=null).map(r=>r.t.id);
+  body=`<div class="card"><h1>Step 3 · Results: impact × uncertainty</h1><p class="mute">Ranked by impact × uncertainty. <span class="flag">!</span> = the group disagrees: discuss first.</p>
+  ${tie&&tie.type==='true'?`<div class="warn"><b>Tie for the second axis:</b> ${tie.ids.join(', ')}. Ask the group, then tick the one that goes forward.</div>`:''}
+  ${tie&&tie.type==='broken'?`<div class="warn">${tie.a} and ${tie.b} have the same impact × uncertainty; ${tie.a} is ranked higher because its uncertainty is higher.</div>`:''}
+  <div class="grid2"><div>${chart(rows,{sel:adminSel})}</div><div style="overflow:auto;max-height:520px"><table><tr><th></th><th>#</th><th>Trend</th><th>Impact</th><th>Uncert.</th><th>I×U</th><th></th></tr>
+  ${rows.map((r,i)=>`<tr class="${adminSel.includes(r.t.id)?'top':''}"><td><input type="checkbox" data-ax="${r.t.id}" ${adminSel.includes(r.t.id)?'checked':''}></td><td><span class="rank">${i+1}</span></td><td ${tipAttr(r.t.id+' · '+r.t.t+'\n'+r.t.d)}><span style="margin-right:4px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.t)}</td><td style="min-width:80px"><div class="small">${f1(r.mi)}</div>${bar(r.mi,5,'#ff4f00')}</td><td style="min-width:80px"><div class="small">${f1(r.mu)}</div>${bar(r.mu,5,'#2563eb')}</td><td class="n">${r.iu==null?'–':r.iu.toFixed(1)}</td><td class="flag">${r.sd>=1.2?'!':''}</td></tr>`).join('')}</table></div></div></div>
+  <div class="card"><h2>Confirm the two axes</h2><p>Horizontal: <b>${esc(adminSel[0]?TBY[adminSel[0]].t:'–')}</b> · Vertical: <b>${esc(adminSel[1]?TBY[adminSel[1]].t:'–')}</b> <button id="sw" ${adminSel.length<2?'disabled':''}>Swap</button></p>
+  ${adminSel.length===2?`<p class="small">${esc(TBY[adminSel[0]].poles[0][0])} ↔ ${esc(TBY[adminSel[0]].poles[1][0])} &nbsp;|&nbsp; ${esc(TBY[adminSel[1]].poles[0][0])} ↔ ${esc(TBY[adminSel[1]].poles[1][0])}</p>`:''}
+  ${adminSel.length===2?`<p class="small mute" style="margin:10px 0 6px">Everyone sees this matrix on their screen now.</p>${axPreview(adminSel[0],adminSel[1])}`:'<p class="mute">Tick two trends in the table above.</p>'}
+  <div class="okbox" style="margin-top:12px;font-size:1.05rem"><b>Ask the group:</b> ${esc(AX_Q)}</div>
+  <label class="opt"><input type="checkbox" data-in="0" ${indep[0]?'checked':''}> The group agrees</label><div class="row" style="margin-top:12px"><button class="pri" id="cf" ${adminSel.length===2&&indep[0]?'':'disabled'}>Confirm axes and build scenarios</button>${S.meta.axes?`<span class="ok">Confirmed: ${esc(S.meta.axes.x)} × ${esc(S.meta.axes.y)}</span>`:''}</div></div>`}
+ else if(st==='matrix'){const a=axes(),Q=quads();
+  body=a?`<div class="card"><h1>Step 4 · Four scenarios</h1>${progress('quad','have sent notes. Entries appear without names.')}</div><div class="card">
+  ${mxShell(a.X,a.Y,QS.map(q=>`<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  ${notesOf(q).map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Name: ${esc(v.name)}</b></div>`).join('')}</div>`).join(''))}</div>`:'<div class="card"><h2>Confirm the axes first (step 3).</h2></div>'}
+ else if(st==='vote')body=`<div class="card"><h1>Step 5 · Voting</h1>${progress('votes','have voted on names and on the five criteria.')}<h3 style="margin-top:16px">Criteria (1 = very bad, 5 = very good)</h3><ul>${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;
+ else if(st==='final'){const vr=voteResults();const nameTies=QS.filter(q=>vr.q[q].winners.length>1&&!vr.q[q].name);
+  const sts=QS.map(q=>storyOf(q)).filter(Boolean);
+  body=`<div class="card"><h1>Step 6 · Compare</h1>${vr.ns&&vr.bh?`<p class="small mute">✨ Stories ready: ${sts.filter(x=>x.status==='ok').length} / 4</p>`:''}</div>`+(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
+ else if(st==='back'){const bd=doneOf('back');
+  body=`<div class="card"><h1>Step 7 · Backcasting</h1>${progress('back','answers so far.')}</div><div class="card">${backIntro()}</div>
+  <div class="card"><div class="grid3">${[['y2030','① 2030 — must already be true'],['y2027','② 2027 — must start now'],['sig','③ Signals we see today']].map(([k,l])=>`<div><h3>${l}</h3>${bd.map(([p,v])=>v[k]?`<div class="note">${esc(v[k])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div>`).join('')}</div></div>`}
+ else if(st==='end'){const Q=quads(),vr=voteResults();const cm=doneOf('comments');
+  body=`<div class="card"><h1>Step 7 · Stories and discussion</h1>${progress('comments','have sent an optional comment.')}<p class="small mute" style="margin-top:8px"><span id="filmstat">${esc(filmStatusText())}</span></p></div>`+discCard()+
+  (Q?[vr.ns,...QS.filter(q=>q!==vr.ns&&q!==vr.bh),vr.bh].filter(Boolean).concat(QS).filter((q,i,a)=>a.indexOf(q)===i).map(q=>{const role=roleOf(q,vr);const stt=storyOf(q);return `<div class="card"><div class="grid2"><div>${storyVisual(q,Q[q],role,qLabel(q,vr),vr.q[q].score)}<div class="row small" style="margin-top:8px"><button data-regen="${q}" ${stt&&stt.status==='writing'?'disabled':''}>↻ Write a new version</button></div></div><div class="story"><span class="badge b-${role}">${role==='ns'?'North Star':role==='bh'?'Black Hole':'Insight scenario'}</span>${storyBody(q,Q[q],vr)}
+  <h3 style="margin-top:10px">Comments (${cm.filter(([p,v])=>v[q]).length})</h3>${cm.map(([p,v])=>v[q]?`<div class="note">${esc(v[q])}</div>`:'').join('')||'<p class="mute small">–</p>'}</div></div></div>`}).join(''):'')}
+ A.innerHTML=nav+body;
+ A.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{b.disabled=true;const q=b.dataset.regen;await B.set('img/'+q,null);genStories(q)});
+ maybeStories(st);
+ const go=async s=>{lastKey='';if(s==='end'&&!S.meta.closedAt)await B.set('meta/closedAt',Date.now());await B.set('meta/stage',s)};
+ $('#pv').onclick=()=>go(STAGES[idx-1][0]);$('#nx').onclick=()=>go(STAGES[idx+1][0]);
+ A.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(b.dataset.st));
+ A.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(confirm('Remove this participant?'))B.set('people/'+b.dataset.rm,null)});
+ A.querySelectorAll('[data-ax]').forEach(c=>c.onchange=()=>{const id=c.dataset.ax;if(c.checked){if(adminSel.length>=2)adminSel.shift();adminSel.push(id)}else adminSel=adminSel.filter(x=>x!==id);indep=[false,false,false];pushDraft();render()});
+ A.querySelectorAll('[data-in]').forEach(c=>c.onchange=()=>{indep[+c.dataset.in]=c.checked;render()});
+ const sw=$('#sw');if(sw)sw.onclick=()=>{adminSel=[adminSel[1],adminSel[0]];pushDraft();render()};
+ if(st==='results'&&adminSel&&adminSel.length===2&&!S.meta.axes){const d=S.meta.axesDraft;if(!d||d.x!==adminSel[0]||d.y!==adminSel[1])pushDraft()}
+ const cf=$('#cf');if(cf)cf.onclick=async()=>{cf.disabled=true;await B.set('meta/axes',{x:adminSel[0],y:adminSel[1]});await go('matrix')};
+ A.querySelectorAll('[data-pk]').forEach(b=>b.onclick=async()=>{await B.set('meta/pick/'+b.dataset.pk,b.dataset.v);await B.set('meta/runoff',null)});
+ A.querySelectorAll('[data-ro]').forEach(b=>b.onclick=async()=>{const vr=voteResults();const kind=b.dataset.ro;await B.set('runoff/'+kind,null);await B.set('meta/runoff',{kind,opts:kind==='ns'?vr.nsC:vr.bhC})});
+ A.querySelectorAll('[data-roclose]').forEach(b=>b.onclick=async()=>{const ro=S.meta.runoff;const rc=runoffCount(ro.kind,ro.opts);const max=Math.max(...ro.opts.map(q=>rc.c[q]));const w=ro.opts.filter(q=>rc.c[q]===max);
+  if(w.length===1&&max>0){await B.set('meta/pick/'+ro.kind,w[0]);await B.set('meta/runoff',null)}else alert('Still a tie ('+w.length+' options with '+max+' votes). Decide yourself with one of the buttons next to the tie, or start the tie-break again.')});
+ A.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>B.set('meta/pick/names/'+b.dataset.pn,b.dataset.v));
+ $('#ex1').onclick=()=>{const c=JSON.parse(JSON.stringify(S));if(c.meta)delete c.meta.adminToken;delete c.img;dl('cocreation_'+CODE+'.json',JSON.stringify(c,null,2),'application/json')};
+ $('#ex2').onclick=()=>{const L=[['participant','trend','impact','uncertainty']];Object.entries(S.scores||{}).forEach(([p,v])=>{if(!v||!v.done)return;const nm=(S.people&&S.people[p]&&S.people[p].name)||p;TR.forEach(t=>v[t.id]&&L.push([nm,t.id,v[t.id].i,v[t.id].u]))});
+  L.push([]);L.push(['trend','title','n','group_impact','group_uncertainty','IxU','our_impact','our_uncertainty']);agg().forEach(r=>L.push([r.t.id,r.t.t,r.n,f1(r.mi),f1(r.mu),r.iu==null?'':r.iu.toFixed(2),r.t.i,r.t.u]));
+  const vr=voteResults();L.push([]);L.push(['scenario','name','mean_total_of_25',...CRIT_SHORT,'role']);QS.forEach(q=>L.push([q,qLabel(q,vr),vr.q[q].score==null?'':vr.q[q].score.toFixed(2),...vr.q[q].per.map(f1),vr.ns===q?'North Star':vr.bh===q?'Black Hole':'Insight']));
+  dl('cocreation_'+CODE+'.csv',L.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+boot();
+</script>
+</body>
+</html>
