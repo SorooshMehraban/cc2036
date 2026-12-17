@@ -104,6 +104,7 @@ svg text{font-family:inherit}
 @media(max-width:600px){#stages .pill:not(.on){display:none}#hdr>b{font-size:.95rem}#mode{display:none}main{padding:12px 10px 60px}.card{padding:16px 14px}.mx{grid-template-columns:22px 1fr 1fr;gap:8px}.mx .q{padding:10px;min-height:0}.mx .q textarea{min-height:90px}.pvh{font-size:.9rem}h1{font-size:1.45rem}h2{font-size:1.2rem}.seg button{width:40px;padding:10px 0}table{font-size:.85rem}}
 @media(max-width:440px){.mx{grid-template-columns:1fr;grid-template-rows:auto}.mx .ylab{display:none}.mx .xlab{grid-column:1;font-size:.75rem}.mx>div:empty{display:none}}
 
+.pick .pkrow{border:1px solid #dde1e6;border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer}.pick .pkrow.on{border-color:#ff4f00;background:#fff1ea}.pkbox{display:inline-flex;width:22px;height:22px;border:2px solid #9aa3af;border-radius:6px;align-items:center;justify-content:center;margin-right:8px;font-weight:700;color:#fff}.pkrow.on .pkbox{background:#ff4f00;border-color:#ff4f00}
 .chips.pick button.pk{border:1px solid #dde1e6;background:#fff;border-radius:999px;padding:8px 12px;margin:4px;cursor:pointer;font-size:.95rem;text-align:left}
 .chips.pick button.pk.on{background:#ff4f00;color:#fff;border-color:#ff4f00}
 .chips.pick button.pk.on .code{background:#fff;color:#ff4f00}
@@ -1375,10 +1376,11 @@ const V2_IDS=['T1','T2','T3','T4','S4','E5','P3','R1','P2','S1'];
 const TR=OURS.filter(t=>V2_IDS.includes(t.id)).map(t=>({...t,...TRX[t.id],poles:POLES[t.id]}));
 const TBY=Object.fromEntries(TR.map(t=>[t.id,t]));
 const CRIT=['Market integrity and stability','Inclusion: junior roles, retail investors, fair access','Sustainability: climate alignment of capital, AI energy use','European autonomy over data, models and capital',"Impact on traders' and analysts' work: jobs, skills, income"];
-const CRIT_SHORT=['Integrity','Inclusion','Sustainability','EU autonomy','Traders & analysts'];
+const CRIT_SHORT=['Market stability','Fair access','Sustainability','EU autonomy','Jobs for traders'];
 const STAGES=[['lobby','Join'],['score','Pick'],['results','Axes'],['matrix','Scenarios'],['vote','Vote'],['final','Compare'],['end','Stories']];
 const DISC_Q=['What are the challenges of these scenarios?','What impact will they have?','Which opportunities do they create?','Which risks do they create?','Is this the best scenario we reached together?'];
-const NOTE_OPTS=['Traders become AI supervisors: they set limits and sign off decisions.','Fewer jobs: routine analysis and execution are automated away.','New roles grow: data, model risk and AI governance.','Market risk rises: faster moves, herding and cyber incidents.','Savers win: cheaper access and more capital stays in Europe.'];
+const NOTE_OPTS=['Traders become AI supervisors: they set limits and sign off decisions.','Fewer jobs: routine analysis and execution are automated away.','New roles grow: data, model risk and AI governance.'];const NOTE_STEM=['Supervised','Lean','New-Skills'];
+function autoName(q,note){const a=axes(),Q=quads();if(!a||!Q)return '';if(a.X.cl==='D1'&&a.Y.cl==='D6')return OUR_MX.q[q][0];const k=Math.max(0,NOTE_OPTS.indexOf(note));return `${NOTE_STEM[k]}: ${Q[q].x[0]}, ${Q[q].y[0]}`.slice(0,60)}
 const MY_MX=[
  {t:'Matrix 1 · AI autonomy × where Dutch savings go',x:'AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'Where Dutch savings are invested',yp:['US / private','Deep European'],q:{A:['Human-in-the-Loop Europe','North Star','Humans own each AI-assisted decision; pension and retail money deepens EU markets.'],B:['Amsterdam Autopilot','','AI agents run most flow on deep European venues; juniors disappear.'],C:['Slow Lane','','Cautious, human-led desks; savings keep flowing to US and private markets.'],D:['Rented Robots','Worst case','US models, cloud and capital run the trade; Dutch desks rent AI and data.']}},
  {t:'Matrix 2 · AI autonomy × who owns the data',x:'AI autonomy in trading decisions',xp:['Human-led','AI-led'],y:'Market data access',yp:['A few firms own the data','Data shared and open'],q:{A:['Open Desk','North Star','People decide; shared EU data spaces give every desk the same raw material.'],B:['Data Commons Autopilot','','AI trades on common data; the edge moves to speed and model quality.'],C:['Gatekept Desks','','A few data owners set the terms; smaller desks fall behind.'],D:['Data Monopoly','Worst case','AI giants with their own data run execution and research.']}},
@@ -1918,42 +1920,34 @@ function renderPart(st){if(st!==pvStage){partView=null;pvStage=st}
  if(st==='end'){if(sub('comments')||pend.c){if(pend.c==='sending')return wait('c','');A.innerHTML=`<div class="card hero"><h1>Thank you! 🙏</h1><p class="mute">You will receive a short summary of the session.</p></div>`+discCard();return}return partStories(hi)}}
 
 function trendCard(t,inner){return `<div class="trend"><div class="ico">${t.e}</div><div><div><span class="code c-${t.cl}">${t.id}</span><span class="ttl">${esc(t.t)}</span></div><div style="margin-top:4px">${esc(t.d)}</div><details class="small" style="margin-top:4px"><summary class="mute">Evidence and sources</summary><div class="ev">${esc(t.ev)}</div><div class="refs">${esc(t.ref)}</div></details></div>${inner?`<div class="scores">${inner}</div>`:''}</div>`}
-function partScore(hi){draft.pk=draft.pk||{i:[],u:[]};const A=$('#app');
- const box=(d,lab,txt)=>`<div class="card"><h2>${lab}</h2><p class="mute">${txt}</p><div class="chips pick" data-d="${d}">${TR.map(t=>`<button data-t="${t.id}" class="pk ${draft.pk[d].includes(t.id)?'on':''}"><span class="code c-${t.cl}">${t.id}</span> ${t.e} ${esc(t.t)}</button>`).join('')}</div></div>`;
- A.innerHTML=`<div class="card">${hi}<h2>Step 2 · Pick the top 3</h2><p class="mute">Ten trends. Pick the <b>3 with the most impact</b> and the <b>3 with the most uncertainty</b>. No scores needed. Two trends are about data.</p>
- <details class="small"><summary class="mute">Read the ten trends</summary>${TR.map(t=>trendCard(t,'')).join('')}</details></div>`+
- box('i','① Most impact by 2036','Which 3 trends change the work of traders and analysts most?')+box('u','② Most uncertainty','Which 3 trends have the most open outcome, where even experts disagree?')+
- `<div class="card sticky"><span id="cnt" class="small"></span><button class="pri" id="sb">Send my picks</button></div>`;
- const upd=()=>{$('#cnt').textContent=`Impact ${draft.pk.i.length}/3 · Uncertainty ${draft.pk.u.length}/3`;$('#sb').disabled=draft.pk.i.length!==3||draft.pk.u.length!==3};
- A.querySelectorAll('.pick').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=g.dataset.d,id=b.dataset.t;const L=draft.pk[d];
-  if(L.includes(id))L.splice(L.indexOf(id),1);else{if(L.length>=3){alert('You already picked 3. Tap one to remove it first.');return}L.push(id)}
-  saveDraft();b.classList.toggle('on',L.includes(id));upd()});
- upd();$('#sb').onclick=()=>{const v={done:true,t:Date.now()};TR.forEach(t=>v[t.id]={i:draft.pk.i.includes(t.id)?5:1,u:draft.pk.u.includes(t.id)?5:1});send('sc','scores/'+PID,v)}}
+function partScore(hi){draft.pk=draft.pk||{i:[],u:[]};const L=draft.pk.i;const A=$('#app');
+ A.innerHTML=`<div class="card">${hi}<h2>Step 2 · Pick 3 trends</h2><p class="mute">Pick the <b>3 trends</b> with the <b>most impact</b> on traders and analysts by 2036 <b>and</b> the <b>most uncertain</b> outcome. Two trends are about data.</p></div>
+ <div class="card pick">${TR.map(t=>`<div class="pkrow ${L.includes(t.id)?'on':''}" data-t="${t.id}"><div class="pkh"><span class="pkbox">${L.includes(t.id)?'✓':''}</span><span class="code c-${t.cl}">${t.id}</span> <span style="font-size:1.2rem">${t.e}</span> <b>${esc(t.t)}</b></div><div class="small" style="margin:4px 0 0 34px">${esc(t.d)}</div><div class="small mute" style="margin:4px 0 0 34px">Source: ${esc(t.ref)}</div></div>`).join('')}</div>
+ <div class="card sticky"><span id="cnt" class="small"></span><button class="pri" id="sb">Send my 3 picks</button></div>`;
+ const upd=()=>{$('#cnt').textContent=`${L.length} of 3 picked`;$('#sb').disabled=L.length!==3};
+ A.querySelectorAll('.pkrow').forEach(r=>r.onclick=()=>{const id=r.dataset.t;if(L.includes(id))L.splice(L.indexOf(id),1);else{if(L.length>=3){alert('You already picked 3. Tap one to remove it first.');return}L.push(id)}
+  saveDraft();r.classList.toggle('on',L.includes(id));r.querySelector('.pkbox').textContent=L.includes(id)?'✓':'';upd()});
+ upd();$('#sb').onclick=()=>{const v={done:true,t:Date.now()};TR.forEach(t=>{const p=L.includes(t.id)?5:1;v[t.id]={i:p,u:p}});send('sc','scores/'+PID,v)}}
 function partScoreDone(hi){const p=pend.sc;$('#app').innerHTML=`<div class="card">${hi}<h2>${p==='sending'?'⏳ Sending your picks…':'✅ Picks received'}</h2>
  <p class="${p==='sending'?'warn':'okbox'}">${p==='sending'?'Keep this page open until this turns green.':'The facilitator has your scores. Results stay hidden until everyone has scored.'}</p>
  <p class="mute">${SOLO()?'Press Continue below.':'The next step opens automatically when the facilitator moves on.'}</p>${p==='sending'?'':'<button id="ed">Change my picks</button>'}</div>`;
  const ed=$('#ed');if(ed)ed.onclick=()=>{pend.sc=null;B.set('scores/'+PID+'/done',null)}}
-function nameChoices(q,a,Q){const L=[];const d16=a.X.cl==='D1'&&a.Y.cl==='D6';if(d16)L.push(OUR_MX.q[q][0]);
- const x=Q[q].x[0],y=Q[q].y[0];L.push(`${x} + ${y}`,`${y} meets ${x}`,`2036: ${x}, ${y}`,`The ${x} / ${y} market`,`Amsterdam ${q}: ${x} & ${y}`);return [...new Set(L)].slice(0,5)}
 function partMatrix(hi){const a=axes(),Q=quads();draft.q=draft.q||{};if(!a){$('#app').innerHTML=`<div class="card">${hi}<h2>Waiting for the axes…</h2></div>`;return}
- const cell=q=>{const d=draft.q[q]||{};const nm=nameChoices(q,a,Q);return `<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
- <p class="small" style="margin:8px 0 4px"><b>What does it mean for traders and analysts?</b> Pick one.</p>${NOTE_OPTS.map((o,k)=>`<label class="opt small"><input type="radio" name="nt${q}" data-q="${q}" data-f="note" value="${esc(o)}" ${d.note===o?'checked':''}> ${esc(o)}</label>`).join('')}
- <p class="small" style="margin:10px 0 4px"><b>Name</b> Pick one.</p>${nm.map(o=>`<label class="opt small"><input type="radio" name="nm${q}" data-q="${q}" data-f="name" value="${esc(o)}" ${d.name===o?'checked':''}> ${esc(o)}</label>`).join('')}</div>`};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Step 4 · Build the four scenarios</h2><p class="mute">For each future, pick what it means for traders and analysts, and pick a name. The most-picked name becomes the scenario's name.</p>${mxShell(a.X,a.Y,QS.map(cell).join(''))}
+ const cell=q=>{const d=draft.q[q]||{};return `<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3>
+ <p class="small" style="margin:8px 0 4px"><b>What does it mean for traders and analysts?</b></p>${NOTE_OPTS.map(o=>`<label class="opt small"><input type="radio" name="nt${q}" data-q="${q}" value="${esc(o)}" ${d.note===o?'checked':''}> ${esc(o)}</label>`).join('')}</div>`};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 4 · Four scenarios</h2><p class="mute">Pick one option for each future. The group's choices give each scenario its name.</p>${mxShell(a.X,a.Y,QS.map(cell).join(''))}
  <div class="row" style="justify-content:flex-end;margin-top:14px"><span id="qc" class="small mute" style="margin-right:10px"></span><button class="pri" id="sq">Send my choices</button></div></div>`;
- const upd=()=>{const n=QS.filter(q=>draft.q[q]&&draft.q[q].note&&draft.q[q].name).length;$('#qc').textContent=n+' of 4 scenarios complete';$('#sq').disabled=n<4};
- $('#app').querySelectorAll('input[type=radio][data-q]').forEach(el=>el.onchange=()=>{const q=el.dataset.q;draft.q[q]=draft.q[q]||{};draft.q[q][el.dataset.f]=el.value;saveDraft();upd()});
- upd();$('#sq').onclick=()=>{const v={done:true};QS.forEach(q=>v[q]={note:(draft.q[q].note||'').slice(0,800),name:draft.q[q].name.trim().slice(0,60)});send('q','quad/'+PID,v)}}
-function partVote(hi){const Q=quads();draft.v=draft.v||{names:{},crit:{}};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">Score each future (1 = very bad, 5 = very good). Highest total = <b>North Star</b>, lowest = <b>Black Hole</b>.</p></div>`+
- QS.map(q=>{const opts=nameOptions(q);const notes=notesOf(q);return `<div class="vote-q"><div class="tag mute small">SCENARIO ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3>
- <div class="grid2"><div><p class="small mute" style="margin:6px 0">What everyone wrote (${notes.length}):</p>${notes.map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Picked name: ${esc(v.name)}</b></div>`).join('')||'<p class="mute small">–</p>'}</div>
- <div><h3>How good is this future?</h3>${CRIT.map((c,i)=>`<div style="margin:8px 0"><div class="small">${esc(c)}</div><span class="seg" data-q="${q}" data-c="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.v.crit[q]&&draft.v.crit[q]['c'+i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div></div></div>`}).join('')+
+ const upd=()=>{const n=QS.filter(q=>draft.q[q]&&draft.q[q].note).length;$('#qc').textContent=n+' of 4 done';$('#sq').disabled=n<4};
+ $('#app').querySelectorAll('input[type=radio][data-q]').forEach(el=>el.onchange=()=>{const q=el.dataset.q;draft.q[q]={note:el.value};saveDraft();upd()});
+ upd();$('#sq').onclick=()=>{const v={done:true};QS.forEach(q=>v[q]={note:draft.q[q].note,name:autoName(q,draft.q[q].note)});send('q','quad/'+PID,v)}}
+function partVote(hi){const Q=quads(),vr=voteResults();draft.v=draft.v||{names:{},crit:{}};
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">Score each future from 1 (bad) to 5 (good).</p></div>`+
+ QS.map(q=>`<div class="vote-q"><h3>${esc(qLabel(q,vr))}</h3><div class="small mute" style="margin-bottom:6px">${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</div>
+ ${CRIT_SHORT.map((c,i)=>`<div class="row" style="gap:10px;margin:6px 0"><span class="small" style="width:150px">${esc(c)}</span><span class="seg" data-q="${q}" data-c="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.v.crit[q]&&draft.v.crit[q]['c'+i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div>`).join('')+
  `<div class="card row" style="justify-content:space-between;position:sticky;bottom:0"><span id="vc" class="small"></span><button class="pri" id="vb">Send vote</button></div>`;
- const upd=()=>{const n=QS.reduce((s,q)=>s+CRIT.filter((c,i)=>draft.v.crit[q]&&draft.v.crit[q]['c'+i]).length,0);$('#vc').textContent=`${n} of 20 scores`;$('#vb').disabled=n<20};
- $('#app').querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{draft.v.names[r.name.slice(1)]=r.value;saveDraft();upd()});
+ const upd=()=>{const n=QS.reduce((s,q)=>s+CRIT.filter((c,i)=>draft.v.crit[q]&&draft.v.crit[q]['c'+i]).length,0);$('#vc').textContent=`${n} of 20`;$('#vb').disabled=n<20};
  $('#app').querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=sg.dataset.q;draft.v.crit[q]=draft.v.crit[q]||{};draft.v.crit[q]['c'+sg.dataset.c]=+b.dataset.v;saveDraft();sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
- upd();$('#vb').onclick=()=>send('v','votes/'+PID,{done:true,names:Object.fromEntries(QS.filter(q=>draft.v.names[q]).map(q=>[q,draft.v.names[q]])),crit:draft.v.crit})}
+ upd();$('#vb').onclick=()=>send('v','votes/'+PID,{done:true,names:{},crit:draft.v.crit})}
 function backIntro(){const vr=voteResults(),Q=quads();const ns=vr.ns;if(!ns||!Q)return '<div class="warn">The North Star is not decided yet. The facilitator first resolves the tie in step 6.</div>';
  const st=storyOf(ns);
  return `<div class="okbox" style="font-size:1.05rem">🌟 Our North Star for 2036 is <b>${esc(qLabel(ns,vr))}</b>: ${Q[ns].xe} <b>${esc(Q[ns].x[0])}</b> + ${Q[ns].ye} <b>${esc(Q[ns].y[0])}</b>. All answers below are about this future.</div>
@@ -2026,7 +2020,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   body=`<div class="card hero"><h1>Join the session</h1><p class="mute">Scan the QR code with your phone camera, or go to <b style="color:#fff">${esc(url)}</b></p></div>
   <div class="card"><div class="grid2"><div>${qrSVG(url)}<p style="margin-top:12px">Session code: <b style="font-size:1.6rem;letter-spacing:.12em">${esc(CODE)}</b></p>${location.protocol==='file:'?'<div class="warn">Opened as a local file: phones cannot reach it.</div>':''}</div>
   <div><div class="big">${ppl.length}</div><div class="mute">participants joined</div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${esc(v.name)}<button data-rm="${p}" title="Remove">×</button></span>`).join('')||'<span class="mute">Nobody yet</span>'}</div></div></div></div>`}
- else if(st==='score')body=`<div class="card"><h1>Step 2 · Picking the top 3 for impact and uncertainty</h1>${progress('scores','have sent their picks. Results stay hidden until you press Next.')}</div>`;
+ else if(st==='score')body=`<div class="card"><h1>Step 2 · Picking the 3 trends with most impact and uncertainty</h1>${progress('scores','have sent their picks. Results stay hidden until you press Next.')}</div>`;
  else if(st==='results'){const rows=agg();const tie=tieInfo(rows);
   if(!adminSel||!adminSel.length)adminSel=S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).filter(r=>r.iu!=null).map(r=>r.t.id);
   body=`<div class="card"><h1>Step 3 · Results: impact × uncertainty</h1><p class="mute">Ranked by impact × uncertainty. <span class="flag">!</span> = the group disagrees: discuss first.</p>
@@ -2043,7 +2037,7 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   body=a?`<div class="card"><h1>Step 4 · Four scenarios</h1>${progress('quad','have sent notes. Entries appear without names.')}</div><div class="card">
   ${mxShell(a.X,a.Y,QS.map(q=>`<div class="q"><div class="tag">Scenario ${q}</div><h3>${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</h3><ul class="small">${Q[q].feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
   ${notesOf(q).map(v=>`<div class="note">${v.note?esc(v.note):'<span class="mute">(no note)</span>'}<b>Name: ${esc(v.name)}</b></div>`).join('')}</div>`).join(''))}</div>`:'<div class="card"><h2>Confirm the axes first (step 3).</h2></div>'}
- else if(st==='vote')body=`<div class="card"><h1>Step 5 · Voting</h1>${progress('votes','have voted on names and on the five criteria.')}<h3 style="margin-top:16px">Criteria (1 = very bad, 5 = very good)</h3><ul>${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;
+ else if(st==='vote')body=`<div class="card"><h1>Step 5 · Voting</h1>${progress('votes','have voted on the five criteria.')}<h3 style="margin-top:16px">Criteria (1 = very bad, 5 = very good)</h3><ul>${CRIT.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;
  else if(st==='final'){const vr=voteResults();const nameTies=QS.filter(q=>vr.q[q].winners.length>1&&!vr.q[q].name);
   const sts=QS.map(q=>storyOf(q)).filter(Boolean);
   body=`<div class="card"><h1>Step 6 · Compare</h1>${vr.ns&&vr.bh?`<p class="small mute">✨ Stories ready: ${sts.filter(x=>x.status==='ok').length} / 4</p>`:''}</div>`+(nameTies.length?`<div class="card"><h2>Name ties</h2>${nameTies.map(q=>`<div class="warn">Scenario ${q}: ${vr.q[q].winners.map(w=>`<button data-pn="${q}" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')} <span class="mute">ask the group, then click one</span></div>`).join('')}</div>`:'')+finalBlocks(true)}
