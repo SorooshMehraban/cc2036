@@ -1488,6 +1488,7 @@ function agg(){const subs=doneOf('scores');
  return TR.map(t=>{const I=[],U=[];subs.forEach(([p,v])=>{const r=v[t.id];if(r&&r.i&&r.u){I.push(r.i);U.push(r.u)}});
   const mi=mean(I),mu=mean(U);return {t,n:I.length,mi,mu,iu:mi!=null&&mu!=null?mi*mu:null,sd:Math.max(sd(I),sd(U))}})
  .sort((a,b)=>(b.iu??-1)-(a.iu??-1)||(b.mu??-1)-(a.mu??-1))}
+const picked=rows=>rows.filter(r=>r.mi!=null&&r.mi>1);const pickN=r=>Math.round(r.n*(r.mi-1)/4);
 function tieInfo(rows){if(rows.length<3||rows[1].iu==null||rows[2].iu==null)return null;const r=v=>Math.round(v*100);
  if(r(rows[1].iu)!==r(rows[2].iu))return null;
  if(r(rows[1].mu)!==r(rows[2].mu))return {type:'broken',a:rows[1].t.id,b:rows[2].t.id};
@@ -1848,7 +1849,7 @@ function qrSVG(text){const q=new window.QRLib(-1,0);q.addData(text);q.make();con
 
 /* ---------- render ---------- */
 function stageBar(st){const cur=STAGES.findIndex(s=>s[0]===st);$('#stages').innerHTML=STAGES.map(([k,l],i)=>`<span class="pill ${k===st?'on':i<cur?'done':''}">${i+1} ${l}</span>`).join('')}
-function maybeStories(st){if(['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50)}}
+function maybeStories(st){const allVoted=st==='vote'&&people().length>0&&doneOf('votes').length>=people().length;if(allVoted||['final','back','end'].includes(st)){const vr=voteResults();if(vr.ns&&vr.bh&&QS.some(q=>{const x=storyOf(q);return !x||(/writing|painting/.test(x.status)&&Date.now()-(x.ts||0)>300000)||(x.status==='ok'&&x.prompt&&!(S.img&&S.img[q])&&!sceneTried.has(q+x.seed))}))setTimeout(()=>genStories(),50)}}
 function render(){const st=(S.meta&&S.meta.stage)||null;
  if(!st){$('#app').innerHTML='<div class="card"><h2>Session not found</h2><p class="mute">Check the code, or ask the facilitator for the QR code.</p></div>';return}
  stageBar(st);if(IS_ADMIN)return renderAdmin(st);renderPart(st);if(SOLO()){soloControls(st);maybeStories(st)}}
@@ -1861,7 +1862,7 @@ async function soloPicks(){const vr=voteResults();const pick={...(S.meta.pick||{
 function soloControls(st){const done=k=>!!(S[k]&&S[k][PID]&&S[k][PID].done);let h='',act=null;
  const next={score:['scores','results'],matrix:['quad','vote'],vote:['votes','final'],back:['back','end']}[st];
  if(next){if(done(next[0])){h=`<button class="pri" id="snx">Continue to the next step →</button>`;act=async()=>{if(st==='vote')await soloPicks();await soloGo(next[1])}}else h=`<span class="mute">Send your answers above, then continue.</span>`}
- else if(st==='results'){const rows=agg().filter(r=>r.iu!=null).slice(0,6);const d=S.meta.axesDraft||(rows.length>1?{x:rows[0].t.id,y:rows[1].t.id}:null);if(!S.meta.axesDraft&&d)B.set('meta/axesDraft',d);
+ else if(st==='results'){const rows=picked(agg()).slice(0,6);const d=S.meta.axesDraft||(rows.length>1?{x:rows[0].t.id,y:rows[1].t.id}:null);if(!S.meta.axesDraft&&d)B.set('meta/axesDraft',d);
   const opt=(sel)=>rows.map(r=>`<option value="${r.t.id}" ${r.t.id===sel?'selected':''}>${esc(r.t.id+' · '+r.t.t)}</option>`).join('');
   h=d?`<div class="row" style="gap:8px;flex-wrap:wrap">Horizontal axis <select id="sx">${opt(d.x)}</select> Vertical axis <select id="sy">${opt(d.y)}</select></div>
   <p style="margin:10px 0 4px"><b>${esc(AX_Q)}</b></p><label class="opt"><input type="checkbox" id="sag" ${soloAgree?'checked':''}> Yes, this is a good matrix</label>
@@ -1905,7 +1906,7 @@ function renderPart(st){if(st!==pvStage){partView=null;pvStage=st}
   <p class="mute">${SOLO()?'Press Continue below.':'The next step opens here automatically when the facilitator moves on. You don\'t need to refresh.'}</p></div>`};
  if(st==='lobby')return A.innerHTML=`<div class="card">${hi}<h2>✅ You're in</h2><p class="mute">Waiting for the facilitator to start. The next step opens automatically.</p></div>`;
  if(st==='score'){if(sub('scores')||pend.sc==='sending')return partScoreDone(hi);return partScore(hi)}
- if(st==='results'){const rows=agg();const ax=S.meta.axes||S.meta.axesDraft;A.innerHTML=`<div class="card">${hi}<h2>Group results</h2>${chart(rows,{sel:ax?[ax.x,ax.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`+(ax?`<div class="card"><h2>Proposed matrix</h2>${axPreview(ax.x,ax.y)}${SOLO()?'':`<div class="okbox" style="margin-top:12px">${S.meta.axes?'✅ The group agreed on these two axes.':esc(AX_Q)+' Discuss on the main screen.'}</div>`}</div>`:'');return}
+ if(st==='results'){const rows=picked(agg());const ax=S.meta.axes||S.meta.axesDraft;A.innerHTML=`<div class="card">${hi}<h2>Group results</h2>${chart(rows,{sel:ax?[ax.x,ax.y]:rows.slice(0,2).map(r=>r.t.id)})}</div>`+(ax?`<div class="card"><h2>Proposed matrix</h2>${axPreview(ax.x,ax.y)}${SOLO()?'':`<div class="okbox" style="margin-top:12px">${S.meta.axes?'✅ The group agreed on these two axes.':esc(AX_Q)+' Discuss on the main screen.'}</div>`}</div>`:'');return}
  if(st==='matrix'){if(sub('quad')||pend.q)return wait('q','Your scenario notes are in');return partMatrix(hi)}
  if(st==='vote'){if(sub('votes')||pend.v)return wait('v','Your vote is in');return partVote(hi)}
  if((st==='final'||st==='end')&&partView&&partView!==st){if(partView==='end'&&voteResults().ns)return partStories(hi);if(partView==='final'){A.innerHTML=viewTabs('final')+`<div class="card">${hi}<h2>Results</h2></div>`+finalBlocks(false);bindTabs();return}}
@@ -1941,7 +1942,7 @@ function partMatrix(hi){const a=axes(),Q=quads();draft.q=draft.q||{};if(!a){$('#
  $('#app').querySelectorAll('input[type=radio][data-q]').forEach(el=>el.onchange=()=>{const q=el.dataset.q;draft.q[q]={note:el.value};saveDraft();upd()});
  upd();$('#sq').onclick=()=>{const v={done:true};QS.forEach(q=>v[q]={note:draft.q[q].note,name:autoName(q,draft.q[q].note)});send('q','quad/'+PID,v)}}
 function partVote(hi){const Q=quads(),vr=voteResults();draft.v=draft.v||{names:{},crit:{}};
- $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">Score each future from 1 (bad) to 5 (good).</p></div>`+
+ $('#app').innerHTML=`<div class="card">${hi}<h2>Step 5 · Vote</h2><p class="mute">Score each future from 1 (bad) to 5 (good) on five points:</p><ul class="small">${CRIT.map((c,i)=>`<li><b>${esc(CRIT_SHORT[i])}</b>: ${esc(c)}</li>`).join('')}</ul></div>`+
  QS.map(q=>`<div class="vote-q"><h3>${esc(qLabel(q,vr))}</h3><div class="small mute" style="margin-bottom:6px">${Q[q].xe} ${esc(Q[q].x[0])} + ${Q[q].ye} ${esc(Q[q].y[0])}</div>
  ${CRIT_SHORT.map((c,i)=>`<div class="row" style="gap:10px;margin:6px 0"><span class="small" style="width:150px">${esc(c)}</span><span class="seg" data-q="${q}" data-c="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${draft.v.crit[q]&&draft.v.crit[q]['c'+i]===v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}</div>`).join('')+
  `<div class="card row" style="justify-content:space-between;position:sticky;bottom:0"><span id="vc" class="small"></span><button class="pri" id="vb">Send vote</button></div>`;
@@ -2021,13 +2022,13 @@ function renderAdmin(st){const A=$('#app');const ppl=people();const idx=STAGES.f
   <div class="card"><div class="grid2"><div>${qrSVG(url)}<p style="margin-top:12px">Session code: <b style="font-size:1.6rem;letter-spacing:.12em">${esc(CODE)}</b></p>${location.protocol==='file:'?'<div class="warn">Opened as a local file: phones cannot reach it.</div>':''}</div>
   <div><div class="big">${ppl.length}</div><div class="mute">participants joined</div><div class="chips" style="margin-top:10px">${ppl.map(([p,v])=>`<span>${esc(v.name)}<button data-rm="${p}" title="Remove">×</button></span>`).join('')||'<span class="mute">Nobody yet</span>'}</div></div></div></div>`}
  else if(st==='score')body=`<div class="card"><h1>Step 2 · Picking the 3 trends with most impact and uncertainty</h1>${progress('scores','have sent their picks. Results stay hidden until you press Next.')}</div>`;
- else if(st==='results'){const rows=agg();const tie=tieInfo(rows);
+ else if(st==='results'){const rows=picked(agg());const tie=tieInfo(rows);
   if(!adminSel||!adminSel.length)adminSel=S.meta.axes?[S.meta.axes.x,S.meta.axes.y]:rows.slice(0,2).filter(r=>r.iu!=null).map(r=>r.t.id);
-  body=`<div class="card"><h1>Step 3 · Results: impact × uncertainty</h1><p class="mute">Ranked by impact × uncertainty. <span class="flag">!</span> = the group disagrees: discuss first.</p>
+  body=`<div class="card"><h1>Step 3 · Results: the trends the group picked</h1><p class="mute">Only trends that someone picked are shown, ranked by how many people picked them. The top 2 are ticked as the axes; change them if the group wants.</p>
   ${tie&&tie.type==='true'?`<div class="warn"><b>Tie for the second axis:</b> ${tie.ids.join(', ')}. Ask the group, then tick the one that goes forward.</div>`:''}
   ${tie&&tie.type==='broken'?`<div class="warn">${tie.a} and ${tie.b} have the same impact × uncertainty; ${tie.a} is ranked higher because its uncertainty is higher.</div>`:''}
-  <div class="grid2"><div>${chart(rows,{sel:adminSel})}</div><div style="overflow:auto;max-height:520px"><table><tr><th></th><th>#</th><th>Trend</th><th>Impact</th><th>Uncert.</th><th>I×U</th><th></th></tr>
-  ${rows.map((r,i)=>`<tr class="${adminSel.includes(r.t.id)?'top':''}"><td><input type="checkbox" data-ax="${r.t.id}" ${adminSel.includes(r.t.id)?'checked':''}></td><td><span class="rank">${i+1}</span></td><td ${tipAttr(r.t.id+' · '+r.t.t+'\n'+r.t.d)}><span style="margin-right:4px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.t)}</td><td style="min-width:80px"><div class="small">${f1(r.mi)}</div>${bar(r.mi,5,'#ff4f00')}</td><td style="min-width:80px"><div class="small">${f1(r.mu)}</div>${bar(r.mu,5,'#2563eb')}</td><td class="n">${r.iu==null?'–':r.iu.toFixed(1)}</td><td class="flag">${r.sd>=1.2?'!':''}</td></tr>`).join('')}</table></div></div></div>
+  <div class="grid2"><div>${chart(rows,{sel:adminSel})}</div><div style="overflow:auto;max-height:520px"><table><tr><th></th><th>#</th><th>Trend</th><th>Picked by</th></tr>
+  ${rows.map((r,i)=>`<tr class="${adminSel.includes(r.t.id)?'top':''}"><td><input type="checkbox" data-ax="${r.t.id}" ${adminSel.includes(r.t.id)?'checked':''}></td><td><span class="rank">${i+1}</span></td><td ${tipAttr(r.t.id+' · '+r.t.t+'\n'+r.t.d)}><span style="margin-right:4px">${r.t.e}</span><span class="code c-${r.t.cl}">${r.t.id}</span>${esc(r.t.t)}</td><td style="min-width:120px"><div class="small"><b>${pickN(r)}</b> of ${r.n}</div>${bar(pickN(r),Math.max(1,r.n),'#ff4f00')}</td></tr>`).join('')}</table></div></div></div>
   <div class="card"><h2>Confirm the two axes</h2><p>Horizontal: <b>${esc(adminSel[0]?TBY[adminSel[0]].t:'–')}</b> · Vertical: <b>${esc(adminSel[1]?TBY[adminSel[1]].t:'–')}</b> <button id="sw" ${adminSel.length<2?'disabled':''}>Swap</button></p>
   ${adminSel.length===2?`<p class="small">${esc(TBY[adminSel[0]].poles[0][0])} ↔ ${esc(TBY[adminSel[0]].poles[1][0])} &nbsp;|&nbsp; ${esc(TBY[adminSel[1]].poles[0][0])} ↔ ${esc(TBY[adminSel[1]].poles[1][0])}</p>`:''}
   ${adminSel.length===2?`<p class="small mute" style="margin:10px 0 6px">Everyone sees this matrix on their screen now.</p>${axPreview(adminSel[0],adminSel[1])}`:'<p class="mute">Tick two trends in the table above.</p>'}
